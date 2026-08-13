@@ -436,8 +436,7 @@ function displayColleges(colleges) {
 // Create a college card element
 function createCollegeCard(college, index) {
     const card = document.createElement('div');
-    card.className = 'college-card fade-in';
-    card.style.animationDelay = `${index * 0.07}s`;
+    card.className = 'college-card';
     card.dataset.collegeId = college.id;
     card.dataset.coordination = college.minPercentage || '';
     card.tabIndex = 0;
@@ -446,12 +445,15 @@ function createCollegeCard(college, index) {
     const track = college.track || "حسب الشعبة";
 
     card.innerHTML = `
-        <div class="card-shine"></div>
-        <div class="college-icon-wrap">
-            <i class="${college.icon}"></i>
+        <div class="college-sign-header">
+            <div class="college-icon-wrap">
+                <i class="${college.icon}"></i>
+            </div>
+            <div class="college-title">
+                <h3>${college.name}</h3>
+                <p class="english-name">${college.englishName}</p>
+            </div>
         </div>
-        <h3>${college.name}</h3>
-        <p class="english-name">${college.englishName}</p>
         <p class="college-description">${college.description}</p>
         <div class="college-meta">
             <span class="coordination-badge"><i class="fas fa-chart-line"></i> تنسيق ${coordination}</span>
@@ -467,36 +469,15 @@ function createCollegeCard(college, index) {
                 <div class="label">طالب</div>
             </div>
         </div>
-        <div class="card-overlay">
-            <span class="click-hint"><i class="fas fa-arrow-left"></i> افتح صفحة الكلية</span>
+        <div class="college-action">
+            <i class="fas fa-arrow-left"></i>
+            <span>افتح صفحة الكلية</span>
         </div>
     `;
 
     card.addEventListener('click', (event) => {
         navigateToCollege(college);
     });
-
-    card.addEventListener('mouseenter', () => {
-        addGlowEffect(card);
-        if (shouldRunDecorativeEffects()) {
-            playHoverSound();
-            createLightningEffect(card);
-        }
-    });
-
-    card.addEventListener('mouseleave', () => {
-        removeGlowEffect(card);
-    });
-
-    if (finePointer.matches) {
-        card.addEventListener('mousemove', (event) => {
-            const rect = card.getBoundingClientRect();
-            card.style.setProperty('--mx', `${event.clientX - rect.left}px`);
-            card.style.setProperty('--my', `${event.clientY - rect.top}px`);
-        });
-    }
-
-    setupDragAndDrop(card);
 
     return card;
 }
@@ -983,6 +964,8 @@ function createParticleExplosion(x, y) {
 
 // Enhanced click effect with explosion
 function createClickEffect(e) {
+    if (e.target.closest('.college-card')) return;
+
     const ripple = document.createElement('div');
     ripple.className = 'ripple';
     ripple.style.left = e.clientX + 'px';

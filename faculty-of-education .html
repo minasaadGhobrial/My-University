@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كلية التربية - دليل الكليات المصرية</title>
+    <style>
+        /* إعادة تعيين الأساسيات */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* المتغيرات والألوان - نسخة تربوية (أزرق/برتقالي) */
+        :root {
+            --edu-blue: #3498db;
+            --edu-dark-blue: #2980b9;
+            --edu-light-blue: #ebf5fb;
+            --edu-orange: #e67e22;
+            --edu-light-orange: #fef9e7;
+            --bg-primary: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            --bg-card: rgba(255, 255, 255, 0.95);
+            --text-primary: #333;
+            --text-secondary: #666;
+            --text-light: white;
+            --header-bg: rgba(255, 255, 255, 0.95);
+            --shadow-color: rgba(0, 0, 0, 0.2);
+            --section-bg: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        /* الوضع الليلي */
+        body.dark-mode {
+            --bg-primary: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            --bg-card: rgba(30, 30, 45, 0.95);
+            --text-primary: #e0e0e0;
+            --text-secondary: #b0b0b0;
+            --text-light: #e0e0e0;
+            --header-bg: rgba(30, 30, 45, 0.95);
+            --shadow-color: rgba(0, 0, 0, 0.5);
+            --section-bg: linear-gradient(135deg, #2a2a3e 0%, #1e1e2e 100%);
+            --edu-light-blue: #2a2a3e;
+            --edu-blue: #3498db;
+            --edu-dark-blue: #2980b9;
+            --edu-light-orange: #3a2e1e;
+        }
+
+        /* إعدادات الجسم الأساسية */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            transition: all 0.3s ease;
+            line-height: 1.6;
+        }
+
+        /* تأثيرات الخلفية المتحركة */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(52, 152, 219, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(41, 128, 185, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 40% 20%, rgba(230, 126, 34, 0.05) 0%, transparent 50%);
+            animation: backgroundMove 15s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes backgroundMove {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(30px, 30px); }
+        }
+
+        /* الهيدر */
+        header {
+            background: var(--header-bg);
+            box-shadow: 0 5px 30px var(--shadow-color);
+            padding: 20px 0;
+            position: relative;
+            z-index: 1000;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        .logo {
+            font-size: 2.5em;
+            color: var(--edu-blue);
+            font-weight: bold;
+            margin-bottom: 10px;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px var(--edu-blue), 0 0 20px var(--edu-blue); }
+            to { text-shadow: 0 0 20px var(--edu-dark-blue), 0 0 30px var(--edu-dark-blue); }
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 1.2em;
+        }
+
+        .theme-toggle {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--edu-blue);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.2em;
+            box-shadow: 0 5px 15px var(--shadow-color);
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        /* المحتوى الرئيسي */
+        .container {
+            max-width: 1400px;
+            margin: 50px auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* صفحة تفاصيل كلية التربية */
+        .college-detail {
+            background: var(--bg-card);
+            border-radius: 30px;
+            padding: 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+            box-shadow: 0 20px 60px var(--shadow-color);
+            animation: zoomIn 0.5s ease-out;
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        /* زر العودة */
+        .back-button {
+            background: linear-gradient(135deg, var(--edu-blue) 0%, var(--edu-dark-blue) 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.1em;
+            cursor: pointer;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(52, 152, 219, 0.4);
+            transition: all 0.3s ease;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: fit-content;
+        }
+
+        .back-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(52, 152, 219, 0.6);
+        }
+
+        /* العنوان الرئيسي */
+        .detail-title {
+            font-size: 2.8em;
+            color: var(--edu-blue);
+            margin-bottom: 20px;
+            text-align: center;
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        .detail-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 50%;
+            transform: translateX(50%);
+            width: 150px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--edu-blue) 0%, var(--edu-dark-blue) 100%);
+            border-radius: 2px;
+        }
+
+        /* الأيقونة التربوية */
+        .edu-icon {
+            text-align: center;
+            font-size: 5em;
+            margin: 30px 0;
+            color: var(--edu-blue);
+            animation: pulse 2s infinite;
+            filter: drop-shadow(0 5px 15px rgba(52, 152, 219, 0.4));
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* مقاطع الفيديو */
+        .video-container {
+            margin: 40px 0;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 50px var(--shadow-color);
+            border: 5px solid var(--edu-blue);
+        }
+
+        .video-container iframe {
+            width: 100%;
+            height: 500px;
+            border: none;
+            display: block;
+        }
+
+        /* أقسام الصفحة */
+        .detail-section {
+            margin: 50px 0;
+            padding: 40px;
+            background: var(--section-bg);
+            border-radius: 25px;
+            box-shadow: 0 10px 30px var(--shadow-color);
+            border-right: 5px solid var(--edu-blue);
+        }
+
+        .section-title {
+            font-size: 2em;
+            color: var(--edu-blue);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--edu-blue);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section-content {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            font-size: 1.1em;
+        }
+
+        .section-content p {
+            margin-bottom: 15px;
+        }
+
+        /* القوائم */
+        .section-content ul {
+            list-style: none;
+            padding-right: 0;
+        }
+
+        .section-content li {
+            padding: 12px 0;
+            padding-right: 40px;
+            position: relative;
+            margin-bottom: 10px;
+            border-bottom: 1px dashed rgba(52, 152, 219, 0.2);
+        }
+
+        .section-content li::before {
+            content: '🍎';
+            position: absolute;
+            right: 0;
+            color: var(--edu-blue);
+            font-size: 1.5em;
+        }
+
+        /* الإحصائيات */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 30px 20px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border-top: 5px solid var(--edu-blue);
+        }
+
+        .stat-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(52, 152, 219, 0.2);
+        }
+
+        .stat-number {
+            font-size: 3em;
+            font-weight: bold;
+            color: var(--edu-blue);
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 1.1em;
+            font-weight: 500;
+        }
+
+        /* التخصصات */
+        .specialties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .specialty-item {
+            background: var(--edu-light-blue);
+            padding: 20px;
+            border-radius: 15px;
+            border-right: 4px solid var(--edu-blue);
+            transition: all 0.3s ease;
+            text-align: center;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .specialty-item:hover {
+            transform: translateX(-10px);
+            background: white;
+            box-shadow: 0 10px 25px rgba(52, 152, 219, 0.3);
+        }
+
+        /* قسم الجامعات */
+        .university-selector {
+            margin: 50px 0;
+        }
+
+        .selector-label {
+            font-size: 1.8em;
+            color: var(--edu-blue);
+            margin-bottom: 25px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .custom-select {
+            position: relative;
+            width: 100%;
+        }
+
+        .select-button {
+            width: 100%;
+            padding: 20px;
+            background: var(--bg-card);
+            border: 3px solid var(--edu-blue);
+            border-radius: 15px;
+            font-size: 1.2em;
+            cursor: pointer;
+            text-align: right;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px var(--shadow-color);
+            color: var(--text-primary);
+            font-weight: 500;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .select-button:hover {
+            box-shadow: 0 10px 30px rgba(52, 152, 219, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .options-list {
+            display: none;
+            position: absolute;
+            width: 100%;
+            max-height: 600px;
+            overflow-y: auto;
+            background: var(--bg-card);
+            border: 3px solid var(--edu-blue);
+            border-top: none;
+            border-radius: 0 0 15px 15px;
+            box-shadow: 0 20px 40px var(--shadow-color);
+            z-index: 1000;
+        }
+
+        .options-list.active {
+            display: block;
+        }
+
+        .option-item {
+            padding: 18px 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(52, 152, 219, 0.2);
+            color: var(--text-primary);
+            font-size: 1.1em;
+        }
+
+        .option-item:hover {
+            background: linear-gradient(90deg, var(--edu-blue) 0%, var(--edu-dark-blue) 100%);
+            color: white;
+            padding-right: 30px;
+        }
+
+        .option-category {
+            font-weight: bold;
+            color: white;
+            padding: 15px 20px;
+            background: var(--edu-blue);
+            border-bottom: 2px solid var(--edu-dark-blue);
+            font-size: 1.1em;
+        }
+
+        /* تفاصيل الجامعة */
+        .university-detail {
+            display: none;
+            margin-top: 40px;
+            padding: 40px;
+            background: var(--bg-card);
+            border-radius: 20px;
+            box-shadow: 0 15px 50px var(--shadow-color);
+            border: 2px solid var(--edu-blue);
+        }
+
+        .university-detail.active {
+            display: block;
+            animation: slideInUp 0.5s ease-out;
+        }
+
+        @keyframes slideInUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .university-name {
+            font-size: 2.2em;
+            color: var(--edu-blue);
+            margin-bottom: 30px;
+            text-align: center;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--edu-blue);
+        }
+
+        /* شبكة المعلومات */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .info-card {
+            background: linear-gradient(135deg, var(--edu-blue) 0%, var(--edu-dark-blue) 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px var(--shadow-color);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .info-card:hover {
+            transform: translateY(-8px) scale(1.03);
+            box-shadow: 0 20px 40px rgba(52, 152, 219, 0.5);
+        }
+
+        .info-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 15px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+            padding-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-content {
+            line-height: 1.7;
+            font-size: 1.05em;
+        }
+
+        /* قسم مميز */
+        .highlight-section {
+            background: linear-gradient(135deg, rgba(52, 152, 219, 0.1) 0%, rgba(41, 128, 185, 0.1) 100%);
+            border: 2px dashed var(--edu-blue);
+            border-radius: 20px;
+            padding: 35px;
+            margin: 30px 0;
+        }
+
+        /* الأزرار التربوية */
+        .edu-button {
+            background: linear-gradient(135deg, var(--edu-blue) 0%, var(--edu-dark-blue) 100%);
+            color: white;
+            border: none;
+            padding: 16px 35px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(52, 152, 219, 0.4);
+            font-size: 1.1em;
+            margin: 15px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .edu-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(52, 152, 219, 0.6);
+        }
+
+        .buttons-container {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px solid rgba(52, 152, 219, 0.2);
+        }
+
+        /* جدول سنوات الدراسة */
+        .years-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .years-table th {
+            background: var(--edu-blue);
+            color: white;
+            padding: 20px;
+            text-align: right;
+            font-size: 1.2em;
+        }
+
+        .years-table td {
+            padding: 18px 20px;
+            border-bottom: 1px solid #eee;
+            text-align: right;
+            background: white;
+            transition: all 0.3s ease;
+        }
+
+        .years-table tr:hover td {
+            background: var(--edu-light-blue);
+            transform: translateX(-5px);
+        }
+
+        /* شريط البحث */
+        .search-bar {
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 18px 50px 18px 20px;
+            border: 3px solid var(--edu-blue);
+            border-radius: 15px;
+            font-size: 1.1em;
+            background: var(--bg-card);
+            color: var(--text-primary);
+            box-shadow: 0 5px 15px var(--shadow-color);
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            box-shadow: 0 10px 30px rgba(52, 152, 219, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.3em;
+            color: var(--edu-blue);
+        }
+
+        /* تصميم متجاوب */
+        @media (max-width: 992px) {
+            .college-detail {
+                padding: 30px;
+            }
+            
+            .detail-title {
+                font-size: 2.2em;
+            }
+            
+            .edu-icon {
+                font-size: 4em;
+            }
+            
+            .video-container iframe {
+                height: 350px;
+            }
+            
+            .detail-section {
+                padding: 30px;
+            }
+            
+            .section-title {
+                font-size: 1.7em;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 30px auto;
+                padding: 0 15px;
+            }
+            
+            .college-detail {
+                padding: 25px 20px;
+                border-radius: 20px;
+            }
+            
+            .detail-title {
+                font-size: 1.8em;
+            }
+            
+            .logo {
+                font-size: 2em;
+            }
+            
+            .theme-toggle {
+                position: static;
+                transform: none;
+                margin: 10px auto;
+                display: block;
+                width: fit-content;
+            }
+            
+            .video-container iframe {
+                height: 250px;
+            }
+            
+            .stats-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .specialties-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .years-table {
+                font-size: 0.9em;
+            }
+            
+            .edu-button {
+                padding: 14px 25px;
+                font-size: 1em;
+                margin: 10px 5px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .stat-item {
+                padding: 25px 15px;
+            }
+            
+            .stat-number {
+                font-size: 2.5em;
+            }
+            
+            .detail-section {
+                padding: 20px 15px;
+            }
+            
+            .section-title {
+                font-size: 1.5em;
+            }
+            
+            .edu-button {
+                width: 100%;
+                margin: 10px 0;
+                justify-content: center;
+            }
+            
+            .buttons-container {
+                display: flex;
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <button class="theme-toggle" onclick="toggleTheme()" id="themeToggle">🌙</button>
+            <div class="logo">🍎 كلية التربية - الدليل الشامل</div>
+            <div class="subtitle">إعداد المعلمين · تطوير التعليم · بناء الأجيال</div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="college-detail">
+            <!-- زر العودة -->
+            <button class="back-button" onclick="goBack()">
+                <span>←</span>
+                العودة للصفحة الرئيسية
+            </button>
+            
+            <!-- العنوان والأيقونة -->
+            <h1 class="detail-title">كلية التربية في مصر</h1>
+            <div class="edu-icon">🍎</div>
+            
+            <!-- الفيديو التعريفي -->
+            <div class="video-container">
+                <iframe
+                    src="https://www.youtube-nocookie.com/embed/B1x_34XHwbA?rel=0"
+                    title="مؤتمر اختر كليتك 2025– كلية التربية"
+                    loading="lazy"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen>
+                </iframe>
+            </div>
+            
+            <!-- الإحصائيات -->
+            <div class="stats-container">
+                <div class="stat-item">
+                    <div class="stat-number">4</div>
+                    <div class="stat-label">سنوات الدراسة</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">24+</div>
+                    <div class="stat-label">كلية تربية في مصر</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">15+</div>
+                    <div class="stat-label">تخصص تربوي</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">95%</div>
+                    <div class="stat-label">نسبة التوظيف</div>
+                </div>
+            </div>
+            
+            <!-- نظرة عامة -->
+            <div class="detail-section">
+                <h2 class="section-title">📖 نظرة عامة عن كلية التربية</h2>
+                <div class="section-content">
+                    <p>كلية التربية هي إحدى الكليات العملية الهامة التي تهدف إلى إعداد وتأهيل المعلمين والتربويين وفق أحدث النظريات التربوية.</p>
+                    <p>تستمر الدراسة في كلية التربية لمدة 4 سنوات دراسية، تركز خلالها على الجانب النظري والتطبيقي من خلال التدريب الميداني في المدارس والمعامل التربوية.</p>
+                    <p>تهدف الكلية إلى تخريج معلمين متميزين قادرين على النهوض بالعملية التعليمية وتطوير المنظومة التربوية في مصر.</p>
+                </div>
+            </div>
+            
+            <!-- التخصصات -->
+            <div class="detail-section">
+                <h2 class="section-title">🎯 التخصصات التربوية الرئيسية</h2>
+                <div class="section-content">
+                    <p>تقدم كليات التربية في مصر مجموعة متنوعة من التخصصات التربوية التي تناسب مختلف الميول والقدرات:</p>
+                    <div class="specialties-grid">
+                        <div class="specialty-item">تربية أساسي (معلم فصل)</div>
+                        <div class="specialty-item">تربية رياضيات</div>
+                        <div class="specialty-item">تربية علوم</div>
+                        <div class="specialty-item">تربية لغة عربية</div>
+                        <div class="specialty-item">تربية لغة إنجليزية</div>
+                        <div class="specialty-item">تربية دراسات اجتماعية</div>
+                        <div class="specialty-item">تربية طفل (رياض أطفال)</div>
+                        <div class="specialty-item">تربية خاصة (تربية فكرية)</div>
+                        <div class="specialty-item">تربية موسيقية</div>
+                        <div class="specialty-item">تربية فنية</div>
+                        <div class="specialty-item">تربية رياضية</div>
+                        <div class="specialty-item">تكنولوجيا التعليم</div>
+                        <div class="specialty-item">علم النفس التربوي</div>
+                        <div class="specialty-item">الإدارة التربوية</div>
+                        <div class="specialty-item">المناهج وطرق التدريس</div>
+                        <div class="specialty-item">الإرشاد النفسي</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- الجامعات -->
+            <div class="detail-section university-selector">
+                <h2 class="section-title">🏛️ جميع الجامعات المصرية التي تضم كلية التربية</h2>
+                
+                <!-- شريط البحث -->
+                <div class="search-bar">
+                    <input type="text" class="search-input" id="universitySearch" placeholder="🔍 ابحث عن جامعة..." onkeyup="searchUniversities()">
+                </div>
+                
+                <div class="section-content">
+                    <div class="custom-select">
+                        <button class="select-button" onclick="toggleUniversityList()">
+                            <span>اختر جامعة لعرض تفاصيلها</span>
+                            <span>▼</span>
+                        </button>
+                        <div class="options-list" id="universityOptions">
+                            <!-- ستتم تعبئته ديناميكياً -->
+                        </div>
+                    </div>
+                    
+                    <div class="university-detail" id="universityDetail">
+                        <!-- سيتم تعبئته بالـ JavaScript -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- متطلبات القبول -->
+            <div class="detail-section">
+                <h2 class="section-title">📊 متطلبات وشروط القبول</h2>
+                <div class="section-content">
+                    <div class="info-grid">
+                        <div class="info-card">
+                            <div class="info-title">📈 المجموع الكلي</div>
+                            <div class="info-content">يختلف حسب الجامعة: 70% للجامعات الحكومية الجديدة، 75% للجامعات المتوسطة، 80%+ للجامعات القمة مثل عين شمس والمنصورة</div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-title">📝 اختبارات القبول</div>
+                            <div class="info-content">معظم كليات التربية تتطلب اختبار قدرات (لغوي، رياضي، نفسي) ومقابلة شخصية لتقييم aptitude التدريس</div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-title">🎤 المهارات الشخصية</div>
+                            <div class="info-content">القدرة على التواصل، الصوت الواضح، الشخصية القيادية، حب العمل مع الأطفال والمراهقين</div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-title">🌐 لغة الدراسة</div>
+                            <div class="info-content">الدراسة باللغة العربية في معظم الكليات، مع متطلبات إجادة اللغة الإنجليزية للمتخصصين في اللغات</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- سنوات الدراسة -->
+            <div class="detail-section">
+                <h2 class="section-title">📅 خطة سنوات الدراسة</h2>
+                <div class="section-content">
+                    <table class="years-table">
+                        <thead>
+                            <tr>
+                                <th>المرحلة</th>
+                                <th>المحتوى الدراسي</th>
+                                <th>المهارات المكتسبة</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>السنة الأولى</td>
+                                <td>أساسيات التربية، علم النفس التربوي، لغة عربية، لغة إنجليزية، تكنولوجيا التعليم</td>
+                                <td>أساسيات العلوم التربوية والنفسية</td>
+                            </tr>
+                            <tr>
+                                <td>السنة الثانية</td>
+                                <td>مناهج وطرق تدريس، تقنيات التعليم، مادة التخصص، إدارة مدرسية، إحصاء تربوي</td>
+                                <td>مهارات التخطيط للدرس وتصميم الأنشطة</td>
+                            </tr>
+                            <tr>
+                                <td>السنة الثالثة</td>
+                                <td>تدريب ميداني (1)، قياس وتقويم، أصول التربية، تخصص متقدم، بحث تربوي</td>
+                                <td>مهارات التدريس الفعلي والتقييم</td>
+                            </tr>
+                            <tr>
+                                <td>السنة الرابعة</td>
+                                <td>تدريب ميداني (2)، مشروع التخرج، قضايا معاصرة في التعليم، إرشاد نفسي، إعداد المعلم</td>
+                                <td>مهارات التدريس المتقدمة والإرشاد</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- فرص العمل -->
+            <div class="detail-section">
+                <h2 class="section-title">💼 فرص العمل بعد التخرج</h2>
+                <div class="section-content">
+                    <p>يتوفر للخريجين فرص عمل واسعة في القطاعات التالية:</p>
+                    <ul>
+                        <li><strong>وزارة التربية والتعليم:</strong> معلمين في المدارس الحكومية (الابتدائي، الإعدادي، الثانوي)</li>
+                        <li><strong>المدارس الخاصة والدولية:</strong> معلمين بمستويات رواتب أعلى</li>
+                        <li><strong>رياض الأطفال والحضانات:</strong> لمتخصصي تربية الطفل</li>
+                        <li><strong>مدارس التربية الخاصة:</strong> لمتخصصي التربية الخاصة</li>
+                        <li><strong>مراكز التدريب والتأهيل:</strong> مدربين في المراكز التدريبية</li>
+                        <li><strong>الإدارات التعليمية:</strong> موظفين في الإدارات والمديريات التعليمية</li>
+                        <li><strong>المؤسسات التعليمية:</strong> العمل في الجامعات بعد استكمال الدراسات العليا</li>
+                        <li><strong>مراكز البحوث التربوية:</strong> باحثين في مجال التربية والتعليم</li>
+                        <li><strong>المؤسسات الثقافية:</strong> متاحف، مكتبات، مراكز ثقافية</li>
+                        <li><strong>العمل الحر:</strong> تدريس خصوصي، تأسيس حضانات، مراكز تدريب</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- أقسام كلية التربية -->
+            <div class="detail-section">
+                <h2 class="section-title">🏢 أقسام كلية التربية</h2>
+                <div class="section-content">
+                    <p>بناءً على نموذج كلية التربية بجامعة عين شمس (كأحد النماذج الرائدة):</p>
+                    <div class="info-grid">
+                        <div class="info-card">
+                            <div class="info-title">👨‍🏫 قسم أصول التربية</div>
+                            <div class="info-content">يدرس الفلسفات التربوية، نظريات التعلم، وتاريخ التربية عبر العصور</div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-title">🧠 قسم علم النفس التربوي</div>
+                            <div class="info-content">يركز على سيكولوجية التعلم، النمو النفسي، والقياس والتقويم</div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-title">📚 قسم المناهج وطرق التدريس</div>
+                            <div class="info-content">يتناول تصميم المناهج، استراتيجيات التدريس، وتطوير المواد التعليمية</div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-title">🏫 قسم الإدارة التربوية</div>
+                            <div class="info-content">يتخصص في إدارة المؤسسات التعليمية، التخطيط التربوي، والجودة</div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-title">👶 قسم تربية الطفل</div>
+                            <div class="info-content">يركز على تعليم ما قبل المدرسة، تنمية الطفولة، وبرامج الحضانات</div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-title">🎓 قسم التربية الخاصة</div>
+                            <div class="info-content">يتناول تعليم ذوي الاحتياجات الخاصة، التربية الفكرية، وصعوبات التعلم</div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-title">💻 قسم تكنولوجيا التعليم</div>
+                            <div class="info-content">يركز على تطبيقات التكنولوجيا في التعليم، التعليم الإلكتروني، والوسائل التعليمية</div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-title">🗣️ قسم الصحة النفسية والإرشاد</div>
+                            <div class="info-content">يتناول الإرشاد النفسي، الصحة النفسية للمعلم والطالب، وحل المشكلات</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- معلومات التدريب الميداني -->
+            <div class="detail-section highlight-section">
+                <h2 class="section-title">🎯 التدريب الميداني والعملي</h2>
+                <div class="section-content">
+                    <p>يعد التدريب الميداني الركيزة الأساسية في برنامج إعداد المعلم بكليات التربية:</p>
+                    <ul>
+                        <li><strong>التدريب الميداني (1):</strong> في السنة الثالثة، يركز على الملاحظة والمشاركة المحدودة</li>
+                        <li><strong>التدريب الميداني (2):</strong> في السنة الرابعة، يركز على التدريس الفعلي تحت الإشراف</li>
+                        <li><strong>مدة التدريب:</strong> فصل دراسي كامل (15 أسبوع) لكل تدريب</li>
+                        <li><strong>المدارس المتعاونة:</strong> جميع أنواع المدارس (حكومية، خاصة، لغات، تجريبية)</li>
+                        <li><strong>المشرفون:</strong> أساتذة متخصصون من الكلية + معلمون متمرسون من الميدان</li>
+                        <li><strong>التقييم:</strong> من خلال ملف الإنجاز، الملاحظة الصفية، والتقارير الأسبوعية</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- أزرار الإجراءات -->
+            <div class="buttons-container">
+                <button class="edu-button" onclick="showAdmissionForm()">
+                    📝 التقديم الإلكتروني
+                </button>
+                <button class="edu-button" onclick="downloadGuide()">
+                    📥 تحميل الدليل الكامل
+                </button>
+                <button class="edu-button" onclick="contactUnion()">
+                    📞 نقابة المعلمين
+                </button>
+                <button class="edu-button" onclick="compareSpecializations()">
+                    ⚖️ مقارنة التخصصات
+                </button>
+                <button class="edu-button" onclick="showTrainingOpportunities()">
+                    🎓 فرص التدريب الميداني
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // بيانات كاملة لكليات التربية في الجامعات المصرية
+        const educationUniversities = {
+            // الجامعات الحكومية (القمة)
+            'ain-shams-edu': {
+                name: "جامعة عين شمس - كلية التربية",
+                type: "حكومية",
+                location: "القاهرة",
+                established: 1972,
+                ranking: "أعرق كلية تربية في مصر",
+                specialties: ["تربية أساسي", "تربية رياضيات", "تربية علوم", "تربية لغة عربية", "تربية لغة إنجليزية", "تربية طفل"],
+                acceptanceRate: "80%+",
+                fees: "850 جنيه سنوياً",
+                phone: "02-26832450",
+                website: "www.education.asu.edu.eg",
+                departments: ["أصول التربية", "علم النفس التربوي", "المناهج وطرق التدريس", "الإدارة التربوية", "تربية الطفل", "الصحة النفسية"]
+            },
+            'cairo-edu': {
+                name: "جامعة القاهرة - كلية التربية",
+                type: "حكومية",
+                location: "الجيزة",
+                established: 1981,
+                ranking: "متميزة في البحث التربوي",
+                specialties: ["تربية أساسي", "تربية دراسات اجتماعية", "تربية لغة إنجليزية", "تربية رياضية", "تكنولوجيا التعليم"],
+                acceptanceRate: "82%+",
+                fees: "900 جنيه سنوياً",
+                phone: "02-35676200",
+                website: "www.education.cu.edu.eg",
+                departments: ["المناهج وطرق التدريس", "علم النفس التربوي", "الإدارة التربوية", "تكنولوجيا التعليم", "التربية الرياضية"]
+            },
+            'alexandria-edu': {
+                name: "جامعة الإسكندرية - كلية التربية",
+                type: "حكومية",
+                location: "الإسكندرية",
+                established: 1971,
+                ranking: "متميزة في إعداد معلمي اللغات",
+                specialties: ["تربية لغة عربية", "تربية لغة إنجليزية", "تربية لغة فرنسية", "تربية طفل", "تربية خاصة"],
+                acceptanceRate: "78%+",
+                fees: "820 جنيه سنوياً",
+                phone: "03-5975830",
+                website: "www.alexeducation.edu.eg",
+                departments: ["اللغات", "تربية الطفل", "التربية الخاصة", "علم النفس", "المناهج"]
+            },
+            'mansoura-edu': {
+                name: "جامعة المنصورة - كلية التربية",
+                type: "حكومية",
+                location: "المنصورة",
+                established: 1977,
+                ranking: "أفضل كلية تربية في الدلتا",
+                specialties: ["تربية أساسي", "تربية رياضيات", "تربية علوم", "تربية لغة عربية", "الإرشاد النفسي"],
+                acceptanceRate: "79%+",
+                fees: "800 جنيه سنوياً",
+                phone: "050-2200280",
+                website: "www.education.mans.edu.eg",
+                departments: ["أصول التربية", "علم النفس", "المناهج", "الإدارة", "الإرشاد النفسي"]
+            },
+            'assiut-edu': {
+                name: "جامعة أسيوط - كلية التربية",
+                type: "حكومية",
+                location: "أسيوط",
+                established: 1969,
+                ranking: "أفضل كلية تربية في صعيد مصر",
+                specialties: ["تربية أساسي", "تربية رياضيات", "تربية علوم", "تربية لغة عربية", "تربية دراسات اجتماعية"],
+                acceptanceRate: "77%+",
+                fees: "780 جنيه سنوياً",
+                phone: "088-2363360",
+                website: "www.aun.edu.eg/education",
+                departments: ["أصول التربية", "علم النفس", "المناهج", "الإدارة", "التربية العملية"]
+            },
+            // جامعات الدلتا
+            'tanta-edu': {
+                name: "جامعة طنطا - كلية التربية",
+                type: "حكومية",
+                location: "طنطا",
+                established: 1976,
+                ranking: "متميزة في وسط الدلتا",
+                specialties: ["تربية أساسي", "تربية رياضيات", "تربية علوم", "تربية لغة عربية", "تربية طفل"],
+                acceptanceRate: "76%+",
+                fees: "770 جنيه سنوياً",
+                phone: "040-3315150",
+                website: "www.tanta.edu.eg/education",
+                departments: ["أصول التربية", "علم النفس", "المناهج", "تربية الطفل", "الإدارة"]
+            },
+            'zagazig-edu': {
+                name: "جامعة الزقازيق - كلية التربية",
+                type: "حكومية",
+                location: "الزقازيق",
+                established: 1974,
+                ranking: "متميزة في الشرقية",
+                specialties: ["تربية أساسي", "تربية رياضيات", "تربية علوم", "تربية دراسات اجتماعية", "تربية رياضية"],
+                acceptanceRate: "75%+",
+                fees: "760 جنيه سنوياً",
+                phone: "055-2303190",
+                website: "www.zu.edu.eg/education",
+                departments: ["أصول التربية", "علم النفس", "المناهج", "التربية الرياضية", "الإدارة"]
+            },
+            'menoufia-edu': {
+                name: "جامعة المنوفية - كلية التربية",
+                type: "حكومية",
+                location: "شبين الكوم",
+                established: 1982,
+                ranking: "متميزة في المنوفية",
+                specialties: ["تربية أساسي", "تربية لغة عربية", "تربية لغة إنجليزية", "تربية طفل", "الإرشاد النفسي"],
+                acceptanceRate: "74%+",
+                fees: "750 جنيه سنوياً",
+                phone: "048-2233470",
+                website: "www.menofia.edu.eg/education",
+                departments: ["أصول التربية", "علم النفس", "اللغات", "تربية الطفل", "الإرشاد"]
+            },
+            'banha-edu': {
+                name: "جامعة بنها - كلية التربية",
+                type: "حكومية",
+                location: "بنها",
+                established: 1976,
+                ranking: "متميزة في القليوبية",
+                specialties: ["تربية أساسي", "تربية رياضيات", "تربية علوم", "تربية فنية", "تربية موسيقية"],
+                acceptanceRate: "73%+",
+                fees: "740 جنيه سنوياً",
+                phone: "013-3222460",
+                website: "www.bu.edu.eg/education",
+                departments: ["أصول التربية", "علم النفس", "المناهج", "التربية الفنية", "التربية الموسيقية"]
+            },
+            'kafrelsheikh-edu': {
+                name: "جامعة كفر الشيخ - كلية التربية",
+                type: "حكومية",
+                location: "كفر الشيخ",
+                established: 2006,
+                ranking: "سريعة التطور والتقدم",
+                specialties: ["تربية أساسي", "تربية رياضيات", "تربية علوم", "تكنولوجيا التعليم", "تربية طفل"],
+                acceptanceRate: "72%+",
+                fees: "730 جنيه سنوياً",
+                phone: "047-3220790",
+                website: "www.kfs.edu.eg/education",
+                departments: ["أصول التربية", "علم النفس", "المناهج", "تكنولوجيا التعليم", "تربية الطفل"]
+            },
+            'damietta-edu': {
+                name: "جامعة دمياط - كلية التربية",
+                type: "حكومية",
+                location: "دمياط",
+                established: 2012,
+                ranking: "متخصصة في تربية الطفل",
+                specialties: ["تربية طفل", "تربية أساسي", "تربية لغة عربية", "تربية لغة إنجليزية", "الإرشاد النفسي"],
+                acceptanceRate: "71%+",
+                fees: "720 جنيه سنوياً",
+                phone: "057-2369020",
+                website: "www.du.edu.eg/education",
+                departments: ["تربية الطفل", "أصول التربية", "علم النفس", "اللغات", "الإرشاد"]
+            },
+            // جامعات الصعيد
+            'sohag-edu': {
+                name: "جامعة سوهاج - كلية التربية",
+                type: "حكومية",
+                location: "سوهاج",
+                established: 2006,
+                ranking: "متميزة في صعيد مصر",
+                specialties: ["تربية أساسي", "تربية رياضيات", "تربية علوم", "تربية لغة عربية", "تربية دراسات اجتماعية"],
+                acceptanceRate: "70%+",
+                fees: "710 جنيه سنوياً",
+                phone: "093-4600030",
+                website: "www.sohag.edu.eg/education",
+                departments: ["أصول التربية", "علم النفس", "المناهج", "الإدارة", "التربية العملية"]
+            },
+            'qena-edu': {
+                name: "جامعة جنوب الوادي - كلية التربية (قنا)",
+                type: "حكومية",
+                location: "قنا",
+                established: 2000,
+                ranking: "متميزة في صعيد مصر",
+                specialties: ["تربية أساسي", "تربية رياضيات", "تربية علوم", "تربية لغة عربية", "تربية خاصة"],
+                acceptanceRate: "69%+",
+                fees: "700 جنيه سنوياً",
+                phone: "096-5210460",
+                website: "www.svu.edu.eg/education",
+                departments: ["أصول التربية", "علم النفس", "المناهج", "التربية الخاصة", "الإدارة"]
+            },
+            'minia-edu': {
+                name: "جامعة المنيا - كلية التربية",
+                type: "حكومية",
+                location: "المنيا",
+                established: 1976,
+                ranking: "متميزة في المنيا",
+                specialties: ["تربية أساسي", "تربية رياضيات", "تربية علوم", "تربية لغة إنجليزية", "الإرشاد النفسي"],
+                acceptanceRate: "73%+",
+                fees: "740 جنيه سنوياً",
+                phone: "086-2363130",
+                website: "www.minia.edu.eg/education",
+                departments: ["أصول التربية", "علم النفس", "المناهج", "اللغات", "الإرشاد"]
+            },
+            'fayoum-edu': {
+                name: "جامعة الفيوم - كلية التربية",
+                type: "حكومية",
+                location: "الفيوم",
+                established: 2005,
+                ranking: "متميزة في الفيوم",
+                specialties: ["تربية أساسي", "تربية رياضيات", "تربية علوم", "تربية طفل", "تكنولوجيا التعليم"],
+                acceptanceRate: "71%+",
+                fees: "720 جنيه سنوياً",
+                phone: "084-6340460",
+                website: "www.fayoum.edu.eg/education",
+                departments: ["أصول التربية", "علم النفس", "المناهج", "تربية الطفل", "تكنولوجيا التعليم"]
+            },
+            'beni-suef-edu': {
+                name: "جامعة بني سويف - كلية التربية",
+                type: "حكومية",
+                location: "بني سويف",
+                established: 2006,
+                ranking: "متميزة في بني سويف",
+                specialties: ["تربية أساسي", "تربية رياضيات", "تربية علوم", "تربية لغة عربية", "تربية دراسات اجتماعية"],
+                acceptanceRate: "70%+",
+                fees: "710 جنيه سنوياً",
+                phone: "082-2320020",
+                website: "www.bsu.edu.eg/education",
+                departments: ["أصول التربية", "علم النفس", "المناهج", "الإدارة", "التربية العملية"]
+            },
+            // جامعات قناة السويس
+            'suez-edu': {
+                name: "جامعة قناة السويس - كلية التربية",
+                type: "حكومية",
+                location: "الإسماعيلية",
+                established: 1976,
+                ranking: "متميزة في التربية العملية",
+                specialties: ["تربية أساسي", "تربية رياضيات", "تربية علوم", "تربية لغة إنجليزية", "الإرشاد النفسي"],
+                acceptanceRate: "74%+",
+                fees: "750 جنيه سنوياً",
+                phone: "064-3201130",
+                website: "www.suez.edu.eg/education",
+                departments: ["أصول التربية", "علم النفس", "المناهج", "اللغات", "الإرشاد"]
+            },
+            'port-said-edu': {
+                name: "جامعة بورسعيد - كلية التربية",
+                type: "حكومية",
+                location: "بورسعيد",
+                established: 2010,
+                ranking: "متخصصة في تربية الطفل",
+                specialties: ["تربية طفل", "تربية أساسي", "تربية لغة عربية", "تربية لغة إنجليزية", "تربية فنية"],
+                acceptanceRate: "68%+",
+                fees: "690 جنيه سنوياً",
+                phone: "066-3220460",
+                website: "www.psu.edu.eg/education",
+                departments: ["تربية الطفل", "أصول التربية", "علم النفس", "اللغات", "التربية الفنية"]
+            },
+            // جامعات أخرى
+            'helwan-edu': {
+                name: "جامعة حلوان - كلية التربية",
+                type: "حكومية",
+                location: "حلوان",
+                established: 1975,
+                ranking: "متميزة في التربية الفنية والموسيقية",
+                specialties: ["تربية فنية", "تربية موسيقية", "تربية رياضية", "تربية أساسي", "تربية طفل"],
+                acceptanceRate: "75%+",
+                fees: "760 جنيه سنوياً",
+                phone: "02-25550040",
+                website: "www.education.helwan.edu.eg",
+                departments: ["التربية الفنية", "التربية الموسيقية", "التربية الرياضية", "أصول التربية", "تربية الطفل"]
+            },
+            'luxor-edu': {
+                name: "جامعة الأقصر - كلية التربية",
+                type: "حكومية",
+                location: "الأقصر",
+                established: 2019,
+                ranking: "جديدة ومتطورة",
+                specialties: ["تربية أساسي", "تربية رياضيات", "تربية علوم", "تربية لغة عربية", "تكنولوجيا التعليم"],
+                acceptanceRate: "67%+",
+                fees: "680 جنيه سنوياً",
+                phone: "095-2360130",
+                website: "www.luxor.edu.eg/education",
+                departments: ["أصول التربية", "علم النفس", "المناهج", "تكنولوجيا التعليم", "الإدارة"]
+            },
+            'damanhour-edu': {
+                name: "جامعة دمنهور - كلية التربية",
+                type: "حكومية",
+                location: "دمنهور",
+                established: 2010,
+                ranking: "متميزة في البحيرة",
+                specialties: ["تربية أساسي", "تربية رياضيات", "تربية علوم", "تربية لغة إنجليزية", "الإرشاد النفسي"],
+                acceptanceRate: "70%+",
+                fees: "710 جنيه سنوياً",
+                phone: "045-3660020",
+                website: "www.damanhour.edu.eg/education",
+                departments: ["أصول التربية", "علم النفس", "المناهج", "اللغات", "الإرشاد"]
+            },
+            'al-azhar-edu': {
+                name: "جامعة الأزهر - كلية التربية",
+                type: "حكومية",
+                location: "القاهرة",
+                established: 1972,
+                ranking: "تابعة للأزهر الشريف",
+                specialties: ["تربية أساسي", "تربية دراسات إسلامية", "تربية لغة عربية", "تربية علوم شرعية", "تربية طفل"],
+                acceptanceRate: "76%+",
+                fees: "770 جنيه سنوياً",
+                phone: "02-26205220",
+                website: "www.azhar.edu.eg/education",
+                departments: ["أصول التربية", "الدراسات الإسلامية", "اللغة العربية", "العلوم الشرعية", "تربية الطفل"]
+            },
+            // الجامعات الخاصة
+            'british-edu': {
+                name: "الجامعة البريطانية في مصر - كلية التربية",
+                type: "خاصة",
+                location: "الشروق",
+                established: 2008,
+                ranking: "من أفضل الجامعات الخاصة في التربية",
+                specialties: ["تربية لغة إنجليزية", "تربية طفل", "تكنولوجيا التعليم", "الإدارة التربوية", "تربية خاصة"],
+                acceptanceRate: "78%+",
+                fees: "60,000 جنيه سنوياً",
+                phone: "02-26890050",
+                website: "www.bue.edu.eg/education",
+                departments: ["اللغة الإنجليزية", "تربية الطفل", "تكنولوجيا التعليم", "الإدارة التربوية", "التربية الخاصة"]
+            },
+            'ahram-canadian-edu': {
+                name: "جامعة أهرام الكندية - كلية التربية",
+                type: "خاصة",
+                location: "السادس من أكتوبر",
+                established: 2007,
+                ranking: "متميزة في تربية اللغات",
+                specialties: ["تربية لغة إنجليزية", "تربية لغة فرنسية", "تربية طفل", "الإرشاد النفسي", "تكنولوجيا التعليم"],
+                acceptanceRate: "75%+",
+                fees: "55,000 جنيه سنوياً",
+                phone: "02-38540350",
+                website: "www.acu.edu.eg/education",
+                departments: ["اللغات", "تربية الطفل", "الإرشاد النفسي", "تكنولوجيا التعليم", "المناهج"]
+            }
+        };
+
+        // إنشاء قائمة الجامعات في القائمة المنسدلة
+        function populateUniversityList() {
+            const optionsList = document.getElementById('universityOptions');
+            let html = '';
+            
+            // الجامعات الحكومية (القمة)
+            html += '<div class="option-category">الجامعات الحكومية (القمة)</div>';
+            html += '<div class="option-item" onclick="showUniversityDetail(\'ain-shams-edu\')">جامعة عين شمس - كلية التربية</div>';
+            html += '<div class="option-item" onclick="showUniversityDetail(\'cairo-edu\')">جامعة القاهرة - كلية التربية</div>';
+            html += '<div class="option-item" onclick="showUniversityDetail(\'alexandria-edu\')">جامعة الإسكندرية - كلية التربية</div>';
+            html += '<div class="option-item" onclick="showUniversityDetail(\'mansoura-edu\')">جامعة المنصورة - كلية التربية</div>';
+            html += '<div class="option-item" onclick="showUniversityDetail(\'assiut-edu\')">جامعة أسيوط - كلية التربية</div>';
+            
+            // الجامعات الحكومية (الدلتا)
+            html += '<div class="option-category">الجامعات الحكومية (الدلتا)</div>';
+            html += '<div class="option-item" onclick="showUniversityDetail(\'tanta-edu\')">جامعة طنطا - كلية التربية</div>';
+            html += '<div class="option-item" onclick="showUniversityDetail(\'zagazig-edu\')">جامعة الزقازيق - كلية التربية</div>';
+            html += '<div class="option-item" onclick="showUniversityDetail(\'menoufia-edu\')">جامعة المنوفية - كلية التربية</div>';
+            html += '<div class="option-item" onclick="showUniversityDetail(\'banha-edu\')">جامعة بنها - كلية التربية</div>';
+            html += '<div class="option-item" onclick="showUniversityDetail(\'kafrelsheikh-edu\')">جامعة كفر الشيخ - كلية التربية</div>';
+            html += '<div class="option-item" onclick="showUniversityDetail(\'damietta-edu\')">جامعة دمياط - كلية التربية</div>';
+            
+            // الجامعات الحكومية (الصعيد)
+            html += '<div class="option-category">الجامعات الحكومية (الصعيد)</div>';
+            html += '<div class="option-item" onclick="showUniversityDetail(\'sohag-edu\')">جامعة سوهاج - كلية التربية</div>';
+            html += '<div class="option-item" onclick="showUniversityDetail(\'qena-edu\')">جامعة جنوب الوادي - كلية التربية</div>';
+            html += '<div class="option-item" onclick="showUniversityDetail(\'minia-edu\')">جامعة المنيا - كلية التربية</div>';
+            html += '<div class="option-item" onclick="showUniversityDetail(\'fayoum-edu\')">جامعة الفيوم - كلية التربية</div>';
+            html += '<div class="option-item" onclick="showUniversityDetail(\'beni-suef-edu\')">جامعة بني سويف - كلية التربية</div>';
+            
+            // جامعات حكومية أخرى
+            html += '<div class="option-category">جامعات حكومية أخرى</div>';
+            html += '<div class="option-item" onclick="showUniversityDetail(\'suez-edu\')">جامعة قناة السويس - كلية التربية</div>';
+            html += '<div class="option-item" onclick="showUniversityDetail(\'port-said-edu\')">جامعة بورسعيد - كلية التربية</div>';
+            html += '<div class="option-item" onclick="showUniversityDetail(\'helwan-edu\')">جامعة حلوان - كلية التربية</div>';
+            html += '<div class="option-item" onclick="showUniversityDetail(\'luxor-edu\')">جامعة الأقصر - كلية التربية</div>';
+            html += '<div class="option-item" onclick="showUniversityDetail(\'damanhour-edu\')">جامعة دمنهور - كلية التربية</div>';
+            html += '<div class="option-item" onclick="showUniversityDetail(\'al-azhar-edu\')">جامعة الأزهر - كلية التربية</div>';
+            
+            // الجامعات الخاصة
+            html += '<div class="option-category">الجامعات الخاصة</div>';
+            html += '<div class="option-item" onclick="showUniversityDetail(\'british-edu\')">الجامعة البريطانية في مصر - كلية التربية</div>';
+            html += '<div class="option-item" onclick="showUniversityDetail(\'ahram-canadian-edu\')">جامعة أهرام الكندية - كلية التربية</div>';
+            
+            optionsList.innerHTML = html;
+        }
+
+        // وظيفة البحث في الجامعات
+        function searchUniversities() {
+            const searchTerm = document.getElementById('universitySearch').value.toLowerCase();
+            const optionItems = document.querySelectorAll('.option-item');
+            
+            optionItems.forEach(item => {
+                const text = item.textContent.toLowerCase();
+                if (text.includes(searchTerm)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // عرض تفاصيل الجامعة المحددة
+        function showUniversityDetail(universityId) {
+            const detailDiv = document.getElementById('universityDetail');
+            const uni = educationUniversities[universityId];
+            
+            if (!uni) return;
+            
+            const specialtiesList = uni.specialties.map(spec => `<li>${spec}</li>`).join('');
+            const departmentsList = uni.departments ? uni.departments.map(dept => `<li>${dept}</li>`).join('') : '';
+            
+            detailDiv.innerHTML = `
+                <h3 class="university-name">${uni.name}</h3>
+                <div style="text-align: center; margin-bottom: 20px;">
+                    <span style="background: ${uni.type === 'حكومية' ? '#3498db' : '#e74c3c'}; color: white; padding: 5px 15px; border-radius: 20px; font-weight: bold;">
+                        ${uni.type}
+                    </span>
+                    <span style="background: var(--edu-dark-blue); color: white; padding: 5px 15px; border-radius: 20px; font-weight: bold; margin-right: 10px;">
+                        ${uni.location}
+                    </span>
+                    <span style="background: #e67e22; color: white; padding: 5px 15px; border-radius: 20px; font-weight: bold;">
+                        تأسست ${uni.established}
+                    </span>
+                </div>
+                
+                <div class="info-grid">
+                    <div class="info-card">
+                        <div class="info-title">🏆 التصنيف</div>
+                        <div class="info-content">${uni.ranking}</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-title">🎯 التخصصات المتاحة</div>
+                        <div class="info-content"><ul>${specialtiesList}</ul></div>
+                    </div>
+                    ${departmentsList ? `
+                    <div class="info-card">
+                        <div class="info-title">🏢 الأقسام العلمية</div>
+                        <div class="info-content"><ul>${departmentsList}</ul></div>
+                    </div>` : ''}
+                    <div class="info-card">
+                        <div class="info-title">📊 نسبة القبول</div>
+                        <div class="info-content">${uni.acceptanceRate}</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-title">💰 الرسوم الدراسية</div>
+                        <div class="info-content">${uni.fees}</div>
+                    </div>
+                    ${uni.phone ? `
+                    <div class="info-card">
+                        <div class="info-title">📞 رقم الاتصال</div>
+                        <div class="info-content">${uni.phone}</div>
+                    </div>` : ''}
+                    ${uni.website ? `
+                    <div class="info-card">
+                        <div class="info-title">🌐 الموقع الإلكتروني</div>
+                        <div class="info-content"><a href="https://${uni.website}" target="_blank" style="color: white; text-decoration: underline;">${uni.website}</a></div>
+                    </div>` : ''}
+                </div>
+                
+                <div style="text-align: center; margin-top: 30px;">
+                    <button class="edu-button" onclick="applyToUniversity('${universityId}')">
+                        🎯 التقدم لهذه الجامعة
+                    </button>
+                    <button class="edu-button" onclick="viewUniversityMap('${uni.location}')">
+                        🗺️ عرض الموقع على الخريطة
+                    </button>
+                    <button class="edu-button" onclick="compareWithOther('${universityId}')">
+                        ⚖️ مقارنة مع جامعة أخرى
+                    </button>
+                    ${uni.type === 'حكومية' ? `
+                    <button class="edu-button" onclick="showScholarships('${universityId}')">
+                        🎓 المنح الدراسية
+                    </button>` : ''}
+                </div>
+            `;
+            
+            detailDiv.classList.add('active');
+            document.getElementById('universityOptions').classList.remove('active');
+        }
+
+        // تبديل عرض قائمة الجامعات
+        function toggleUniversityList() {
+            const optionsList = document.getElementById('universityOptions');
+            optionsList.classList.toggle('active');
+        }
+
+        // إغلاق القائمة عند النقر خارجها
+        document.addEventListener('click', function(event) {
+            const optionsList = document.getElementById('universityOptions');
+            const selectButton = document.querySelector('.select-button');
+            
+            if (optionsList && selectButton && 
+                !optionsList.contains(event.target) && 
+                !selectButton.contains(event.target)) {
+                optionsList.classList.remove('active');
+            }
+        });
+
+        // وظائف الأزرار
+        function showAdmissionForm() {
+            alert("نموذج التقديم الإلكتروني للالتحاق بكليات التربية\n\nسيتم تحويلك إلى صفحة التقديم الإلكتروني الموحد لكليات التربية المصرية...");
+        }
+
+        function downloadGuide() {
+            alert("جارٍ تحميل الدليل الكامل لكلية التربية في مصر 2025...\n\nالدليل يحتوي على معلومات عن جميع الجامعات، شروط القبول التفصيلية، الرسوم الدراسية، والتخصصات المتاحة في كل جامعة.");
+        }
+
+        function contactUnion() {
+            alert("نقابة المعلمين المصريين\n\n📞 الهاتف: 02-27949555\n📧 البريد الإلكتروني: info@teachers-egypt.org\n🏢 المقر الرئيسي: 15 شارع إبراهيم ناجي، الدقي، الجيزة\n🕐 أوقات العمل: من الأحد إلى الخميس، 9 صباحاً - 4 مساءً");
+        }
+
+        function compareSpecializations() {
+            alert("أداة مقارنة التخصصات التربوية\n\nاختر تخصصين تربويين لمقارنتهما في: الفرص الوظيفية، الرواتب المتوقعة، صعوبة الدراسة، ومتطلبات سوق العمل.");
+        }
+
+        function showTrainingOpportunities() {
+            alert("فرص التدريب الميداني والمدارس المتعاونة\n\nعرض لجميع المدارس المتعاونة مع كليات التربية، برامج التدريب الميداني، ومتطلبات التخرج من التدريب.");
+        }
+
+        function applyToUniversity(universityId) {
+            const uniName = educationUniversities[universityId]?.name || "الجامعة المحددة";
+            alert(`تقديم طلب الالتحاق بـــ\n${uniName}\n\nسيتم تحويلك إلى صفحة التقديم الخاصة بالجامعة...`);
+        }
+
+        function viewUniversityMap(location) {
+            alert(`عرض موقع الجامعة على الخريطة\n\nسيتم فتح خريطة جوجل للبحث عن: ${location}`);
+            // window.open(`https://www.google.com/maps/search/${encodeURIComponent(location)}`, '_blank');
+        }
+
+        function compareWithOther(universityId) {
+            alert("مقارنة الجامعات\n\nاختر جامعة أخرى لمقارنتها مع الجامعة الحالية في: الرسوم، التخصصات، التصنيف، وفرص التدريب الميداني.");
+        }
+
+        function showScholarships(universityId) {
+            const uniName = educationUniversities[universityId]?.name || "الجامعة المحددة";
+            alert(`المنح الدراسية في ${uniName}\n\n- منحة التفوق العلمي (للمجموع الأعلى)\n- منحة أبناء المعلمين\n- منحة الطالب المتفوق مادياً\n- منحة التفوق في اختبار القدرات\n- منح خاصة لأبناء المحافظات الحدودية`);
+        }
+
+        // وظيفة العودة
+        function goBack() {
+            alert("العودة للصفحة الرئيسية\n\nفي التطبيق الكامل، ستكون هناك وظيفة للعودة للصفحة الرئيسية للدليل الشامل للكليات.");
+        }
+
+        // تبديل الوضع الليلي/النهاري
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            const themeToggle = document.getElementById('themeToggle');
+            themeToggle.textContent = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
+            
+            localStorage.setItem('theme', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+        }
+
+        // تحميل تفضيل الوضع عند بدء التحميل
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-mode');
+                document.getElementById('themeToggle').textContent = '☀️';
+            }
+            
+            // تعبئة قائمة الجامعات
+            populateUniversityList();
+            
+            // إظهار أول جامعة بشكل افتراضي
+            showUniversityDetail('ain-shams-edu');
+            
+            // إضافة تأثيرات الظهور المتدرج
+            setTimeout(() => {
+                const sections = document.querySelectorAll('.detail-section');
+                sections.forEach((section, index) => {
+                    setTimeout(() => {
+                        section.style.opacity = '1';
+                        section.style.transform = 'translateY(0)';
+                    }, index * 200);
+                });
+            }, 500);
+        });
+
+        // تهيئة تأثيرات الظهور
+        document.querySelectorAll('.detail-section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(30px)';
+            section.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+        });
+    </script>
+    <script src="faculty-videos.js"></script>
+</body>
+</html>

@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>كلية الآداب — دليل الكليات المصرية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+    :root{
+        --parchment:#efe4c8;
+        --parchment-deep:#e2d3ab;
+        --panel:#f7f0dc;
+        --ink:#241f2b;
+        --ink-soft:#564d61;
+        --wine:#7c1f3d;
+        --wine-deep:#551429;
+        --gold:#a9792c;
+        --gold-soft:#c9a355;
+        --forest:#33513f;
+        --forest-soft:#4d715b;
+        --rule: rgba(36,31,43,0.18);
+        --shadow: 0 18px 40px rgba(36,20,10,0.22);
+    }
+    body.night{
+        --parchment:#1b1620;
+        --parchment-deep:#241c2b;
+        --panel:#241c2b;
+        --ink:#ecdfc4;
+        --ink-soft:#c9bba0;
+        --wine:#e08aa4;
+        --wine-deep:#c96685;
+        --gold:#d8b56a;
+        --gold-soft:#e7cd93;
+        --forest:#8fbba1;
+        --forest-soft:#a6cdb6;
+        --rule: rgba(236,223,196,0.16);
+        --shadow: 0 18px 40px rgba(0,0,0,0.5);
+    }
+    *{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{
+        background:var(--parchment);
+        color:var(--ink);
+        font-family:'Cairo',sans-serif;
+        line-height:1.8;
+        transition:background .4s ease,color .4s ease;
+        background-image:
+            radial-gradient(circle at 12% 8%, rgba(124,31,61,0.05), transparent 40%),
+            radial-gradient(circle at 90% 85%, rgba(51,81,63,0.06), transparent 45%);
+    }
+    ::selection{background:var(--wine);color:var(--panel);}
+    a{color:inherit;}
+    h1,h2,h3,.display{font-family:'Amiri',serif;}
+
+    /* ===== طبقة زخرفية للحواف ===== */
+    .rule-line{
+        display:flex;align-items:center;justify-content:center;gap:14px;
+        color:var(--gold); margin:18px auto; width:min(420px,80%);
+    }
+    .rule-line svg{flex:0 0 auto;}
+    .rule-line::before,.rule-line::after{
+        content:'';flex:1;height:1px;background:linear-gradient(90deg, transparent, var(--gold-soft), transparent);
+    }
+
+    /* ===== الهيدر ===== */
+    header{
+        position:relative;
+        background:
+            radial-gradient(ellipse at top, rgba(233,204,147,0.14), transparent 60%),
+            linear-gradient(160deg, var(--wine-deep) 0%, var(--wine) 55%, #3a1024 100%);
+        color:#f4e9d2;
+        padding:70px 20px 60px;
+        text-align:center;
+        overflow:hidden;
+    }
+    header::after{
+        content:'';position:absolute;inset:0;
+        background-image:repeating-linear-gradient(135deg, rgba(233,204,147,0.05) 0 2px, transparent 2px 26px);
+        pointer-events:none;
+    }
+    .toolbar{
+        position:absolute; top:24px; inset-inline-start:24px;
+        display:flex; gap:10px; z-index:5;
+    }
+    .toolbar button{
+        background:rgba(244,233,210,0.12);
+        border:1px solid rgba(244,233,210,0.4);
+        color:#f4e9d2;
+        padding:10px 18px;
+        border-radius:999px;
+        cursor:pointer;
+        font-family:'Cairo',sans-serif;
+        font-size:0.95em;
+        transition:all .25s ease;
+        backdrop-filter:blur(4px);
+    }
+    .toolbar button:hover{background:rgba(244,233,210,0.25); transform:translateY(-2px);}
+
+    .quill-mark{width:70px;height:70px;margin:0 auto 18px;color:#e9cc93;}
+    .eyebrow{
+        letter-spacing:0.35em; font-size:0.78em; color:var(--gold-soft);
+        text-transform:uppercase; margin-bottom:14px;
+    }
+    header h1{
+        font-size:clamp(2.4em,6vw,3.6em);
+        font-weight:700;
+        margin-bottom:10px;
+        text-shadow:0 4px 24px rgba(0,0,0,0.35);
+    }
+    header p.tagline{
+        font-size:1.15em; color:#e6d3ac; max-width:620px; margin:14px auto 0;
+    }
+    .frame-corner{position:absolute; width:64px;height:64px; color:rgba(233,204,147,0.55);}
+    .frame-corner.tl{top:18px; inset-inline-start:18px;}
+    .frame-corner.tr{top:18px; inset-inline-end:18px; transform:scaleX(-1);}
+
+    /* ===== الحاوية العامة ===== */
+    .wrap{max-width:1180px; margin:0 auto; padding:0 22px;}
+    .sheet{
+        background:var(--panel);
+        border:1px solid var(--rule);
+        border-radius:6px;
+        box-shadow:var(--shadow);
+        padding:46px 44px;
+        margin-top:-46px;
+        position:relative;
+        z-index:4;
+    }
+    section{margin:70px 0;}
+    .section-head{
+        display:flex; align-items:baseline; gap:16px; margin-bottom:28px;
+        border-bottom:2px solid var(--rule); padding-bottom:14px;
+    }
+    .section-head .no{
+        font-family:'Amiri',serif; font-size:1.6em; color:var(--gold); font-weight:700;
+    }
+    .section-head h2{font-size:1.9em; color:var(--wine); font-weight:700;}
+    body.night .section-head h2{color:var(--wine);}
+    .section-head .kicker{
+        margin-inline-start:auto; font-size:0.85em; color:var(--ink-soft); letter-spacing:0.06em;
+    }
+    p{color:var(--ink-soft); margin-bottom:14px; font-size:1.04em;}
+    strong{color:var(--ink);}
+
+    /* ===== إحصاءات ===== */
+    .stats{
+        display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+        gap:2px; background:var(--rule); border:1px solid var(--rule); border-radius:6px; overflow:hidden;
+        margin:36px 0;
+    }
+    .stat{background:var(--panel); padding:26px 18px; text-align:center;}
+    .stat .num{font-family:'Amiri',serif; font-size:2.4em; color:var(--wine); font-weight:700;}
+    .stat .lbl{color:var(--ink-soft); font-size:0.92em; margin-top:4px;}
+
+    /* ===== الخط الزمني ===== */
+    .timeline{position:relative; padding-inline-start:34px; margin-top:30px;}
+    .timeline::before{
+        content:''; position:absolute; inset-inline-start:6px; top:6px; bottom:6px; width:2px;
+        background:linear-gradient(var(--gold-soft), var(--wine));
+    }
+    .tl-item{position:relative; padding-bottom:30px;}
+    .tl-item:last-child{padding-bottom:0;}
+    .tl-item::before{
+        content:''; position:absolute; inset-inline-start:-34px; top:4px;
+        width:14px; height:14px; border-radius:50%;
+        background:var(--panel); border:3px solid var(--gold);
+    }
+    .tl-year{font-family:'Amiri',serif; color:var(--wine); font-weight:700; font-size:1.2em;}
+    .tl-item p{margin-top:4px; margin-bottom:0;}
+
+    /* ===== خزانة الأقسام (رفوف كتب) ===== */
+    .shelf-note{margin-bottom:22px;}
+    .shelf{
+        display:flex; gap:10px; overflow-x:auto; padding:20px 6px 26px;
+        scrollbar-width:thin;
+    }
+    .book{
+        flex:0 0 auto; width:64px; min-height:230px;
+        border-radius:6px 6px 3px 3px;
+        display:flex; align-items:center; justify-content:center;
+        writing-mode:vertical-rl; text-orientation:mixed;
+        color:#f4e9d2; font-weight:600; letter-spacing:0.03em;
+        padding:16px 0; cursor:default;
+        box-shadow:inset 0 0 0 1px rgba(255,255,255,0.08), 0 8px 16px rgba(0,0,0,0.18);
+        transition:transform .35s cubic-bezier(.2,.9,.3,1.3), box-shadow .35s ease;
+        position:relative;
+    }
+    .book span{font-size:0.95em;}
+    .book:hover{transform:translateY(-16px) rotate(-1.5deg); box-shadow:0 20px 30px rgba(0,0,0,0.28);}
+    .book:nth-child(6n+1){background:linear-gradient(180deg,var(--wine),var(--wine-deep));}
+    .book:nth-child(6n+2){background:linear-gradient(180deg,var(--forest),#20342a);}
+    .book:nth-child(6n+3){background:linear-gradient(180deg,var(--gold),#7a591f);}
+    .book:nth-child(6n+4){background:linear-gradient(180deg,#4a4370,#2c2850);}
+    .book:nth-child(6n+5){background:linear-gradient(180deg,#8a4a2c,#5c3019);}
+    .book:nth-child(6n+6){background:linear-gradient(180deg,#2e6b6b,#1c4444);}
+
+    /* ===== فهرس الجامعات ===== */
+    .catalog-search{
+        display:flex; align-items:center; gap:10px;
+        background:var(--parchment-deep); border:1px solid var(--rule); border-radius:999px;
+        padding:12px 20px; margin-bottom:26px;
+    }
+    .catalog-search input{
+        border:none; background:transparent; outline:none; flex:1;
+        font-family:'Cairo',sans-serif; font-size:1em; color:var(--ink);
+    }
+    .catalog{
+        display:grid; grid-template-columns:1fr 1fr; gap:0 40px;
+    }
+    .catalog-group{margin-bottom:8px;}
+    .catalog-group h4{
+        font-family:'Amiri',serif; color:var(--gold); font-size:1.05em; margin:18px 0 6px;
+        border-bottom:1px dashed var(--rule); padding-bottom:6px;
+    }
+    .catalog-item{
+        display:flex; align-items:baseline; gap:8px; width:100%;
+        background:none; border:none; text-align:right; cursor:pointer;
+        padding:9px 4px; font-family:'Cairo',sans-serif; color:var(--ink-soft);
+        font-size:0.98em; border-radius:4px;
+    }
+    .catalog-item .name{white-space:nowrap;}
+    .catalog-item .dots{flex:1; border-bottom:1px dotted var(--rule); transform:translateY(-4px);}
+    .catalog-item .pg{color:var(--gold); font-family:'Amiri',serif; font-weight:700;}
+    .catalog-item:hover, .catalog-item.active{color:var(--wine);}
+    .catalog-item.active .pg{color:var(--wine);}
+
+    .uni-card{
+        margin-top:34px; background:var(--parchment-deep); border-radius:10px;
+        border:1px solid var(--rule); padding:32px; display:none;
+        animation:reveal .5s ease;
+    }
+    .uni-card.show{display:block;}
+    @keyframes reveal{from{opacity:0; transform:translateY(14px);} to{opacity:1; transform:translateY(0);}}
+    .uni-card h3{color:var(--wine); font-size:1.6em; margin-bottom:10px;}
+    .badge-row{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;}
+    .badge{
+        padding:5px 14px; border-radius:999px; font-size:0.85em; font-weight:600;
+        border:1px solid var(--rule); color:var(--ink-soft); background:var(--panel);
+    }
+    .badge.gov{color:#fff; background:var(--forest); border-color:var(--forest);}
+    .uni-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px;}
+    .uni-field{background:var(--panel); border:1px solid var(--rule); border-radius:8px; padding:16px 18px;}
+    .uni-field .k{font-size:0.82em; color:var(--gold); font-weight:700; margin-bottom:6px;}
+    .uni-field .v{color:var(--ink); font-size:0.98em;}
+    .uni-field ul{padding-inline-start:18px;}
+    .uni-field li{margin-bottom:4px;}
+    .note{
+        margin-top:18px; background:rgba(169,121,44,0.08); border-inline-start:3px solid var(--gold);
+        padding:12px 16px; border-radius:6px; font-size:0.92em; color:var(--ink-soft);
+    }
+
+    /* ===== جدول الخطة الدراسية ===== */
+    table{width:100%; border-collapse:collapse; margin-top:10px;}
+    caption{caption-side:top;}
+    th{
+        background:var(--wine); color:#f4e9d2; text-align:start; padding:14px 16px;
+        font-family:'Amiri',serif; font-weight:700; font-size:1.05em;
+    }
+    th:first-child{border-radius:6px 0 0 0;}
+    th:last-child{border-radius:0 6px 0 0;}
+    td{padding:14px 16px; border-bottom:1px solid var(--rule); background:var(--panel); color:var(--ink-soft);}
+    tr:last-child td{border-bottom:none;}
+
+    /* ===== قوائم مصادر الرزق ===== */
+    .career-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px;}
+    .career-card{
+        background:var(--panel); border:1px solid var(--rule); border-radius:8px; padding:18px 20px;
+        border-top:3px solid var(--gold);
+    }
+    .career-card .t{font-weight:700; color:var(--wine); margin-bottom:6px;}
+    .career-card .d{font-size:0.94em; color:var(--ink-soft);}
+
+    footer{
+        text-align:center; padding:50px 20px 60px; color:var(--ink-soft);
+    }
+    footer .seal{width:46px;height:46px; margin:0 auto 14px; color:var(--gold);}
+
+    @media (max-width:820px){
+        .sheet{padding:30px 20px;}
+        .catalog{grid-template-columns:1fr;}
+        header{padding:56px 16px 46px;}
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <div class="frame-corner tl">
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4">
+            <path d="M4 4 H30 M4 4 V30"/>
+            <circle cx="4" cy="4" r="3"/>
+        </svg>
+    </div>
+    <div class="frame-corner tr">
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4">
+            <path d="M4 4 H30 M4 4 V30"/>
+            <circle cx="4" cy="4" r="3"/>
+        </svg>
+    </div>
+    <div class="toolbar">
+        <button onclick="toggleNight()" id="nightBtn">🕯️ وضع القراءة الليلية</button>
+    </div>
+
+    <svg class="quill-mark" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2">
+        <path d="M78 12 C55 22, 30 46, 22 82 C40 78, 58 66, 70 46 C80 30, 82 18, 78 12 Z"/>
+        <path d="M78 12 C60 30, 40 52, 22 82" stroke-linecap="round"/>
+        <path d="M20 84 L30 90" stroke-linecap="round"/>
+    </svg>
+
+    <div class="eyebrow">دليل الكليات المصرية</div>
+    <h1>كلية الآداب</h1>
+    <p class="tagline">من أقدم قواعد التعليم الإنساني في مصر — لغة، تاريخ، فلسفة، اجتماع، آثار، وفكر متجدد منذ عام 1908</p>
+    <div class="rule-line">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.5 7.5H22l-6 4.5 2.3 7.5-6.3-4.6L5.7 21.5 8 14 2 9.5h7.5z"/></svg>
+    </div>
+</header>
+
+<div class="wrap">
+<div class="sheet">
+
+    <!-- نظرة عامة -->
+    <section>
+        <div class="section-head"><span class="no">١</span><h2>نظرة عامة</h2></div>
+        <p>كلية الآداب هي أقدم أشكال الكليات النظرية في التعليم الجامعي المصري، وترتبط نشأتها بنشأة الجامعة المصرية نفسها. فحين تأسست "الجامعة الأهلية" عام 1908 كانت الدراسات الأدبية أهم شعبها، وحين تحولت إلى جامعة حكومية باسم "الجامعة المصرية" عام 1925 كانت كلية الآداب واحدة من أربع كليات فقط أسست عليها الجامعة، إلى جانب العلوم والطب والحقوق.</p>
+        <p>منذ ذلك الحين، أصبحت كلية الآداب نموذجًا تكرر إنشاؤه في كل جامعة مصرية جديدة تقريبًا، فهي الكلية التي تحتضن دراسة اللغة العربية وآدابها، واللغات الأجنبية، والتاريخ، والجغرافيا، والفلسفة، وعلم النفس، وعلم الاجتماع، والآثار، والمكتبات والمعلومات، إلى جانب برامج أحدث كالإعلام والترجمة التخصصية ونظم المعلومات الجغرافية.</p>
+        <div class="stats">
+            <div class="stat"><div class="num">1908</div><div class="lbl">تأسيس أول كلية آداب في مصر (القاهرة)</div></div>
+            <div class="stat"><div class="num">4</div><div class="lbl">سنوات الدراسة للحصول على الليسانس</div></div>
+            <div class="stat"><div class="num">+14</div><div class="lbl">قسمًا علميًا في المتوسط بكل كلية</div></div>
+            <div class="stat"><div class="num">+20</div><div class="lbl">جامعة مصرية حكومية بها كلية آداب</div></div>
+        </div>
+    </section>
+
+    <!-- التاريخ -->
+    <section>
+        <div class="section-head"><span class="no">٢</span><h2>محطات تاريخية موثقة</h2><span class="kicker">من مصادر الجامعات الرسمية</span></div>
+        <div class="timeline">
+            <div class="tl-item">
+                <div class="tl-year">1908</div>
+                <p>تأسيس "الجامعة الأهلية" (الجامعة المصرية) وكانت الدراسات الأدبية أهم أقسامها — النواة الأولى لكلية الآداب بجامعة القاهرة.</p>
+            </div>
+            <div class="tl-item">
+                <div class="tl-year">1925</div>
+                <p>صدور مرسوم إنشاء "الجامعة المصرية" الحكومية من أربع كليات هي الآداب والعلوم والطب والحقوق؛ وضمت لاحقًا مدرسة الآثار إلى كلية الآداب.</p>
+            </div>
+            <div class="tl-item">
+                <div class="tl-year">1939</div>
+                <p>إنشاء كلية الآداب بالإسكندرية كفرع لجامعة فؤاد الأول، لتصبح عام 1942 أول كلية جامعية مستقلة في الإسكندرية بعد إنشاء جامعة فاروق الأول.</p>
+            </div>
+            <div class="tl-item">
+                <div class="tl-year">1950</div>
+                <p>إنشاء كلية الآداب بجامعة عين شمس (جامعة إبراهيم باشا آنذاك)، وكانت أول كلية تُنشئ قسمًا مستقلًا للغات الشرقية وقسمًا للدراسات النفسية والاجتماعية بأسس حديثة.</p>
+            </div>
+            <div class="tl-item">
+                <div class="tl-year">1995</div>
+                <p>صدور القرار الجمهوري رقم 419 لسنة 1995 بإنشاء كلية الآداب المستقلة بجامعة أسيوط (بعد أن كانت برامج اللغات والتاريخ تُدرَّس ضمن معهد تابع منذ 1975)، وبدء الدراسة فعليًا في العام الجامعي 1996-1997.</p>
+            </div>
+            <div class="tl-item">
+                <div class="tl-year">اليوم</div>
+                <p>توجد كلية آداب في الغالبية العظمى من الجامعات الحكومية المصرية، وتخرّج آلاف الباحثين والمترجمين والمعلمين والإعلاميين سنويًا.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- خزانة الأقسام -->
+    <section>
+        <div class="section-head"><span class="no">٣</span><h2>خزانة الأقسام</h2><span class="kicker">مرّر أفقيًا لتصفّح الرفوف</span></div>
+        <p class="shelf-note">تختلف الأقسام المتاحة من جامعة لأخرى، لكنها تدور جميعًا حول هذه المحاور الأساسية التي توجد في أغلب كليات الآداب المصرية:</p>
+        <div class="shelf">
+            <div class="book"><span>اللغة العربية وآدابها</span></div>
+            <div class="book"><span>اللغة الإنجليزية وآدابها</span></div>
+            <div class="book"><span>اللغة الفرنسية وآدابها</span></div>
+            <div class="book"><span>اللغات الشرقية (فارسي - تركي)</span></div>
+            <div class="book"><span>التاريخ</span></div>
+            <div class="book"><span>الجغرافيا ونظم المعلومات</span></div>
+            <div class="book"><span>الفلسفة</span></div>
+            <div class="book"><span>علم النفس</span></div>
+            <div class="book"><span>علم الاجتماع</span></div>
+            <div class="book"><span>الآثار</span></div>
+            <div class="book"><span>المكتبات والمعلومات</span></div>
+            <div class="book"><span>الإعلام (في بعض الكليات)</span></div>
+            <div class="book"><span>الدراسات اليونانية واللاتينية</span></div>
+            <div class="book"><span>اللغة العبرية</span></div>
+        </div>
+    </section>
+
+    <!-- فهرس الجامعات -->
+    <section>
+        <div class="section-head"><span class="no">٤</span><h2>فهرس الجامعات</h2></div>
+        <p>اختر جامعة من الفهرس لعرض بيانات موثّقة عنها. البيانات المفصّلة أدناه مبنية على مصادر رسمية (مواقع الجامعات وويكيبيديا)، أما الجامعات غير المفصّلة فمذكورة لأن بها كلية آداب قائمة دون تفاصيل تاريخية مؤكدة هنا.</p>
+        <div class="catalog-search">
+            <span>🔍</span>
+            <input type="text" id="uniSearch" placeholder="ابحث باسم الجامعة..." onkeyup="filterCatalog()">
+        </div>
+        <div class="catalog" id="catalog"></div>
+        <div class="uni-card" id="uniCard"></div>
+    </section>
+
+    <!-- شروط القبول -->
+    <section>
+        <div class="section-head"><span class="no">٥</span><h2>شروط القبول العامة</h2></div>
+        <div class="career-grid">
+            <div class="career-card"><div class="t">📈 الحد الأدنى للتنسيق</div><div class="d">كلية الآداب من الكليات التي تقبل طلاب الشعبتين الأدبية والعلمية في أغلب الجامعات، وتتغيّر حدود القبول الدنيا كل عام حسب أعداد المتقدمين — راجع مكتب تنسيق القبول الرسمي كل عام.</div></div>
+            <div class="career-card"><div class="t">📝 التنسيق الداخلي للأقسام</div><div class="d">بعد القبول بالكلية، يجري تنسيق داخلي لتوزيع الطلاب على الأقسام حسب المجموع الكلي ورغبات الطالب.</div></div>
+            <div class="career-card"><div class="t">🌐 لغة الدراسة</div><div class="d">الدراسة باللغة العربية في أغلب الأقسام، باستثناء أقسام اللغات الأجنبية التي تُدرَّس فيها مواد التخصص بلغتها الأصلية.</div></div>
+            <div class="career-card"><div class="t">🎓 الدرجات العلمية</div><div class="d">تمنح الكلية درجة الليسانس (٤ سنوات)، ودبلومات الدراسات العليا، والماجستير، والدكتوراه في أغلب الأقسام.</div></div>
+        </div>
+    </section>
+
+    <!-- الخطة الدراسية -->
+    <section>
+        <div class="section-head"><span class="no">٦</span><h2>خطة سنوات الدراسة</h2></div>
+        <table>
+            <thead><tr><th>المرحلة</th><th>المحتوى العام</th></tr></thead>
+            <tbody>
+                <tr><td>السنة الأولى</td><td>مقررات عامة تأسيسية في التخصص الرئيسي، ومواد ثقافية عامة، ومدخل لعلوم اللغة أو التاريخ أو الاجتماع حسب القسم</td></tr>
+                <tr><td>السنة الثانية</td><td>تعمّق في مقررات القسم التخصصية، مع مقررات مساعدة من أقسام أخرى داخل الكلية</td></tr>
+                <tr><td>السنة الثالثة</td><td>مقررات متقدمة ومناهج بحث، وبداية التخصص الدقيق داخل القسم (كالأدب أو اللغويات أو التاريخ الحديث)</td></tr>
+                <tr><td>السنة الرابعة</td><td>مقررات تخصصية نهائية، ومشروع أو بحث تخرج، وتحضير لسوق العمل أو الدراسات العليا</td></tr>
+            </tbody>
+        </table>
+        <div class="note">ℹ️ عدد السنوات ونظام الدراسة (فصلي تقليدي أو ساعات معتمدة) يختلفان باختلاف الجامعة والقسم.</div>
+    </section>
+
+    <!-- فرص العمل -->
+    <section>
+        <div class="section-head"><span class="no">٧</span><h2>فرص العمل بعد التخرج</h2></div>
+        <div class="career-grid">
+            <div class="career-card"><div class="t">📚 التدريس والتعليم</div><div class="d">تدريس اللغة العربية أو اللغات الأجنبية أو التاريخ والجغرافيا بالمدارس، بعد استكمال الدبلوم المهني للمعلمين عند الحاجة</div></div>
+            <div class="career-card"><div class="t">🈯 الترجمة</div><div class="d">الترجمة التحريرية والفورية لخريجي أقسام اللغات، في مكاتب الترجمة والمنظمات والشركات</div></div>
+            <div class="career-card"><div class="t">📰 الإعلام والصحافة</div><div class="d">العمل بالصحافة المكتوبة والمرئية، خاصة لخريجي أقسام الإعلام واللغة العربية والإنجليزية</div></div>
+            <div class="career-card"><div class="t">🏺 الآثار والسياحة</div><div class="d">العمل بوزارة السياحة والآثار، والإرشاد السياحي، والمتاحف، لخريجي قسم الآثار</div></div>
+            <div class="career-card"><div class="t">📖 المكتبات والتوثيق</div><div class="d">العمل في المكتبات العامة والجامعية ومراكز الوثائق والأرشفة الرقمية</div></div>
+            <div class="career-card"><div class="t">🧠 الدعم النفسي والاجتماعي</div><div class="d">العمل في مجالات الإرشاد النفسي والخدمة الاجتماعية لخريجي علم النفس وعلم الاجتماع (بعد التأهيل اللازم)</div></div>
+            <div class="career-card"><div class="t">🏛️ الجهاز الإداري والدبلوماسي</div><div class="d">الوظائف الحكومية، ووزارة الخارجية بعد اجتياز اختباراتها الخاصة لخريجي اللغات والتاريخ</div></div>
+            <div class="career-card"><div class="t">🎓 الأكاديميا والبحث</div><div class="d">استكمال الماجستير والدكتوراه والعمل بالتدريس الجامعي والبحث العلمي</div></div>
+        </div>
+    </section>
+
+</div>
+</div>
+
+<footer>
+    <svg class="seal" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="50" cy="50" r="30"/>
+        <path d="M50 20 L56 42 L78 42 L60 55 L66 78 L50 64 L34 78 L40 55 L22 42 L44 42 Z" fill="currentColor" stroke="none" opacity="0.5"/>
+    </svg>
+    <div class="rule-line" style="width:200px;"></div>
+    <p style="color:inherit;">دليل معلوماتي — البيانات مبنية على مصادر رسمية للجامعات وويكيبيديا، وقد تتغير الأرقام (كالمصروفات وحدود القبول) سنويًا.</p>
+</footer>
+
+<script>
+const artsColleges = {
+    'cairo': {
+        name:'جامعة القاهرة',
+        type:'حكومية', gov:true,
+        location:'الجيزة',
+        established:'1908 — أقدم كلية آداب في مصر، ونواة الجامعة المصرية نفسها',
+        note:'افتُتحت الدراسة بمقرها الحالي بحديقة الأورمان عام 1929، وتضم مكتبة يعود تاريخها إلى 1932',
+        departments:['اللغة العربية وآدابها','اللغة الإنجليزية وآدابها','اللغة الفرنسية','اللغات الشرقية','التاريخ','الجغرافيا','الفلسفة','علم النفس','علم الاجتماع','المكتبات والمعلومات','الآثار','الدراسات اليونانية واللاتينية','وبرامج خاصة كالترجمة الإيطالية ونظم المعلومات الجغرافية'],
+        website:'artsportal.cu.edu.eg'
+    },
+    'ain-shams': {
+        name:'جامعة عين شمس',
+        type:'حكومية', gov:true,
+        location:'العباسية، القاهرة',
+        established:'1950 — أُنشئت مع تأسيس الجامعة (باسم جامعة إبراهيم باشا آنذاك)',
+        note:'أول كلية آداب تُنشئ قسمًا مستقلًا للغات الشرقية، وأول من أسس دراسة نفسية واجتماعية حديثة',
+        departments:['اللغة العربية وآدابها','اللغة العبرية وآدابها','اللغات الشرقية (فارسي، تركي)','اللغة الإنجليزية','اللغة الفرنسية','الحضارة الأوروبية القديمة','الجغرافيا (عامة ونظم معلومات)','التاريخ','وأقسام أخرى — إجمالي 16 قسمًا'],
+        website:'arts.asu.edu.eg'
+    },
+    'alexandria': {
+        name:'جامعة الإسكندرية',
+        type:'حكومية', gov:true,
+        location:'الإسكندرية',
+        established:'1939 كفرع لجامعة فؤاد الأول، ثم أول كلية جامعية مستقلة بالإسكندرية عام 1942',
+        note:'ترتكز على قاعدتين: الدراسات اللغوية والأدبية، والعلوم الاجتماعية — 15 قسمًا',
+        departments:['دراسات لغوية وأدبية متعددة','علوم اجتماعية (تاريخ، جغرافيا، اجتماع، نفس)','وأقسام أخرى حسب هيكل الكلية'],
+    },
+    'assiut': {
+        name:'جامعة أسيوط',
+        type:'حكومية', gov:true,
+        location:'أسيوط',
+        established:'1995 (قرار جمهوري رقم 419)، وبدء الدراسة فعليًا 1996-1997',
+        note:'كانت برامج اللغات والتاريخ والدراسات الأفريقية تُدرَّس ضمن معهد تابع منذ عام 1975 قبل استقلال الكلية',
+        departments:['اللغة العربية وآدابها','اللغة الإنجليزية','اللغة الفرنسية','اللغات الشرقية','التاريخ','الجغرافيا','الفلسفة','علم النفس','علم الاجتماع','الآثار','المكتبات والوثائق والمعلومات','الإعلام','الدراسات الإسلامية — 14 قسمًا'],
+        website:'aun.edu.eg/arts'
+    },
+    'helwan': {name:'جامعة حلوان', type:'حكومية', gov:true, location:'حلوان، القاهرة', established:'كلية قائمة ضمن هيكل جامعة حلوان', note:'من كليات الآداب الكبرى بمنطقة القاهرة الكبرى', departments:['أقسام لغوية وإنسانية متعددة حسب هيكل الكلية']},
+    'mansoura': {name:'جامعة المنصورة', type:'حكومية', gov:true, location:'المنصورة', established:'كلية قائمة ضمن هيكل جامعة المنصورة', note:'من أكبر كليات الآداب بالدلتا', departments:['أقسام لغوية وإنسانية متعددة حسب هيكل الكلية']},
+    'tanta': {name:'جامعة طنطا', type:'حكومية', gov:true, location:'طنطا', established:'كلية قائمة ضمن هيكل جامعة طنطا', note:'تخدم محافظات وسط الدلتا', departments:['أقسام لغوية وإنسانية متعددة حسب هيكل الكلية']},
+    'zagazig': {name:'جامعة الزقازيق', type:'حكومية', gov:true, location:'الزقازيق', established:'كلية قائمة ضمن هيكل جامعة الزقازيق', note:'تخدم محافظة الشرقية', departments:['أقسام لغوية وإنسانية متعددة حسب هيكل الكلية']},
+    'menoufia': {name:'جامعة المنوفية', type:'حكومية', gov:true, location:'شبين الكوم', established:'كلية قائمة ضمن هيكل جامعة المنوفية', note:'تخدم محافظة المنوفية', departments:['أقسام لغوية وإنسانية متعددة حسب هيكل الكلية']},
+    'minia': {name:'جامعة المنيا', type:'حكومية', gov:true, location:'المنيا', established:'كلية قائمة ضمن هيكل جامعة المنيا', note:'من كليات الآداب الرئيسية بصعيد مصر', departments:['أقسام لغوية وإنسانية متعددة حسب هيكل الكلية']},
+    'sohag': {name:'جامعة سوهاج', type:'حكومية', gov:true, location:'سوهاج', established:'أنشئت ضمن أوائل كليات جامعة سوهاج (كانت كلية آداب وعلوم عام 1975 قبل استقلال الجامعة)', note:'من أقدم مؤسسات التعليم الجامعي في سوهاج', departments:['أقسام لغوية وإنسانية متعددة حسب هيكل الكلية']},
+    'kafrelsheikh': {name:'جامعة كفر الشيخ', type:'حكومية', gov:true, location:'كفر الشيخ', established:'كلية قائمة ضمن هيكل جامعة كفر الشيخ', note:'تخدم محافظة كفر الشيخ', departments:['أقسام لغوية وإنسانية متعددة حسب هيكل الكلية']},
+    'fayoum': {name:'جامعة الفيوم', type:'حكومية', gov:true, location:'الفيوم', established:'كلية قائمة ضمن هيكل جامعة الفيوم', note:'تخدم محافظة الفيوم', departments:['أقسام لغوية وإنسانية متعددة حسب هيكل الكلية']},
+    'beni-suef': {name:'جامعة بني سويف', type:'حكومية', gov:true, location:'بني سويف', established:'كلية قائمة ضمن هيكل جامعة بني سويف', note:'تخدم محافظة بني سويف', departments:['أقسام لغوية وإنسانية متعددة حسب هيكل الكلية']},
+    'south-valley': {name:'جامعة جنوب الوادي', type:'حكومية', gov:true, location:'قنا', established:'كلية قائمة ضمن هيكل جامعة جنوب الوادي', note:'تخدم محافظات جنوب الصعيد', departments:['أقسام لغوية وإنسانية متعددة حسب هيكل الكلية']},
+    'aswan': {name:'جامعة أسوان', type:'حكومية', gov:true, location:'أسوان', established:'كلية قائمة ضمن هيكل جامعة أسوان', note:'تخدم محافظة أسوان', departments:['أقسام لغوية وإنسانية متعددة حسب هيكل الكلية']},
+    'damanhour': {name:'جامعة دمنهور', type:'حكومية', gov:true, location:'دمنهور', established:'كلية قائمة ضمن هيكل جامعة دمنهور', note:'تخدم محافظة البحيرة', departments:['أقسام لغوية وإنسانية متعددة حسب هيكل الكلية']},
+    'banha': {name:'جامعة بنها', type:'حكومية', gov:true, location:'بنها', established:'كلية قائمة ضمن هيكل جامعة بنها', note:'تخدم محافظة القليوبية', departments:['أقسام لغوية وإنسانية متعددة حسب هيكل الكلية']},
+    'damietta': {name:'جامعة دمياط', type:'حكومية', gov:true, location:'دمياط', established:'كلية قائمة ضمن هيكل جامعة دمياط', note:'تخدم محافظة دمياط', departments:['أقسام لغوية وإنسانية متعددة حسب هيكل الكلية']},
+    'suez-canal': {name:'جامعة قناة السويس', type:'حكومية', gov:true, location:'الإسماعيلية', established:'كلية قائمة ضمن هيكل جامعة قناة السويس', note:'تخدم مدن القناة', departments:['أقسام لغوية وإنسانية متعددة حسب هيكل الكلية']},
+    'port-said': {name:'جامعة بورسعيد', type:'حكومية', gov:true, location:'بورسعيد', established:'كلية قائمة ضمن هيكل جامعة بورسعيد', note:'تخدم محافظة بورسعيد', departments:['أقسام لغوية وإنسانية متعددة حسب هيكل الكلية']},
+};
+
+function renderCatalog(){
+    const gov = Object.entries(artsColleges).filter(([,u])=>u.gov);
+    const documented = ['cairo','ain-shams','alexandria','assiut'];
+    const groupA = gov.filter(([id])=>documented.includes(id));
+    const groupB = gov.filter(([id])=>!documented.includes(id));
+
+    const build = (arr) => arr.map(([id,u])=>`
+        <button class="catalog-item" data-id="${id}" onclick="showUni('${id}')">
+            <span class="name">${u.name}</span><span class="dots"></span><span class="pg">${u.location}</span>
+        </button>`).join('');
+
+    document.getElementById('catalog').innerHTML = `
+        <div class="catalog-group">
+            <h4>بيانات موثّقة بالتفصيل</h4>
+            ${build(groupA)}
+        </div>
+        <div class="catalog-group">
+            <h4>جامعات أخرى بها كلية آداب</h4>
+            ${build(groupB)}
+        </div>`;
+}
+
+function showUni(id){
+    const u = artsColleges[id];
+    if(!u) return;
+    document.querySelectorAll('.catalog-item').forEach(b=>b.classList.toggle('active', b.dataset.id===id));
+    const card = document.getElementById('uniCard');
+    card.innerHTML = `
+        <h3>${u.name} — كلية الآداب</h3>
+        <div class="badge-row">
+            <span class="badge gov">${u.type}</span>
+            <span class="badge">${u.location}</span>
+        </div>
+        <div class="uni-grid">
+            <div class="uni-field"><div class="k">التأسيس</div><div class="v">${u.established}</div></div>
+            <div class="uni-field"><div class="k">يُعرف عنها</div><div class="v">${u.note}</div></div>
+            <div class="uni-field"><div class="k">الأقسام</div><div class="v"><ul>${u.departments.map(d=>`<li>${d}</li>`).join('')}</ul></div></div>
+            ${u.website?`<div class="uni-field"><div class="k">الموقع الإلكتروني</div><div class="v"><a href="https://${u.website}" target="_blank" style="color:var(--wine); text-decoration:underline;">${u.website}</a></div></div>`:''}
+        </div>
+        <div class="note">ℹ️ الحدود الدنيا للقبول والمصروفات تتغير سنويًا؛ يُنصح بمراجعة موقع الجامعة أو مكتب تنسيق القبول الرسمي لأحدث الأرقام.</div>
+    `;
+    card.classList.add('show');
+    card.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+function filterCatalog(){
+    const term = document.getElementById('uniSearch').value.trim();
+    document.querySelectorAll('.catalog-item').forEach(item=>{
+        item.style.display = item.textContent.includes(term) ? 'flex' : 'none';
+    });
+}
+
+function toggleNight(){
+    document.body.classList.toggle('night');
+    const btn = document.getElementById('nightBtn');
+    btn.textContent = document.body.classList.contains('night') ? '☀️ الوضع النهاري' : '🕯️ وضع القراءة الليلية';
+    localStorage.setItem('artsTheme', document.body.classList.contains('night') ? 'night' : 'day');
+}
+
+document.addEventListener('DOMContentLoaded', ()=>{
+    if(localStorage.getItem('artsTheme')==='night'){
+        document.body.classList.add('night');
+        document.getElementById('nightBtn').textContent = '☀️ الوضع النهاري';
+    }
+    renderCatalog();
+    showUni('cairo');
+});
+</script>
+    <script src="faculty-videos.js"></script>
+</body>
+</html>

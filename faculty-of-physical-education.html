@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كلية التربية الرياضية - دليل الكليات المصرية</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --sport-green: #16a34a;
+            --sport-dark-green: #15803d;
+            --sport-light-green: #eefdf3;
+            --sport-gray: #34495e;
+            --sport-blue: #2563eb;
+            --sport-red: #e74c3c;
+            --bg-primary: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+            --bg-card: rgba(255, 255, 255, 0.95);
+            --text-primary: #333;
+            --text-secondary: #666;
+            --text-light: white;
+            --header-bg: rgba(255, 255, 255, 0.95);
+            --shadow-color: rgba(0, 0, 0, 0.2);
+            --section-bg: linear-gradient(135deg, #f5f7fa 0%, #d7e8dc 100%);
+        }
+
+        body.dark-mode {
+            --bg-primary: linear-gradient(135deg, #0f2b1e 0%, #16213e 100%);
+            --bg-card: rgba(30, 40, 35, 0.95);
+            --text-primary: #e0e0e0;
+            --text-secondary: #b0b0b0;
+            --text-light: #e0e0e0;
+            --header-bg: rgba(30, 40, 35, 0.95);
+            --shadow-color: rgba(0, 0, 0, 0.5);
+            --section-bg: linear-gradient(135deg, #1e2e26 0%, #1e1e2e 100%);
+            --sport-light-green: #1e2e26;
+            --sport-green: #22c55e;
+            --sport-dark-green: #16a34a;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            transition: all 0.3s ease;
+            line-height: 1.6;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(22, 163, 74, 0.12) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(21, 128, 61, 0.12) 0%, transparent 50%);
+            animation: backgroundMove 15s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes backgroundMove {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(30px, 30px); }
+        }
+
+        header {
+            background: var(--header-bg);
+            box-shadow: 0 5px 30px var(--shadow-color);
+            padding: 20px 0;
+            position: relative;
+            z-index: 1000;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        .logo {
+            font-size: 2.3em;
+            color: var(--sport-green);
+            font-weight: bold;
+            margin-bottom: 10px;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px var(--sport-green), 0 0 20px var(--sport-green); }
+            to { text-shadow: 0 0 20px var(--sport-dark-green), 0 0 30px var(--sport-dark-green); }
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 1.15em;
+        }
+
+        .theme-toggle {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--sport-green);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.2em;
+            box-shadow: 0 5px 15px var(--shadow-color);
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover { transform: translateY(-50%) scale(1.1); }
+
+        .container {
+            max-width: 1400px;
+            margin: 50px auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .college-detail {
+            background: var(--bg-card);
+            border-radius: 30px;
+            padding: 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+            box-shadow: 0 20px 60px var(--shadow-color);
+            animation: zoomIn 0.5s ease-out;
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .detail-title {
+            font-size: 2.6em;
+            color: var(--sport-green);
+            margin-bottom: 20px;
+            text-align: center;
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        .detail-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0; right: 50%;
+            transform: translateX(50%);
+            width: 150px; height: 4px;
+            background: linear-gradient(90deg, var(--sport-green) 0%, var(--sport-dark-green) 100%);
+            border-radius: 2px;
+        }
+
+        .sport-icon {
+            text-align: center;
+            font-size: 5em;
+            margin: 30px 0;
+            color: var(--sport-green);
+            animation: pulse 2s infinite;
+            filter: drop-shadow(0 5px 15px rgba(22, 163, 74, 0.4));
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+            100% { transform: scale(1); }
+        }
+
+        .detail-section {
+            margin: 50px 0;
+            padding: 40px;
+            background: var(--section-bg);
+            border-radius: 25px;
+            box-shadow: 0 10px 30px var(--shadow-color);
+            border-right: 5px solid var(--sport-green);
+        }
+
+        .section-title {
+            font-size: 1.9em;
+            color: var(--sport-green);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--sport-green);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section-content {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            font-size: 1.08em;
+        }
+
+        .section-content p { margin-bottom: 15px; }
+
+        .section-content ul { list-style: none; padding-right: 0; }
+
+        .section-content li {
+            padding: 12px 0;
+            padding-right: 40px;
+            position: relative;
+            margin-bottom: 10px;
+            border-bottom: 1px dashed rgba(22, 163, 74, 0.2);
+        }
+
+        .section-content li::before {
+            content: '🏅';
+            position: absolute;
+            right: 0;
+            color: var(--sport-green);
+            font-size: 1.3em;
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 30px 20px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border-top: 5px solid var(--sport-green);
+        }
+
+        .stat-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(22, 163, 74, 0.2);
+        }
+
+        .stat-number {
+            font-size: 2.6em;
+            font-weight: bold;
+            color: var(--sport-green);
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 1.05em;
+            font-weight: 500;
+        }
+
+        .specialties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .specialty-item {
+            background: var(--sport-light-green);
+            padding: 20px;
+            border-radius: 15px;
+            border-right: 4px solid var(--sport-green);
+            transition: all 0.3s ease;
+            text-align: center;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .specialty-item:hover {
+            transform: translateX(-10px);
+            background: white;
+            box-shadow: 0 10px 25px rgba(22, 163, 74, 0.3);
+        }
+
+        .university-selector { margin: 50px 0; }
+
+        .search-bar { margin: 20px 0; position: relative; }
+
+        .search-input {
+            width: 100%;
+            padding: 18px 50px 18px 20px;
+            border: 3px solid var(--sport-green);
+            border-radius: 15px;
+            font-size: 1.1em;
+            background: var(--bg-card);
+            color: var(--text-primary);
+            box-shadow: 0 5px 15px var(--shadow-color);
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            box-shadow: 0 10px 30px rgba(22, 163, 74, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .custom-select { position: relative; width: 100%; }
+
+        .select-button {
+            width: 100%;
+            padding: 20px;
+            background: var(--bg-card);
+            border: 3px solid var(--sport-green);
+            border-radius: 15px;
+            font-size: 1.15em;
+            cursor: pointer;
+            text-align: right;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px var(--shadow-color);
+            color: var(--text-primary);
+            font-weight: 500;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .select-button:hover {
+            box-shadow: 0 10px 30px rgba(22, 163, 74, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .options-list {
+            display: none;
+            position: absolute;
+            width: 100%;
+            max-height: 600px;
+            overflow-y: auto;
+            background: var(--bg-card);
+            border: 3px solid var(--sport-green);
+            border-top: none;
+            border-radius: 0 0 15px 15px;
+            box-shadow: 0 20px 40px var(--shadow-color);
+            z-index: 1000;
+        }
+
+        .options-list.active { display: block; }
+
+        .option-item {
+            padding: 18px 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(22, 163, 74, 0.2);
+            color: var(--text-primary);
+            font-size: 1.05em;
+        }
+
+        .option-item:hover {
+            background: linear-gradient(90deg, var(--sport-green) 0%, var(--sport-dark-green) 100%);
+            color: white;
+            padding-right: 30px;
+        }
+
+        .university-detail {
+            display: none;
+            margin-top: 40px;
+            padding: 40px;
+            background: var(--bg-card);
+            border-radius: 20px;
+            box-shadow: 0 15px 50px var(--shadow-color);
+            border: 2px solid var(--sport-green);
+        }
+
+        .university-detail.active {
+            display: block;
+            animation: slideInUp 0.5s ease-out;
+        }
+
+        @keyframes slideInUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .university-name {
+            font-size: 2em;
+            color: var(--sport-green);
+            margin-bottom: 30px;
+            text-align: center;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--sport-green);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .info-card {
+            background: linear-gradient(135deg, var(--sport-green) 0%, var(--sport-dark-green) 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px var(--shadow-color);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .info-card:hover {
+            transform: translateY(-8px) scale(1.03);
+            box-shadow: 0 20px 40px rgba(22, 163, 74, 0.5);
+        }
+
+        .info-title {
+            font-size: 1.25em;
+            font-weight: bold;
+            margin-bottom: 15px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+            padding-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-content { line-height: 1.7; font-size: 1.02em; }
+
+        .note-box {
+            background: linear-gradient(135deg, rgba(22, 163, 74, 0.1) 0%, rgba(21, 128, 61, 0.1) 100%);
+            border: 2px dashed var(--sport-green);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 25px 0;
+            font-size: 0.98em;
+            color: var(--text-secondary);
+        }
+
+        .sport-button {
+            background: linear-gradient(135deg, var(--sport-green) 0%, var(--sport-dark-green) 100%);
+            color: white;
+            border: none;
+            padding: 16px 35px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(22, 163, 74, 0.4);
+            font-size: 1.05em;
+            margin: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .sport-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(22, 163, 74, 0.6);
+        }
+
+        .buttons-container {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px solid rgba(22, 163, 74, 0.2);
+        }
+
+        .source-note {
+            text-align: center;
+            font-size: 0.85em;
+            color: var(--text-secondary);
+            margin-top: 30px;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 992px) {
+            .college-detail { padding: 30px; }
+            .detail-title { font-size: 2em; }
+            .sport-icon { font-size: 4em; }
+            .detail-section { padding: 30px; }
+            .section-title { font-size: 1.6em; }
+        }
+
+        @media (max-width: 768px) {
+            .container { margin: 30px auto; padding: 0 15px; }
+            .college-detail { padding: 25px 20px; border-radius: 20px; }
+            .detail-title { font-size: 1.7em; }
+            .logo { font-size: 1.7em; }
+            .theme-toggle { position: static; transform: none; margin: 10px auto; display: block; width: fit-content; }
+            .stats-container { grid-template-columns: repeat(2, 1fr); }
+            .specialties-grid { grid-template-columns: 1fr; }
+            .info-grid { grid-template-columns: 1fr; }
+            .sport-button { padding: 14px 25px; font-size: 0.95em; margin: 8px 4px; }
+        }
+
+        @media (max-width: 480px) {
+            .stats-container { grid-template-columns: 1fr; }
+            .stat-item { padding: 25px 15px; }
+            .stat-number { font-size: 2.2em; }
+            .detail-section { padding: 20px 15px; }
+            .section-title { font-size: 1.4em; }
+            .sport-button { width: 100%; margin: 8px 0; justify-content: center; }
+            .buttons-container { display: flex; flex-direction: column; gap: 12px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <button class="theme-toggle" onclick="toggleTheme()" id="themeToggle">🌙</button>
+            <div class="logo">🏃 كلية التربية الرياضية - الدليل الشامل</div>
+            <div class="subtitle">إعداد جيل رياضي · بناء العقل والجسد · الريادة في العلوم الرياضية</div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="college-detail">
+            <h1 class="detail-title">كلية التربية الرياضية في مصر</h1>
+            <div class="sport-icon">🏆</div>
+
+            <!-- الإحصائيات -->
+            <div class="stats-container">
+                <div class="stat-item">
+                    <div class="stat-number">20+</div>
+                    <div class="stat-label">كلية بجامعات حكومية</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">4</div>
+                    <div class="stat-label">سنوات دراسة البكالوريوس</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">1937</div>
+                    <div class="stat-label">بداية تعليم التربية الرياضية الجامعي في مصر</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">5+</div>
+                    <div class="stat-label">أقسام علمية رئيسية</div>
+                </div>
+            </div>
+
+            <!-- نظرة عامة -->
+            <div class="detail-section">
+                <h2 class="section-title">📖 نظرة عامة عن كلية التربية الرياضية</h2>
+                <div class="section-content">
+                    <p>تُعنى كليات التربية الرياضية (وتُعرف في بعض الجامعات باسم "كلية علوم الرياضة") بإعداد الكوادر المتخصصة في مجالات التربية البدنية والتدريب الرياضي والإدارة الرياضية والصحة الرياضية. تعود جذور هذا التخصص الجامعي في مصر إلى عام 1937م، حين بدأ التعليم فيه كقسم للتربية البدنية بأحد المعاهد العليا، ثم تطور تدريجياً إلى معاهد وكليات مستقلة بعد إنشاء جامعة حلوان عام 1975.</p>
+                    <p>توجد اليوم كليات للتربية الرياضية (بنين و/أو بنات) في أكثر من عشرين جامعة حكومية مصرية موزعة على القاهرة الكبرى والدلتا والصعيد وقناة السويس، وبعض الجامعات مثل حلوان والإسكندرية والزقازيق تضم كليتين منفصلتين إحداهما للبنين والأخرى للبنات.</p>
+                    <p>يحصل الخريج على درجة البكالوريوس في التربية الرياضية بعد أربع سنوات دراسية، مع إمكانية استكمال الدبلوم العام والماجستير والدكتوراه، ليعمل بعدها في مجالات التدريس، والتدريب الرياضي، والإدارة الرياضية، والتأهيل الحركي، والصحة واللياقة البدنية.</p>
+                </div>
+            </div>
+
+            <!-- الأقسام العلمية -->
+            <div class="detail-section">
+                <h2 class="section-title">🎯 الأقسام العلمية الرئيسية</h2>
+                <div class="section-content">
+                    <p>تتشابه أغلب كليات التربية الرياضية في مصر من حيث الأقسام العلمية الأساسية التي تضمها، ومنها:</p>
+                    <div class="specialties-grid">
+                        <div class="specialty-item">قسم الإدارة الرياضية والترويح</div>
+                        <div class="specialty-item">قسم التدريب الرياضي وعلوم الحركة</div>
+                        <div class="specialty-item">قسم المناهج وطرق تدريس التربية الرياضية</div>
+                        <div class="specialty-item">قسم العلوم الصحية الرياضية</div>
+                        <div class="specialty-item">قسم العلوم التربوية والنفسية والاجتماعية</div>
+                        <div class="specialty-item">نظريات وتطبيقات الألعاب الجماعية</div>
+                        <div class="specialty-item">نظريات وتطبيقات الجمباز والتمرينات والعروض الرياضية</div>
+                        <div class="specialty-item">نظريات وتطبيقات رياضات المضرب</div>
+                        <div class="specialty-item">نظريات وتطبيقات رياضات المنازلات (المصارعة، الملاكمة، الجودو)</div>
+                        <div class="specialty-item">الإصابات الرياضية والتأهيل البدني</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الجامعات -->
+            <div class="detail-section university-selector">
+                <h2 class="section-title">🏛️ الجامعات المصرية التي تضم كلية للتربية الرياضية</h2>
+
+                <div class="search-bar">
+                    <input type="text" class="search-input" id="universitySearch" placeholder="🔍 ابحث عن جامعة..." onkeyup="searchUniversities()">
+                </div>
+
+                <div class="section-content">
+                    <div class="custom-select">
+                        <button class="select-button" onclick="toggleUniversityList()">
+                            <span>اختر جامعة لعرض تفاصيلها</span>
+                            <span>▼</span>
+                        </button>
+                        <div class="options-list" id="universityOptions"></div>
+                    </div>
+
+                    <div class="university-detail" id="universityDetail"></div>
+                </div>
+
+                <div class="note-box">
+                    📌 بالإضافة إلى الجامعات المذكورة أعلاه بالتفصيل، توجد كليات للتربية الرياضية أيضاً في جامعات: المنوفية، كفر الشيخ، دمياط، بورسعيد، المنيا، الفيوم، جنوب الوادي، أسوان، دمنهور، وجامعة العريش (قناة السويس سابقاً). ننصح بمراجعة الموقع الإلكتروني الرسمي لكل جامعة أو "بوابة التنسيق الإلكتروني" الحكومية للحصول على أحدث بيانات الحد الأدنى للقبول والمصروفات لكل عام دراسي، لأنها تتغير سنوياً.
+                </div>
+            </div>
+
+            <!-- متطلبات القبول -->
+            <div class="detail-section">
+                <h2 class="section-title">📊 شروط والتحاق القبول</h2>
+                <div class="section-content">
+                    <div class="info-grid">
+                        <div class="info-card">
+                            <div class="info-title">🎓 المؤهل الدراسي</div>
+                            <div class="info-content">شهادة الثانوية العامة (علمي أو أدبي) أو ما يعادلها من الدبلومات المعتمدة (أمريكية، بريطانية، وغيرها)، مع استيفاء الحد الأدنى لمجموع الدرجات المقرر من كل كلية.</div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-title">🏃 اختبارات القدرات</div>
+                            <div class="info-content">اجتياز اختبارات اللياقة البدنية والمهارات الحركية التي يقرها مجلس الكلية، وتشمل عادة اختبارات سرعة وقوة ومرونة ومهارات رياضية أساسية.</div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-title">🩺 الكشف الطبي</div>
+                            <div class="info-content">اجتياز الكشف الطبي للتأكد من اللياقة الصحية وسلامة الجسم وخلوه من أي إعاقة تمنع من ممارسة الأنشطة الرياضية.</div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-title">👫 بنين / بنات</div>
+                            <div class="info-content">بعض الجامعات (حلوان، الإسكندرية، الزقازيق) لديها كليتان منفصلتان للبنين والبنات، بينما تستقبل باقي الجامعات الطلاب والطالبات معاً في كلية واحدة.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- المسار الوظيفي -->
+            <div class="detail-section">
+                <h2 class="section-title">💼 مجالات العمل بعد التخرج</h2>
+                <div class="section-content">
+                    <ul>
+                        <li>مدرّس تربية رياضية بالمدارس الحكومية والخاصة والدولية</li>
+                        <li>مدرّب رياضي في الأندية والمراكز الرياضية والمنتخبات</li>
+                        <li>أخصائي إصابات رياضية وتأهيل حركي</li>
+                        <li>إداري رياضي في الاتحادات والأندية والمؤسسات الرياضية</li>
+                        <li>أخصائي لياقة بدنية في الصالات الرياضية ومراكز الصحة</li>
+                        <li>باحث أكاديمي أو عضو هيئة تدريس بعد استكمال الدراسات العليا</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="buttons-container">
+                <a class="sport-button" href="https://www.tansik.egypt.gov.eg/" target="_blank">📝 بوابة التنسيق الإلكتروني الحكومية</a>
+                <a class="sport-button" href="https://www.facebook.com/EOSF.Federation" target="_blank">🏅 الاتحاد المصري للرياضة للجميع</a>
+            </div>
+
+            <p class="source-note">البيانات في هذه الصفحة مبنية على معلومات منشورة من المواقع الرسمية لكليات ومواقع الجامعات المصرية المذكورة، وقد تختلف تفاصيل شروط القبول والمصروفات سنوياً — يُرجى دائماً مراجعة الموقع الرسمي للجامعة أو الكلية للتأكد من أحدث البيانات قبل اتخاذ أي قرار.</p>
+        </div>
+    </div>
+
+    <script>
+        // بيانات كليات التربية الرياضية في الجامعات المصرية
+        // المصادر: المواقع الرسمية للكليات والجامعات المذكورة، وموسوعة ويكيبيديا العربية
+        const sportFaculties = {
+            'helwan-boys': {
+                name: "جامعة حلوان - كلية التربية الرياضية للبنين",
+                location: "القاهرة (حلوان)",
+                established: "أصلها 1937 كقسم، وأصبحت كلية مستقلة عام 1975",
+                notes: "من أقدم كليات التربية الرياضية في مصر والوطن العربي، وترجع جذورها إلى المعهد العالي للتربية الرياضية للمعلمين.",
+                departments: ["الإدارة الرياضية", "التدريب الرياضي", "المناهج وطرق التدريس", "الصحة الرياضية", "العلوم التربوية والنفسية"],
+                website: "sport.helwan.edu.eg"
+            },
+            'helwan-girls': {
+                name: "جامعة حلوان - كلية التربية الرياضية للبنات",
+                location: "القاهرة (حلوان)",
+                established: "جذورها من ثلاثينيات القرن العشرين، وأصبحت كلية مستقلة عام 1975",
+                notes: "إحدى الكليات الأم على مستوى مصر والوطن العربي في تخصص التربية الرياضية للبنات.",
+                departments: ["الإدارة الرياضية", "التدريب الرياضي", "المناهج وطرق التدريس", "الصحة الرياضية", "العلوم التربوية والنفسية"],
+                website: "www.helwan.edu.eg"
+            },
+            'alex-boys': {
+                name: "جامعة الإسكندرية - كلية التربية الرياضية للبنين (أبو قير)",
+                location: "الإسكندرية",
+                established: "المعهد 1954، كلية تابعة لحلوان 1975، انضمت للإسكندرية 1989",
+                notes: "بدأت كمعهد عالٍ للتربية الرياضية، ثم أصبحت كلية تابعة لجامعة حلوان، وانضمت لجامعة الإسكندرية بقرار جمهوري في 3 سبتمبر 1989.",
+                departments: ["الإدارة الرياضية", "التدريب الرياضي وعلوم الحركة", "الصحة الرياضية", "العلوم التربوية والنفسية والاجتماعية"],
+                website: "sea.alexu.edu.eg"
+            },
+            'alex-girls': {
+                name: "جامعة الإسكندرية - كلية التربية الرياضية للبنات",
+                location: "الإسكندرية",
+                established: "المعهد أصبح كلية تابعة لحلوان 1975، وانضمت للإسكندرية بقرار جمهوري 2 سبتمبر 1989",
+                notes: "كانت تُعرف بالمعهد العالي للتربية الرياضية للمعلمات قبل تحويلها إلى كلية.",
+                departments: ["الإدارة الرياضية", "التدريب الرياضي وعلوم الحركة", "الترويح", "العلوم الصحية", "المناهج وطرق التدريس"],
+                website: "fpeg.alexu.edu.eg"
+            },
+            'zagazig-boys': {
+                name: "جامعة الزقازيق - كلية التربية الرياضية للبنين",
+                location: "الزقازيق - الشرقية",
+                established: "1981 (قرار مجلس الجامعة في 25 إبريل 1981)",
+                notes: "أُنشئت في نفس القرار مع كلية التربية الرياضية للبنات كي تضم الجامعة كليتين منفصلتين.",
+                departments: ["الإدارة الرياضية", "التدريب الرياضي", "المناهج وطرق التدريس", "العلوم الصحية"],
+                website: "fopem.zu.edu.eg"
+            },
+            'zagazig-girls': {
+                name: "جامعة الزقازيق - كلية التربية الرياضية للبنات",
+                location: "الزقازيق - الشرقية",
+                established: "1981 (قرار مجلس الجامعة في 25 إبريل 1981)",
+                notes: "تأسست بنفس قرار إنشاء كلية البنين لتغطية احتياجات الطالبات في محافظة الشرقية وما جاورها.",
+                departments: ["الإدارة الرياضية", "التدريب الرياضي", "المناهج وطرق التدريس", "العلوم الصحية"],
+                website: "fopef.zu.edu.eg"
+            },
+            'banha': {
+                name: "جامعة بنها - كلية علوم الرياضة (التربية الرياضية)",
+                location: "بنها - القليوبية",
+                established: "1995 (قرار وزاري رقم 419 لسنة 1995)، وبدأت الدراسة 1997/1998",
+                notes: "كانت تابعة في البداية لجامعة الزقازيق، ثم أصبحت تابعة لجامعة بنها بعد استقلالها كجامعة عام 2005.",
+                departments: ["الإدارة الرياضية", "التدريب الرياضي", "المناهج وطرق التدريس", "العلوم الصحية"],
+                website: "fphe.bu.edu.eg"
+            },
+            'mansoura': {
+                name: "جامعة المنصورة - كلية علوم التربية الرياضية",
+                location: "المنصورة - الدقهلية",
+                established: "1995، واللائحة الداخلية صدرت بقرار وزاري رقم 877 لعام 1996",
+                notes: "بدأت الدراسة فيها للبنين ثم فُتح باب القبول للبنات لاحقاً بقرار وزاري عام 2004.",
+                departments: ["إدارة المؤسسات الرياضية", "التدريب الرياضي", "الرياضة المدرسية", "الإصابات الرياضية والتأهيل", "رياضة المعاقين"],
+                website: "spofac.mans.edu.eg"
+            },
+            'tanta': {
+                name: "جامعة طنطا - كلية علوم الرياضة",
+                location: "طنطا - الغربية",
+                established: "بدأت كقسم بكلية التربية عام 1982/1983، ثم استقلت كلية بقرار جمهوري رقم 287",
+                notes: "طُبقت اللائحة الداخلية المستقلة على الطلاب الجدد بدءاً من العام الجامعي 1999/2000.",
+                departments: ["التدريب الرياضي", "التنظيم والإدارة", "المناهج وطرق التدريس", "العلوم الصحية"],
+                website: "phy.tanta.edu.eg"
+            },
+            'sadat-city': {
+                name: "جامعة مدينة السادات - كلية التربية الرياضية",
+                location: "مدينة السادات - المنوفية",
+                established: "1993 (كانت تابعة لجامعة المنوفية قبل استقلال جامعة مدينة السادات عام 2013)",
+                notes: "تستقبل الطلاب والطالبات (بنين وبنات) بحرم الجامعة بمدينة السادات.",
+                departments: ["الإدارة الرياضية", "التدريب الرياضي", "المناهج وطرق التدريس"],
+                website: "www.usc.edu.eg"
+            },
+            'assiut': {
+                name: "جامعة أسيوط - كلية التربية الرياضية",
+                location: "أسيوط",
+                established: "1980",
+                notes: "أول كلية للتربية الرياضية تُنشأ في صعيد مصر.",
+                departments: ["علوم الصحة الرياضية", "المناهج وتدريس التربية الرياضية", "الإدارة الرياضية والترويح", "العلوم التربوية والنفسية الرياضية", "التدريب الرياضي وعلوم الحركة"],
+                website: "b.aun.edu.eg"
+            },
+            'beni-suef': {
+                name: "جامعة بني سويف - كلية التربية الرياضية",
+                location: "بني سويف",
+                established: "2006 (قرار جمهوري رقم 439 لسنة 2006)",
+                notes: "تقع الكلية داخل مجمع جامعة بني سويف الجديد بمنطقة شرق النيل.",
+                departments: ["الإدارة الرياضية", "التدريب الرياضي", "المناهج وطرق التدريس", "العلوم الصحية"],
+                website: "sport.bsu.edu.eg"
+            },
+            'sohag': {
+                name: "جامعة سوهاج - كلية التربية الرياضية",
+                location: "سوهاج",
+                established: "2013 (قرار جمهوري رقم 595 لسنة 2013)، وبدأت الدراسة 2013/2014",
+                notes: "تقع بمقر الجامعة الجديد بمنطقة الكوامل.",
+                departments: ["الإدارة الرياضية", "التدريب الرياضي", "المناهج وطرق التدريس", "العلوم الصحية"],
+                website: "spo.sohag-univ.edu.eg"
+            },
+            'damietta': {
+                name: "جامعة دمياط - كلية التربية الرياضية",
+                location: "دمياط",
+                established: "من كليات جامعة دمياط الحكومية",
+                notes: "تقدّم برامج البكالوريوس والدراسات العليا في التربية الرياضية.",
+                departments: ["الإدارة الرياضية", "التدريب الرياضي", "المناهج وطرق التدريس"],
+                website: "www.du.edu.eg"
+            },
+            'minia': {
+                name: "جامعة المنيا - كلية التربية الرياضية",
+                location: "المنيا",
+                established: "من كليات جامعة المنيا الحكومية",
+                notes: "تخدم طلاب محافظة المنيا وما جاورها من محافظات الصعيد الأوسط.",
+                departments: ["الإدارة الرياضية", "التدريب الرياضي", "المناهج وطرق التدريس"],
+                website: "www.minia.edu.eg"
+            }
+        };
+
+        function populateUniversityList() {
+            const optionsList = document.getElementById('universityOptions');
+            let html = '';
+            for (const key in sportFaculties) {
+                html += `<div class="option-item" onclick="showFacultyDetail('${key}')">${sportFaculties[key].name}</div>`;
+            }
+            optionsList.innerHTML = html;
+        }
+
+        function searchUniversities() {
+            const searchTerm = document.getElementById('universitySearch').value.toLowerCase();
+            const optionItems = document.querySelectorAll('.option-item');
+            optionItems.forEach(item => {
+                const text = item.textContent.toLowerCase();
+                item.style.display = text.includes(searchTerm) ? 'block' : 'none';
+            });
+        }
+
+        function showFacultyDetail(key) {
+            const detailDiv = document.getElementById('universityDetail');
+            const f = sportFaculties[key];
+            if (!f) return;
+
+            const deptList = f.departments.map(d => `<li>${d}</li>`).join('');
+
+            detailDiv.innerHTML = `
+                <h3 class="university-name">${f.name}</h3>
+                <div style="text-align: center; margin-bottom: 20px;">
+                    <span style="background: var(--sport-dark-green); color: white; padding: 5px 15px; border-radius: 20px; font-weight: bold;">📍 ${f.location}</span>
+                    <span style="background: #3498db; color: white; padding: 5px 15px; border-radius: 20px; font-weight: bold; margin-right: 10px;">📅 ${f.established}</span>
+                </div>
+
+                <div class="info-grid">
+                    <div class="info-card">
+                        <div class="info-title">📖 نبذة</div>
+                        <div class="info-content">${f.notes}</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-title">🎯 أبرز الأقسام العلمية</div>
+                        <div class="info-content"><ul style="list-style:none; padding:0;">${deptList}</ul></div>
+                    </div>
+                    ${f.website ? `
+                    <div class="info-card">
+                        <div class="info-title">🌐 الموقع الإلكتروني الرسمي</div>
+                        <div class="info-content"><a href="https://${f.website}" target="_blank" style="color: white; text-decoration: underline;">${f.website}</a></div>
+                    </div>` : ''}
+                </div>
+                <p style="margin-top:20px; font-size:0.85em; color: var(--text-secondary); text-align:center;">
+                    ملحوظة: للتأكد من شروط القبول والمصروفات الحالية، يُرجى زيارة الموقع الرسمي للكلية أو بوابة التنسيق الإلكتروني الحكومية، لأن هذه التفاصيل تُحدَّث كل عام.
+                </p>
+            `;
+
+            detailDiv.classList.add('active');
+            document.getElementById('universityOptions').classList.remove('active');
+        }
+
+        function toggleUniversityList() {
+            document.getElementById('universityOptions').classList.toggle('active');
+        }
+
+        document.addEventListener('click', function(event) {
+            const optionsList = document.getElementById('universityOptions');
+            const selectButton = document.querySelector('.select-button');
+            if (optionsList && selectButton && !optionsList.contains(event.target) && !selectButton.contains(event.target)) {
+                optionsList.classList.remove('active');
+            }
+        });
+
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            const themeToggle = document.getElementById('themeToggle');
+            themeToggle.textContent = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
+            localStorage.setItem('theme', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-mode');
+                document.getElementById('themeToggle').textContent = '☀️';
+            }
+            populateUniversityList();
+            showFacultyDetail('helwan-boys');
+        });
+    </script>
+    <script src="faculty-videos.js"></script>
+</body>
+</html>

@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>كلية التمريض في مصر - الدليل الشامل الموثوق</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+        --teal-900: #0B4F4B;
+        --teal-700: #10685F;
+        --teal-500: #16897B;
+        --mint-50:  #F1F8F5;
+        --mint-100: #E1F0EA;
+        --coral-500:#E2685A;
+        --coral-600:#CB5347;
+        --sand-400: #D9A441;
+        --ink-900:  #1E2B2A;
+        --ink-600:  #4B5D5A;
+        --paper:    #FBFAF6;
+        --card:     rgba(255,255,255,0.97);
+        --shadow:   rgba(11,79,75,0.16);
+        --line:     rgba(11,79,75,0.14);
+        --bg-page:  linear-gradient(160deg, #0B4F4B 0%, #10685F 45%, #16897B 100%);
+    }
+
+    body.dark-mode {
+        --mint-50:  #10201E;
+        --mint-100: #142926;
+        --ink-900:  #EAF3F0;
+        --ink-600:  #B7C9C5;
+        --paper:    #14201E;
+        --card:     rgba(22,36,34,0.96);
+        --shadow:   rgba(0,0,0,0.45);
+        --line:     rgba(255,255,255,0.1);
+        --bg-page:  linear-gradient(160deg, #06201D 0%, #0A2E29 50%, #0E3A33 100%);
+    }
+
+    body {
+        font-family: 'Tajawal', 'Segoe UI', sans-serif;
+        background: var(--bg-page);
+        min-height: 100vh;
+        line-height: 1.7;
+        color: var(--ink-900);
+        transition: background 0.4s ease;
+    }
+
+    h1, h2, h3, .display { font-family: 'Cairo', 'Tajawal', sans-serif; }
+
+    /* ===== Pulse divider signature element ===== */
+    .pulse-divider {
+        width: 100%;
+        height: 46px;
+        margin: 6px 0 34px;
+        opacity: 0.9;
+    }
+    .pulse-divider path {
+        fill: none;
+        stroke: var(--coral-500);
+        stroke-width: 3;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-dasharray: 600;
+        stroke-dashoffset: 600;
+        animation: drawPulse 2.2s ease-out forwards;
+    }
+    @keyframes drawPulse { to { stroke-dashoffset: 0; } }
+
+    /* ===== Header ===== */
+    header {
+        background: var(--card);
+        backdrop-filter: blur(6px);
+        box-shadow: 0 4px 24px var(--shadow);
+        padding: 22px 0;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+    .header-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        text-align: center;
+        padding: 0 20px;
+        position: relative;
+    }
+    .eyebrow {
+        letter-spacing: 3px;
+        font-size: 0.78em;
+        color: var(--coral-600);
+        font-weight: 700;
+        text-transform: uppercase;
+    }
+    .logo {
+        font-size: 2.3em;
+        font-weight: 900;
+        color: var(--teal-900);
+        margin: 6px 0 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+    }
+    .logo .cross {
+        width: 34px; height: 34px;
+        background: var(--coral-500);
+        border-radius: 8px;
+        position: relative;
+        flex-shrink: 0;
+    }
+    .logo .cross::before, .logo .cross::after {
+        content:'';
+        position:absolute; background:#fff;
+    }
+    .logo .cross::before { width: 6px; height: 18px; top: 8px; left: 14px; border-radius: 3px;}
+    .logo .cross::after { width: 18px; height: 6px; top: 14px; left: 8px; border-radius: 3px;}
+    .subtitle { color: var(--ink-600); font-size: 1.05em; }
+    .theme-toggle {
+        position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+        background: var(--teal-900); color: #fff; border: none;
+        width: 46px; height: 46px; border-radius: 50%; cursor: pointer;
+        font-size: 1.1em; box-shadow: 0 4px 14px var(--shadow);
+        transition: transform 0.25s ease;
+    }
+    .theme-toggle:hover { transform: translateY(-50%) scale(1.08); }
+
+    /* ===== Layout ===== */
+    .container { max-width: 1300px; margin: 46px auto; padding: 0 20px; }
+    .college-detail {
+        background: var(--card);
+        border-radius: 28px;
+        padding: 50px;
+        box-shadow: 0 24px 70px rgba(0,0,0,0.25);
+    }
+
+    .back-button {
+        background: transparent;
+        color: var(--teal-900);
+        border: 2px solid var(--teal-900);
+        padding: 12px 28px;
+        border-radius: 50px;
+        font-size: 1em; font-weight: 700; cursor: pointer;
+        margin-bottom: 26px; display: inline-flex; align-items:center; gap: 8px;
+        transition: all 0.25s ease;
+    }
+    .back-button:hover { background: var(--teal-900); color: #fff; }
+
+    .hero {
+        text-align: center;
+        padding: 10px 0 6px;
+    }
+    .detail-title {
+        font-size: 2.6em; font-weight: 900; color: var(--teal-900);
+        margin-bottom: 8px;
+    }
+    .hero-sub {
+        max-width: 720px; margin: 0 auto 26px; color: var(--ink-600); font-size: 1.12em;
+    }
+
+    /* ===== Stats ===== */
+    .stats-container {
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+        gap: 22px; margin: 10px 0 12px;
+    }
+    .stat-item {
+        text-align: center; padding: 26px 18px;
+        background: var(--mint-50); border-radius: 18px;
+        border-bottom: 4px solid var(--coral-500);
+        transition: transform 0.25s ease;
+    }
+    .stat-item:hover { transform: translateY(-6px); }
+    .stat-number { font-family:'Cairo'; font-size: 2.4em; font-weight: 900; color: var(--teal-900); }
+    .stat-label { color: var(--ink-600); font-weight: 500; }
+
+    /* ===== Sections ===== */
+    .detail-section { margin: 10px 0 44px; }
+    .section-eyebrow {
+        font-size: 0.8em; font-weight: 700; color: var(--coral-600);
+        letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px;
+    }
+    .section-title {
+        font-size: 1.85em; color: var(--teal-900); font-weight: 800;
+        margin-bottom: 20px; display: flex; align-items: center; gap: 12px;
+    }
+    .section-content { color: var(--ink-600); font-size: 1.06em; }
+    .section-content p { margin-bottom: 14px; }
+    .section-content ul { list-style: none; }
+    .section-content li {
+        padding: 10px 0 10px 0; padding-right: 34px; position: relative;
+        border-bottom: 1px dashed var(--line);
+    }
+    .section-content li::before {
+        content: '✚'; position: absolute; right: 0; color: var(--coral-500); font-weight: 700;
+    }
+
+    .note-box {
+        background: var(--mint-100); border-right: 4px solid var(--sand-400);
+        border-radius: 14px; padding: 18px 22px; margin-top: 16px; font-size: 0.98em; color: var(--ink-600);
+    }
+
+    /* ===== Grids / cards ===== */
+    .specialties-grid, .info-grid {
+        display: grid; grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+        gap: 18px; margin-top: 20px;
+    }
+    .specialty-item {
+        background: var(--mint-50); padding: 20px; border-radius: 14px;
+        border-right: 4px solid var(--teal-500); font-weight: 600; color: var(--ink-900);
+        transition: all 0.25s ease;
+    }
+    .specialty-item:hover { background: var(--teal-900); color:#fff; transform: translateX(-6px); }
+    .specialty-item small { display:block; font-weight:400; color:var(--ink-600); margin-top:6px; font-size: 0.86em;}
+    .specialty-item:hover small { color: #cfe8e3; }
+
+    .info-card {
+        background: linear-gradient(150deg, var(--teal-700) 0%, var(--teal-900) 100%);
+        color: #fff; padding: 22px; border-radius: 16px;
+        box-shadow: 0 10px 26px var(--shadow);
+    }
+    .info-title { font-weight: 700; margin-bottom: 10px; display:flex; align-items:center; gap:8px; font-size: 1.08em;}
+    .info-content { line-height: 1.7; font-size: 0.98em; opacity: 0.95;}
+
+    /* ===== Timeline (signature) ===== */
+    .timeline { position: relative; padding-right: 30px; margin-top: 26px; }
+    .timeline::before {
+        content:''; position:absolute; right: 6px; top: 6px; bottom: 6px; width: 3px;
+        background: linear-gradient(var(--coral-500), var(--teal-500));
+        border-radius: 3px;
+    }
+    .t-item { position: relative; padding-bottom: 26px; }
+    .t-item::before {
+        content:''; position: absolute; right: -3px; top: 4px; width: 12px; height: 12px;
+        border-radius: 50%; background: var(--coral-500); box-shadow: 0 0 0 4px var(--mint-100);
+    }
+    .t-year { font-family:'Cairo'; font-weight:800; color: var(--teal-900); font-size:1.1em; }
+    .t-text { color: var(--ink-600); }
+
+    /* ===== Table ===== */
+    .years-table { width: 100%; border-collapse: collapse; margin: 22px 0; border-radius: 12px; overflow: hidden; box-shadow: 0 8px 24px var(--shadow); }
+    .years-table th { background: var(--teal-900); color: #fff; padding: 16px; text-align: right; font-size: 1.05em; }
+    .years-table td { padding: 15px 16px; border-bottom: 1px solid var(--line); background: var(--paper); text-align: right; }
+    .years-table tr:last-child td { border-bottom: none; }
+    .years-table tr:hover td { background: var(--mint-100); }
+
+    /* ===== University selector ===== */
+    .search-bar { margin: 6px 0 18px; }
+    .search-input {
+        width: 100%; padding: 16px 46px 16px 18px; border: 2px solid var(--teal-500);
+        border-radius: 14px; font-size: 1.05em; background: var(--paper); color: var(--ink-900);
+    }
+    .search-input:focus { outline: none; box-shadow: 0 0 0 4px rgba(22,137,123,0.18); }
+
+    .custom-select { position: relative; }
+    .select-button {
+        width: 100%; padding: 18px 22px; background: var(--paper);
+        border: 2px solid var(--teal-500); border-radius: 14px; font-size: 1.1em;
+        cursor: pointer; color: var(--ink-900); font-weight: 700;
+        display: flex; justify-content: space-between; align-items: center;
+    }
+    .options-list {
+        display: none; position: absolute; width: 100%; max-height: 420px; overflow-y: auto;
+        background: var(--paper); border: 2px solid var(--teal-500); border-top: none;
+        border-radius: 0 0 14px 14px; z-index: 999; box-shadow: 0 20px 40px var(--shadow);
+    }
+    .options-list.active { display: block; }
+    .option-category {
+        font-weight: 700; color: #fff; padding: 10px 18px; background: var(--teal-700);
+        position: sticky; top: 0;
+    }
+    .option-item { padding: 14px 18px; cursor: pointer; border-bottom: 1px solid var(--line); color: var(--ink-900); }
+    .option-item:hover { background: var(--coral-500); color: #fff; padding-right: 26px; }
+
+    .university-detail {
+        display: none; margin-top: 28px; padding: 32px; background: var(--mint-50);
+        border-radius: 18px; border: 2px solid var(--teal-500);
+    }
+    .university-detail.active { display: block; animation: fadeUp 0.4s ease-out; }
+    @keyframes fadeUp { from { opacity:0; transform: translateY(16px);} to {opacity:1; transform:translateY(0);} }
+    .university-name { font-size: 1.6em; font-weight: 800; color: var(--teal-900); text-align:center; margin-bottom: 18px; }
+    .badge-row { text-align: center; margin-bottom: 18px; }
+    .badge { display:inline-block; padding: 6px 16px; border-radius: 20px; color:#fff; font-weight:700; font-size:0.88em; margin: 3px 4px;}
+    .badge.gov { background: var(--teal-700); }
+    .badge.loc { background: var(--sand-400); color: #402e05;}
+    .badge.priv { background: var(--coral-500); }
+
+    /* ===== Buttons ===== */
+    .sci-button {
+        background: linear-gradient(135deg, var(--teal-700), var(--teal-900));
+        color:#fff; border:none; padding: 14px 30px; border-radius: 50px; cursor:pointer;
+        font-weight:700; font-size:1em; margin: 8px; display:inline-flex; align-items:center; gap:10px;
+        box-shadow: 0 8px 20px var(--shadow); transition: transform .25s ease;
+    }
+    .sci-button:hover { transform: translateY(-4px); }
+    .sci-button.outline { background: transparent; color: var(--teal-900); border: 2px solid var(--teal-900); box-shadow:none;}
+    .buttons-container { text-align:center; margin-top: 30px; padding-top: 24px; border-top: 1px solid var(--line); }
+
+    footer.credit { text-align:center; color: rgba(255,255,255,0.75); font-size:0.85em; padding: 20px; }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 900px) {
+        .college-detail { padding: 30px; }
+        .detail-title { font-size: 2em; }
+    }
+    @media (max-width: 600px) {
+        .container { margin: 24px auto; padding: 0 14px; }
+        .college-detail { padding: 22px 16px; border-radius: 20px; }
+        .detail-title { font-size: 1.6em; }
+        .logo { font-size: 1.7em; }
+        .stats-container { grid-template-columns: repeat(2,1fr); }
+        .specialties-grid, .info-grid { grid-template-columns: 1fr; }
+        .sci-button { width: 100%; justify-content:center; margin: 6px 0; }
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <div class="header-content">
+        <button class="theme-toggle" onclick="toggleTheme()" id="themeToggle">🌙</button>
+        <div class="eyebrow">دليل الكليات المصرية الموثوق</div>
+        <div class="logo"><span class="cross"></span> كلية التمريض في مصر</div>
+        <div class="subtitle">معلومات مُتحقق منها من المواقع الرسمية للجامعات ونقابة التمريض المصرية</div>
+    </div>
+</header>
+
+<div class="container">
+    <div class="college-detail">
+        <button class="back-button" onclick="goBack()"><span>←</span> العودة للصفحة الرئيسية</button>
+
+        <div class="hero">
+            <h1 class="detail-title">كلية التمريض</h1>
+            <p class="hero-sub">مهنة إنسانية وعلمية تجمع بين الرعاية والدقة السريرية، وتُعد من أسرع الكليات الصحية توفيرًا لفرص العمل بعد التخرج مباشرة في مصر والخارج.</p>
+        </div>
+
+        <div class="stats-container">
+            <div class="stat-item"><div class="stat-number">5</div><div class="stat-label">سنوات حتى الترخيص (4 دراسة + امتياز)</div></div>
+            <div class="stat-item"><div class="stat-number">21+</div><div class="stat-label">كلية تمريض حكومية معتمدة</div></div>
+            <div class="stat-item"><div class="stat-number">1976</div><div class="stat-label">عام إنشاء نقابة التمريض المصرية</div></div>
+            <div class="stat-item"><div class="stat-number">7</div><div class="stat-label">أقسام علمية رئيسية</div></div>
+        </div>
+
+        <svg class="pulse-divider" viewBox="0 0 1200 46" preserveAspectRatio="none">
+            <path d="M0,23 L260,23 L290,4 L320,42 L350,10 L380,23 L470,23 L500,23 L520,6 L545,40 L565,23 L1200,23"/>
+        </svg>
+
+        <!-- نظرة عامة -->
+        <div class="detail-section">
+            <div class="section-eyebrow">من نحن</div>
+            <h2 class="section-title">📖 نظرة عامة عن كلية التمريض</h2>
+            <div class="section-content">
+                <p>كلية التمريض هي إحدى الكليات الصحية التطبيقية التي تُخرّج كوادر تمريضية مؤهلة علميًا وعمليًا لتقديم الرعاية الصحية داخل المستشفيات ومراكز الرعاية الأولية. بدأ التعليم التمريضي الجامعي في مصر كمعاهد عالية للتمريض، وكان أقدمها معهد التمريض بجامعة الإسكندرية عام 1954، تلاه معهد جامعة القاهرة بالقصر العيني عام 1963، ثم المعهد العالي للتمريض بجامعة عين شمس عام 1980.</p>
+                <p>وفي عام 2000 صدر القرار الجمهوري رقم 200 لسنة 2000 بتحويل جميع معاهد التمريض في الجامعات المصرية إلى كليات تمريض كاملة الأركان، تمنح درجات الدبلوم والبكالوريوس والماجستير والدكتوراه.</p>
+                <p>يخضع الخريجون لقيد إلزامي في النقابة العامة لمهنة التمريض المصري (المنشأة بالقانون رقم 115 لسنة 1976) للحصول على ترخيص مزاولة المهنة.</p>
+            </div>
+        </div>
+
+        <!-- الخط الزمني -->
+        <div class="detail-section">
+            <div class="section-eyebrow">تطوّر المهنة</div>
+            <h2 class="section-title">🕰️ محطات في تاريخ التعليم التمريضي بمصر</h2>
+            <div class="timeline">
+                <div class="t-item"><div class="t-year">1954</div><div class="t-text">إنشاء أول معهد عالٍ للتمريض في مصر بجامعة الإسكندرية.</div></div>
+                <div class="t-item"><div class="t-year">1963</div><div class="t-text">إنشاء معهد التمريض بجامعة القاهرة (القصر العيني).</div></div>
+                <div class="t-item"><div class="t-year">1976</div><div class="t-text">صدور القانون رقم 115 لسنة 1976 بإنشاء النقابة العامة لمهنة التمريض المصري.</div></div>
+                <div class="t-item"><div class="t-year">1980</div><div class="t-text">إنشاء المعهد العالي للتمريض بجامعة عين شمس، وتخريج أول دفعة بكالوريوس منه عام 1985.</div></div>
+                <div class="t-item"><div class="t-year">2000</div><div class="t-text">القرار الجمهوري رقم 200 لسنة 2000: تحويل جميع معاهد التمريض إلى كليات تمريض في الجامعات المصرية.</div></div>
+                <div class="t-item"><div class="t-year">2011 فما بعد</div><div class="t-text">حصول عدد من كليات التمريض تباعًا على اعتماد الهيئة القومية لضمان جودة التعليم والاعتماد (نياكاي)، وكانت عين شمس من أوائلها.</div></div>
+            </div>
+        </div>
+
+        <!-- الأقسام العلمية -->
+        <div class="detail-section">
+            <div class="section-eyebrow">التخصص الدقيق</div>
+            <h2 class="section-title">🩺 الأقسام العلمية الرئيسية</h2>
+            <div class="section-content">
+                <p>تتشابه الأقسام العلمية إلى حد كبير بين كليات التمريض المصرية، وتشمل:</p>
+                <div class="specialties-grid">
+                    <div class="specialty-item">تمريض الباطني والجراحي<small>Medical-Surgical Nursing</small></div>
+                    <div class="specialty-item">تمريض صحة الأم وحديثي الولادة<small>Maternity &amp; Newborn Health</small></div>
+                    <div class="specialty-item">تمريض الأطفال<small>Pediatric Nursing</small></div>
+                    <div class="specialty-item">تمريض الصحة النفسية والعقلية<small>Psychiatric &amp; Mental Health</small></div>
+                    <div class="specialty-item">تمريض صحة المجتمع<small>Community Health Nursing</small></div>
+                    <div class="specialty-item">إدارة الخدمات التمريضية<small>Nursing Administration</small></div>
+                    <div class="specialty-item">تمريض الحالات الحرجة والطوارئ<small>Critical Care &amp; Emergency</small></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- خطة الدراسة -->
+        <div class="detail-section">
+            <div class="section-eyebrow">المسار الأكاديمي</div>
+            <h2 class="section-title">📅 خطة سنوات الدراسة (5 سنوات حتى الترخيص)</h2>
+            <div class="section-content">
+                <table class="years-table">
+                    <thead><tr><th>المرحلة</th><th>المحتوى الدراسي</th></tr></thead>
+                    <tbody>
+                        <tr><td>السنة الأولى</td><td>علوم أساسية: تشريح، فسيولوجي، كيمياء حيوية، مبادئ وأساسيات التمريض، لغة إنجليزية علمية</td></tr>
+                        <tr><td>السنة الثانية</td><td>ميكروبيولوجي وعلم الأدوية (فارماكولوجي)، أساسيات تمريض الباطني والجراحي، تدريب إكلينيكي مبدئي</td></tr>
+                        <tr><td>السنة الثالثة</td><td>تمريض الأطفال، تمريض صحة الأم والتوليد، الصحة النفسية، تدريب إكلينيكي موسّع داخل المستشفيات الجامعية</td></tr>
+                        <tr><td>السنة الرابعة</td><td>تمريض الحالات الحرجة والطوارئ، إدارة تمريضية، بحث تمريضي ومشروع تخرج</td></tr>
+                        <tr><td>سنة الامتياز (الخامسة)</td><td>سنة تدريب إكلينيكي إلزامية بدوام كامل داخل مستشفيات معتمدة، شرط أساسي لاستخراج ترخيص مزاولة المهنة والقيد بالنقابة</td></tr>
+                    </tbody>
+                </table>
+                <div class="note-box">📌 المصادر التعليمية المختلفة تصف هذا المسار كـ"4 سنوات + امتياز" أو "5 سنوات كاملة" حسب طريقة الحساب، والمضمون واحد: أربع سنوات دراسية أكاديمية تليها سنة تدريب إلزامية.</div>
+            </div>
+        </div>
+
+        <!-- شروط القبول -->
+        <div class="detail-section">
+            <div class="section-eyebrow">القبول والتنسيق</div>
+            <h2 class="section-title">📊 شروط وأسس القبول</h2>
+            <div class="section-content">
+                <div class="info-grid">
+                    <div class="info-card">
+                        <div class="info-title">🎓 الشعبة المطلوبة</div>
+                        <div class="info-content">الثانوية العامة القسم العلمي (علمي علوم) هي المسار الرئيسي للقبول في كليات التمريض الحكومية.</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-title">📈 الحد الأدنى للقبول</div>
+                        <div class="info-content">يُعلن سنويًا عبر مكتب تنسيق القبول بالجامعات ويختلف من جامعة لأخرى. كأمثلة حقيقية من تنسيق عام 2025: جامعة سوهاج 355 درجة، جامعة أسيوط 348.5 درجة، جامعة جنوب الوادي 348 درجة (من إجمالي المجموع الكلي للشعبة العلمية).</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-title">🏫 الجامعات الأهلية والخاصة</div>
+                        <div class="info-content">الحد الأدنى في الجامعات الأهلية كان نحو 53% والجامعات الخاصة نحو 55% في تنسيق الأعوام الأخيرة، وهو رقم استرشادي يتغير كل عام حسب الإقبال.</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-title">🩹 مسار الدبلوم الفني</div>
+                        <div class="info-content">تتوفر معاهد ومدارس فنية صحية للتمريض (دبلوم) لمن لا يحقق الحد الأدنى لكليات البكالوريوس، وهي مسار مواز معترف به لدخول سوق العمل.</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-title">💰 الرسوم الدراسية</div>
+                        <div class="info-content">رسوم رمزية للنظام العادي بالجامعات الحكومية (عادة بضع مئات من الجنيهات سنويًا حسب لائحة كل جامعة)، مقابل رسوم أعلى في نظام "التعليم الموازي" والجامعات الأهلية والخاصة. تُحدَّد رسميًا كل عام من مجلس الجامعة.</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-title">📜 الترخيص والقيد النقابي</div>
+                        <div class="info-content">بعد التخرج وإتمام سنة الامتياز، يلزم القيد بالنقابة العامة لمهنة التمريض المصري واستخراج ترخيص وزارة الصحة لمزاولة المهنة رسميًا.</div>
+                    </div>
+                </div>
+                <div class="note-box">⚠️ الأرقام أعلاه للاسترشاد فقط، وتُحدَّث سنويًا. للحصول على الحد الأدنى الرسمي والدقيق للعام الحالي، راجع بوابة تنسيق القبول بالجامعات المصرية التابعة لوزارة التعليم العالي.</div>
+            </div>
+        </div>
+
+        <!-- الجامعات -->
+        <div class="detail-section university-selector">
+            <div class="section-eyebrow">أين تدرس</div>
+            <h2 class="section-title">🏛️ الجامعات المصرية التي تضم كلية تمريض</h2>
+            <div class="section-content">
+                <p>القائمة التالية تضم كليات التمريض الحكومية المعتمدة في الجامعات المصرية، مرتبة أبجديًا، مع روابط مواقعها الرسمية حيثما توفرت.</p>
+                <div class="search-bar">
+                    <input type="text" class="search-input" id="universitySearch" placeholder="🔍 ابحث عن جامعة..." onkeyup="searchUniversities()">
+                </div>
+                <div class="custom-select">
+                    <button class="select-button" onclick="toggleUniversityList()">
+                        <span>اختر جامعة لعرض تفاصيلها</span><span>▼</span>
+                    </button>
+                    <div class="options-list" id="universityOptions"></div>
+                </div>
+                <div class="university-detail" id="universityDetail"></div>
+            </div>
+        </div>
+
+        <!-- فرص العمل -->
+        <div class="detail-section">
+            <div class="section-eyebrow">بعد التخرج</div>
+            <h2 class="section-title">💼 فرص العمل بعد التخرج</h2>
+            <div class="section-content">
+                <p>يتميز التمريض بأنه من أسرع التخصصات الصحية في توفير فرص العمل، وتشمل المسارات الرئيسية:</p>
+                <ul>
+                    <li><strong>التكليف الحكومي:</strong> يحصل كثير من الخريجين على تكليف مباشر بمستشفيات وزارة الصحة والسكان بعد إتمام سنة الامتياز.</li>
+                    <li><strong>المستشفيات الجامعية والخاصة:</strong> فرص عمل واسعة في المستشفيات الجامعية الكبرى ومستشفيات القطاع الخاص.</li>
+                    <li><strong>العمل بالخارج:</strong> خاصة في دول الخليج العربي، بعد استيفاء متطلبات الترخيص والمعادلة.</li>
+                    <li><strong>التعليم والتدريب التمريضي:</strong> التدريس بالكليات والمعاهد الفنية الصحية بعد استكمال الدراسات العليا.</li>
+                    <li><strong>الإدارة الصحية:</strong> إدارة الخدمات التمريضية ووحدات الجودة داخل المنشآت الصحية.</li>
+                    <li><strong>المنظمات الصحية الدولية:</strong> الهلال الأحمر ومنظمات الرعاية الإنسانية والصحية.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- النقابة -->
+        <div class="detail-section">
+            <div class="section-eyebrow">الجهة المهنية الناظمة</div>
+            <h2 class="section-title">🏥 النقابة العامة لمهنة التمريض المصري</h2>
+            <div class="section-content">
+                <div class="info-grid">
+                    <div class="info-card">
+                        <div class="info-title">📜 التأسيس</div>
+                        <div class="info-content">أُنشئت النقابة بموجب القانون رقم 115 لسنة 1976 لتكون المظلة المهنية الجامعة لجميع الممرضين والممرضات في مصر.</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-title">📍 المقر الرئيسي</div>
+                        <div class="info-content">5 شارع السرايا، المنيل، القاهرة.</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-title">📞 التواصل</div>
+                        <div class="info-content">02-23687627 / 02-25327750</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-title">🌐 الموقع الرسمي</div>
+                        <div class="info-content"><a href="https://egyptianursingsyndicate.org" target="_blank" style="color:#fff; text-decoration:underline;">egyptianursingsyndicate.org</a></div>
+                    </div>
+                </div>
+                <div class="note-box">🛡️ تنبيه رسمي من النقابة: لا يُعتد بشهادات "أكاديميات التمريض" الخاصة غير المصرح بها من وزارة التعليم العالي ووزارة الصحة، ولا يمكن القيد بها في النقابة أو استخراج ترخيص مزاولة المهنة بناءً عليها. تحقق دائمًا من اعتماد الجهة قبل الالتحاق.</div>
+            </div>
+        </div>
+
+        <div class="buttons-container">
+            <button class="sci-button" onclick="window.open('https://tansik.egypt.gov.eg','_blank')">🎯 بوابة تنسيق القبول بالجامعات</button>
+            <button class="sci-button" onclick="window.open('https://egyptianursingsyndicate.org','_blank')">🏥 نقابة التمريض المصرية</button>
+            <button class="sci-button outline" onclick="contactUnion()">📞 معلومات التواصل</button>
+        </div>
+
+    </div>
+</div>
+
+<footer class="credit">هذا الدليل يهدف لتقديم معلومات عامة موثوقة اعتمادًا على المواقع الرسمية للجامعات والنقابة؛ يُرجى التحقق من الأرقام الدقيقة (كالمصاريف والحدود الدنيا) من المصدر الرسمي كل عام قبل اتخاذ قرار التقديم.</footer>
+
+<script>
+    const nursingFaculties = {
+        'cairo': { name:"جامعة القاهرة", loc:"الجيزة", note:"من أقدم كليات التمريض في مصر؛ بدأت كمعهد بالقصر العيني عام 1963 قبل تحويلها لكلية عام 2000.", site:"nursing.cu.edu.eg" },
+        'ain-shams': { name:"جامعة عين شمس", loc:"القاهرة", note:"بدأت كمعهد عالٍ عام 1980، وكانت من أوائل كليات جامعة عين شمس حصولًا على اعتماد الهيئة القومية لضمان الجودة عام 2011.", site:"nursing.asu.edu.eg" },
+        'alexandria': { name:"جامعة الإسكندرية", loc:"الإسكندرية", note:"أول معهد للتمريض في مصر على الإطلاق، أُنشئ عام 1954.", site:"nurs.alexu.edu.eg" },
+        'mansoura': { name:"جامعة المنصورة", loc:"المنصورة", note:"من كليات التمريض المرموقة بمنطقة الدلتا.", site:"nurfac.mans.edu.eg" },
+        'tanta': { name:"جامعة طنطا", loc:"طنطا", note:"كلية معتمدة بمنتصف الدلتا.", site:"nur.tanta.edu.eg" },
+        'zagazig': { name:"جامعة الزقازيق", loc:"الزقازيق", note:"كلية تمريض حكومية بمحافظة الشرقية.", site:"nursing.zu.edu.eg" },
+        'menoufia': { name:"جامعة المنوفية", loc:"شبين الكوم", note:"كلية تمريض حكومية بمحافظة المنوفية.", site:"menofia.edu.eg/NUR" },
+        'fayoum': { name:"جامعة الفيوم", loc:"الفيوم", note:"كلية تمريض حكومية بمحافظة الفيوم.", site:"fayoum.edu.eg/nurs" },
+        'suez-canal': { name:"جامعة قناة السويس", loc:"الإسماعيلية", note:"كلية تمريض حكومية بمنطقة القناة.", site:"scuegypt.edu.eg" },
+        'kafrelsheikh': { name:"جامعة كفر الشيخ", loc:"كفر الشيخ", note:"كلية تمريض حكومية بمحافظة كفر الشيخ.", site:"kfs.edu.eg/nur" },
+        'assiut': { name:"جامعة أسيوط", loc:"أسيوط", note:"أكبر كليات التمريض في صعيد مصر. الحد الأدنى بتنسيق 2025: 348.5 درجة.", site:"aun.edu.eg/faculty_nursing" },
+        'sohag': { name:"جامعة سوهاج", loc:"سوهاج", note:"الحد الأدنى بتنسيق 2025: 355 درجة.", site:"sohag-univ.edu.eg/facnur" },
+        'minia': { name:"جامعة المنيا", loc:"المنيا", note:"كلية تمريض حكومية بصعيد مصر.", site:"minia.edu.eg/nurse" },
+        'beni-suef': { name:"جامعة بني سويف", loc:"بني سويف", note:"كلية تمريض حكومية.", site:"nursing.bsu.edu.eg" },
+        'benha': { name:"جامعة بنها", loc:"بنها", note:"كلية تمريض حكومية بمحافظة القليوبية.", site:"fnur.bu.edu.eg" },
+        'port-said': { name:"جامعة بورسعيد", loc:"بورسعيد", note:"كلية تمريض حكومية بمحافظة بورسعيد.", site:"nur.psu.edu.eg" },
+        'helwan': { name:"جامعة حلوان", loc:"حلوان", note:"كلية تمريض حكومية بجنوب القاهرة الكبرى.", site:"nursing.helwan.edu.eg" },
+        'damanhour': { name:"جامعة دمنهور", loc:"دمنهور", note:"كلية تمريض حكومية بمحافظة البحيرة.", site:"damanhour.edu.eg/nurfac" },
+        'damietta': { name:"جامعة دمياط", loc:"دمياط", note:"كلية تمريض حكومية بمحافظة دمياط.", site:"du.edu.eg/faculty/nur" },
+        'south-valley': { name:"جامعة جنوب الوادي", loc:"قنا", note:"الحد الأدنى بتنسيق 2025: 348 درجة.", site:null },
+        'aswan': { name:"جامعة أسوان", loc:"أسوان", note:"كلية تمريض حكومية بأقصى صعيد مصر.", site:null },
+    };
+
+    function populateUniversityList() {
+        const el = document.getElementById('universityOptions');
+        let html = '<div class="option-category">الجامعات الحكومية (مرتبة أبجديًا)</div>';
+        Object.keys(nursingFaculties).forEach(id => {
+            html += `<div class="option-item" onclick="showUniversityDetail('${id}')">${nursingFaculties[id].name}</div>`;
+        });
+        el.innerHTML = html;
+    }
+
+    function showUniversityDetail(id) {
+        const uni = nursingFaculties[id];
+        if (!uni) return;
+        const detailDiv = document.getElementById('universityDetail');
+        detailDiv.innerHTML = `
+            <h3 class="university-name">كلية التمريض - ${uni.name}</h3>
+            <div class="badge-row">
+                <span class="badge gov">حكومية</span>
+                <span class="badge loc">📍 ${uni.loc}</span>
+            </div>
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="info-title">ℹ️ عن الكلية</div>
+                    <div class="info-content">${uni.note}</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-title">🌐 الموقع الرسمي</div>
+                    <div class="info-content">${uni.site ? `<a href="https://${uni.site}" target="_blank" style="color:#fff;text-decoration:underline;">${uni.site}</a>` : 'يُرجى مراجعة بوابة الجامعة الرئيسية للتواصل مع الكلية.'}</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-title">📈 الحد الأدنى للقبول</div>
+                    <div class="info-content">يُعلن سنويًا عبر بوابة تنسيق القبول بالجامعات ويختلف كل عام حسب الإقبال.</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-title">💰 الرسوم الدراسية</div>
+                    <div class="info-content">رسوم رمزية للنظام العادي حسب لائحة الجامعة، تُحدَّد وتُعلن رسميًا كل عام دراسي.</div>
+                </div>
+            </div>
+            <div style="text-align:center; margin-top:26px;">
+                <button class="sci-button" onclick="window.open('https://tansik.egypt.gov.eg','_blank')">🎯 تنسيق القبول لهذا العام</button>
+            </div>
+        `;
+        detailDiv.classList.add('active');
+        document.getElementById('universityOptions').classList.remove('active');
+    }
+
+    function toggleUniversityList() {
+        document.getElementById('universityOptions').classList.toggle('active');
+    }
+
+    document.addEventListener('click', function(e) {
+        const optionsList = document.getElementById('universityOptions');
+        const selectButton = document.querySelector('.select-button');
+        if (optionsList && selectButton && !optionsList.contains(e.target) && !selectButton.contains(e.target)) {
+            optionsList.classList.remove('active');
+        }
+    });
+
+    function searchUniversities() {
+        const term = document.getElementById('universitySearch').value.trim();
+        document.querySelectorAll('.option-item').forEach(item => {
+            item.style.display = item.textContent.includes(term) ? 'block' : 'none';
+        });
+        document.getElementById('universityOptions').classList.add('active');
+    }
+
+    function contactUnion() {
+        alert("النقابة العامة لمهنة التمريض المصري\n\n📍 5 شارع السرايا، المنيل، القاهرة\n📞 02-23687627 / 02-25327750\n🌐 egyptianursingsyndicate.org");
+    }
+
+    function goBack() {
+        history.back();
+    }
+
+    function toggleTheme() {
+        document.body.classList.toggle('dark-mode');
+        const btn = document.getElementById('themeToggle');
+        btn.textContent = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
+        localStorage.setItem('nursingTheme', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        if (localStorage.getItem('nursingTheme') === 'dark') {
+            document.body.classList.add('dark-mode');
+            document.getElementById('themeToggle').textContent = '☀️';
+        }
+        populateUniversityList();
+        showUniversityDetail('cairo');
+    });
+</script>
+    <script src="faculty-videos.js"></script>
+</body>
+</html>

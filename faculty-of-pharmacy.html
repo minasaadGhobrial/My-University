@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كلية الصيدلة - دليل الكليات المصرية</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        /* المتغيرات والألوان - نسخة الصيدلة (أخضر/تركواز) */
+        :root {
+            --pharmacy-green: #16a085;
+            --pharmacy-dark-green: #0e6655;
+            --pharmacy-light-green: #eafaf1;
+            --pharmacy-gray: #34495e;
+            --pharmacy-blue: #2980b9;
+            --pharmacy-red: #c0392b;
+            --bg-primary: linear-gradient(135deg, #16a085 0%, #0e6655 100%);
+            --bg-card: rgba(255, 255, 255, 0.95);
+            --text-primary: #333;
+            --text-secondary: #666;
+            --text-light: white;
+            --header-bg: rgba(255, 255, 255, 0.95);
+            --shadow-color: rgba(0, 0, 0, 0.2);
+            --section-bg: linear-gradient(135deg, #f2f9f7 0%, #cde9e0 100%);
+        }
+
+        body.dark-mode {
+            --bg-primary: linear-gradient(135deg, #0d1b1a 0%, #142a27 100%);
+            --bg-card: rgba(24, 36, 34, 0.95);
+            --text-primary: #e0e0e0;
+            --text-secondary: #b0b0b0;
+            --text-light: #e0e0e0;
+            --header-bg: rgba(24, 36, 34, 0.95);
+            --shadow-color: rgba(0, 0, 0, 0.5);
+            --section-bg: linear-gradient(135deg, #16302c 0%, #0f2320 100%);
+            --pharmacy-light-green: #16302c;
+            --pharmacy-green: #1abc9c;
+            --pharmacy-dark-green: #16a085;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            transition: all 0.3s ease;
+            line-height: 1.6;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(22, 160, 133, 0.12) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(14, 102, 85, 0.12) 0%, transparent 50%);
+            animation: backgroundMove 15s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes backgroundMove {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(30px, 30px); }
+        }
+
+        header {
+            background: var(--header-bg);
+            box-shadow: 0 5px 30px var(--shadow-color);
+            padding: 20px 0;
+            position: relative;
+            z-index: 1000;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        .logo {
+            font-size: 2.3em;
+            color: var(--pharmacy-green);
+            font-weight: bold;
+            margin-bottom: 10px;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px var(--pharmacy-green), 0 0 20px var(--pharmacy-green); }
+            to { text-shadow: 0 0 20px var(--pharmacy-dark-green), 0 0 30px var(--pharmacy-dark-green); }
+        }
+
+        .subtitle { color: var(--text-secondary); font-size: 1.15em; }
+
+        .theme-toggle {
+            position: absolute;
+            left: 20px; top: 50%;
+            transform: translateY(-50%);
+            background: var(--pharmacy-green);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.2em;
+            box-shadow: 0 5px 15px var(--shadow-color);
+            transition: all 0.3s ease;
+        }
+        .theme-toggle:hover { transform: translateY(-50%) scale(1.1); }
+
+        .container {
+            max-width: 1400px;
+            margin: 50px auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .college-detail {
+            background: var(--bg-card);
+            border-radius: 30px;
+            padding: 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+            box-shadow: 0 20px 60px var(--shadow-color);
+            animation: zoomIn 0.5s ease-out;
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .back-button {
+            background: linear-gradient(135deg, var(--pharmacy-green) 0%, var(--pharmacy-dark-green) 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.1em;
+            cursor: pointer;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(22, 160, 133, 0.4);
+            transition: all 0.3s ease;
+            font-weight: bold;
+            display: flex; align-items: center; gap: 10px;
+            width: fit-content;
+        }
+        .back-button:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(22, 160, 133, 0.6); }
+
+        .detail-title {
+            font-size: 2.7em;
+            color: var(--pharmacy-green);
+            margin-bottom: 20px;
+            text-align: center;
+            position: relative;
+            padding-bottom: 20px;
+        }
+        .detail-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0; right: 50%;
+            transform: translateX(50%);
+            width: 150px; height: 4px;
+            background: linear-gradient(90deg, var(--pharmacy-green) 0%, var(--pharmacy-dark-green) 100%);
+            border-radius: 2px;
+        }
+
+        .pharmacy-icon {
+            text-align: center;
+            font-size: 5em;
+            margin: 30px 0;
+            color: var(--pharmacy-green);
+            animation: pulse 2s infinite;
+            filter: drop-shadow(0 5px 15px rgba(22, 160, 133, 0.4));
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); }
+        }
+
+        .banner {
+            margin: 40px 0;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 50px var(--shadow-color);
+            border: 5px solid var(--pharmacy-green);
+            padding: 30px;
+            text-align: center;
+            background: linear-gradient(135deg, var(--pharmacy-green) 0%, var(--pharmacy-dark-green) 100%);
+            color: white;
+            font-size: 1.2em;
+            font-weight: 500;
+        }
+
+        .detail-section {
+            margin: 50px 0;
+            padding: 40px;
+            background: var(--section-bg);
+            border-radius: 25px;
+            box-shadow: 0 10px 30px var(--shadow-color);
+            border-right: 5px solid var(--pharmacy-green);
+        }
+
+        .section-title {
+            font-size: 1.9em;
+            color: var(--pharmacy-green);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--pharmacy-green);
+            display: flex; align-items: center; gap: 15px;
+        }
+
+        .section-content { color: var(--text-secondary); line-height: 1.8; font-size: 1.08em; }
+        .section-content p { margin-bottom: 15px; }
+        .section-content ul { list-style: none; padding-right: 0; }
+        .section-content li {
+            padding: 12px 0; padding-right: 40px; position: relative;
+            margin-bottom: 10px; border-bottom: 1px dashed rgba(22, 160, 133, 0.25);
+        }
+        .section-content li::before {
+            content: '💊'; position: absolute; right: 0; color: var(--pharmacy-green); font-size: 1.3em;
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px; margin: 40px 0;
+        }
+        .stat-item {
+            text-align: center; padding: 30px 20px; background: white;
+            border-radius: 20px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease; border-top: 5px solid var(--pharmacy-green);
+        }
+        .stat-item:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(22, 160, 133, 0.2); }
+        .stat-number {
+            font-size: 2.6em; font-weight: bold; color: var(--pharmacy-green);
+            margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .stat-label { color: var(--text-secondary); font-size: 1.05em; font-weight: 500; }
+
+        .specialties-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px; margin-top: 25px;
+        }
+        .specialty-item {
+            background: var(--pharmacy-light-green); padding: 20px; border-radius: 15px;
+            border-right: 4px solid var(--pharmacy-green); transition: all 0.3s ease;
+            text-align: center; font-weight: 500; color: var(--text-primary);
+        }
+        .specialty-item:hover {
+            transform: translateX(-10px); background: white; box-shadow: 0 10px 25px rgba(22, 160, 133, 0.3);
+        }
+
+        .university-selector { margin: 50px 0; }
+        .custom-select { position: relative; width: 100%; }
+        .select-button {
+            width: 100%; padding: 20px; background: var(--bg-card);
+            border: 3px solid var(--pharmacy-green); border-radius: 15px;
+            font-size: 1.15em; cursor: pointer; text-align: right;
+            transition: all 0.3s ease; box-shadow: 0 5px 20px var(--shadow-color);
+            color: var(--text-primary); font-weight: 500;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .select-button:hover { box-shadow: 0 10px 30px rgba(22, 160, 133, 0.4); transform: translateY(-2px); }
+
+        .options-list {
+            display: none; position: absolute; width: 100%; max-height: 600px;
+            overflow-y: auto; background: var(--bg-card);
+            border: 3px solid var(--pharmacy-green); border-top: none;
+            border-radius: 0 0 15px 15px; box-shadow: 0 20px 40px var(--shadow-color); z-index: 1000;
+        }
+        .options-list.active { display: block; }
+        .option-item {
+            padding: 18px 20px; cursor: pointer; transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(22, 160, 133, 0.2); color: var(--text-primary); font-size: 1.05em;
+        }
+        .option-item:hover {
+            background: linear-gradient(90deg, var(--pharmacy-green) 0%, var(--pharmacy-dark-green) 100%);
+            color: white; padding-right: 30px;
+        }
+        .option-category {
+            font-weight: bold; color: white; padding: 15px 20px;
+            background: var(--pharmacy-green); border-bottom: 2px solid var(--pharmacy-dark-green); font-size: 1.05em;
+        }
+
+        .university-detail {
+            display: none; margin-top: 40px; padding: 40px; background: var(--bg-card);
+            border-radius: 20px; box-shadow: 0 15px 50px var(--shadow-color); border: 2px solid var(--pharmacy-green);
+        }
+        .university-detail.active { display: block; animation: slideInUp 0.5s ease-out; }
+        @keyframes slideInUp { from { transform: translateY(50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+        .university-name {
+            font-size: 2em; color: var(--pharmacy-green); margin-bottom: 20px;
+            text-align: center; padding-bottom: 15px; border-bottom: 3px solid var(--pharmacy-green);
+        }
+
+        .info-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; margin-top: 30px;
+        }
+        .info-card {
+            background: linear-gradient(135deg, var(--pharmacy-green) 0%, var(--pharmacy-dark-green) 100%);
+            color: white; padding: 25px; border-radius: 15px; box-shadow: 0 10px 25px var(--shadow-color);
+            transition: all 0.3s ease; border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .info-card:hover { transform: translateY(-8px) scale(1.03); box-shadow: 0 20px 40px rgba(22, 160, 133, 0.5); }
+        .info-title {
+            font-size: 1.2em; font-weight: bold; margin-bottom: 15px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.3); padding-bottom: 10px;
+            display: flex; align-items: center; gap: 10px;
+        }
+        .info-content { line-height: 1.7; font-size: 1em; }
+
+        .note-box {
+            background: linear-gradient(135deg, rgba(22, 160, 133, 0.1) 0%, rgba(14, 102, 85, 0.1) 100%);
+            border: 2px dashed var(--pharmacy-green); border-radius: 20px; padding: 25px; margin-top: 25px;
+            font-size: 0.98em; color: var(--text-secondary);
+        }
+
+        .pharmacy-button {
+            background: linear-gradient(135deg, var(--pharmacy-green) 0%, var(--pharmacy-dark-green) 100%);
+            color: white; border: none; padding: 16px 35px; border-radius: 50px; cursor: pointer;
+            font-weight: bold; transition: all 0.3s ease; box-shadow: 0 8px 25px rgba(22, 160, 133, 0.4);
+            font-size: 1.05em; margin: 12px; display: inline-flex; align-items: center; gap: 12px;
+        }
+        .pharmacy-button:hover { transform: translateY(-5px); box-shadow: 0 15px 35px rgba(22, 160, 133, 0.6); }
+        .buttons-container {
+            text-align: center; margin-top: 40px; padding-top: 30px; border-top: 2px solid rgba(22, 160, 133, 0.2);
+        }
+
+        .years-table {
+            width: 100%; border-collapse: collapse; margin: 25px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1); border-radius: 10px; overflow: hidden;
+        }
+        .years-table th { background: var(--pharmacy-green); color: white; padding: 18px; text-align: right; font-size: 1.1em; }
+        .years-table td { padding: 16px 18px; border-bottom: 1px solid #eee; text-align: right; background: white; transition: all 0.3s ease; }
+        .years-table tr:hover td { background: var(--pharmacy-light-green); transform: translateX(-5px); }
+
+        .search-bar { margin: 20px 0; position: relative; }
+        .search-input {
+            width: 100%; padding: 18px 50px 18px 20px; border: 3px solid var(--pharmacy-green);
+            border-radius: 15px; font-size: 1.05em; background: var(--bg-card); color: var(--text-primary);
+            box-shadow: 0 5px 15px var(--shadow-color); transition: all 0.3s ease;
+        }
+        .search-input:focus { outline: none; box-shadow: 0 10px 30px rgba(22, 160, 133, 0.4); transform: translateY(-2px); }
+        .search-icon { position: absolute; left: 20px; top: 50%; transform: translateY(-50%); font-size: 1.2em; color: var(--pharmacy-green); }
+
+        .source-note {
+            font-size: 0.85em; color: var(--text-secondary); margin-top: 10px; opacity: 0.8;
+        }
+
+        @media (max-width: 992px) {
+            .college-detail { padding: 30px; }
+            .detail-title { font-size: 2.1em; }
+            .pharmacy-icon { font-size: 4em; }
+            .detail-section { padding: 30px; }
+            .section-title { font-size: 1.6em; }
+        }
+        @media (max-width: 768px) {
+            .container { margin: 30px auto; padding: 0 15px; }
+            .college-detail { padding: 25px 20px; border-radius: 20px; }
+            .detail-title { font-size: 1.7em; }
+            .logo { font-size: 1.7em; }
+            .theme-toggle { position: static; transform: none; margin: 10px auto; display: block; width: fit-content; }
+            .stats-container { grid-template-columns: repeat(2, 1fr); }
+            .specialties-grid { grid-template-columns: 1fr; }
+            .info-grid { grid-template-columns: 1fr; }
+            .years-table { font-size: 0.85em; }
+            .pharmacy-button { padding: 14px 25px; font-size: 0.95em; margin: 8px 4px; }
+        }
+        @media (max-width: 480px) {
+            .stats-container { grid-template-columns: 1fr; }
+            .stat-item { padding: 25px 15px; }
+            .stat-number { font-size: 2.2em; }
+            .detail-section { padding: 20px 15px; }
+            .section-title { font-size: 1.4em; }
+            .pharmacy-button { width: 100%; margin: 8px 0; justify-content: center; }
+            .buttons-container { display: flex; flex-direction: column; gap: 12px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <button class="theme-toggle" onclick="toggleTheme()" id="themeToggle">🌙</button>
+            <div class="logo">💊 كلية الصيدلة - الدليل الشامل</div>
+            <div class="subtitle">علم يحمي الحياة · دواء يصنع الأمل · مهنة تجمع العلم بالإنسانية</div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="college-detail">
+            <button class="back-button" onclick="goBack()">
+                <span>←</span> العودة للصفحة الرئيسية
+            </button>
+
+            <h1 class="detail-title">كلية الصيدلة في مصر</h1>
+            <div class="pharmacy-icon">💊</div>
+
+            <div class="banner">
+                🎓 يعود تاريخ تعليم الصيدلة في مصر إلى عام 1827 (أو 1824 وفق بعض المصادر) بإنشاء أول مدرسة للطب والصيدلة في أبو زعبل، لتكون بذلك من أقدم فروع التعليم العالي الحديث في مصر والمنطقة.
+            </div>
+
+            <div class="stats-container">
+                <div class="stat-item">
+                    <div class="stat-number">1827</div>
+                    <div class="stat-label">بداية تعليم الصيدلة في مصر</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">5+1</div>
+                    <div class="stat-label">سنوات دراسة (فارم دي) + سنة تدريب</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">9</div>
+                    <div class="stat-label">أقسام علمية رئيسية</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">20+</div>
+                    <div class="stat-label">جامعة حكومية وخاصة تضم كلية صيدلة</div>
+                </div>
+            </div>
+
+            <!-- نظرة عامة -->
+            <div class="detail-section">
+                <h2 class="section-title">📖 نظرة عامة وتاريخ كلية الصيدلة</h2>
+                <div class="section-content">
+                    <p>تُعد كلية الصيدلة بجامعة القاهرة أول وأعرق مؤسسة لتعليم الصيدلة في مصر والعالم العربي، حيث بدأت كـ"مدرسة الطب والصيدلة" في أبو زعبل عام 1827، ثم انتقلت لاحقًا إلى قصر العيني مع مدرسة الطب. تخرجت أول دفعة من الصيادلة المصريين عام 1832.</p>
+                    <p>ارتبطت الصيدلة بكلية الطب لعقود طويلة، إلى أن صدر قرار رئيس مجلس الوزراء رقم 444 في 14/9/1955 بفصل مدرسة الصيدلة عن كلية الطب بجامعة القاهرة وتحويلها إلى كلية مستقلة، لتصبح النواة التي قامت على غرارها معظم كليات الصيدلة في الجامعات المصرية الأخرى فيما بعد.</p>
+                    <p>اليوم، تضم مصر أكثر من 20 كلية صيدلة موزعة بين الجامعات الحكومية والخاصة والأهلية، وتشهد المناهج الدراسية تطورًا مستمرًا، أبرزه التحول التدريجي إلى نظام "فارم دي" (Pharm D) الذي يركز على الصيدلة الإكلينيكية والتفاعل المباشر مع المريض إلى جانب العلوم الدوائية الأساسية.</p>
+                    <div class="source-note">المصدر: كلية الصيدلة - جامعة القاهرة (pharma.cu.edu.eg)، ويكيبيديا</div>
+                </div>
+            </div>
+
+            <!-- الأقسام العلمية -->
+            <div class="detail-section">
+                <h2 class="section-title">🎯 الأقسام العلمية الرئيسية في كلية الصيدلة</h2>
+                <div class="section-content">
+                    <p>تتوزع الدراسة في كلية الصيدلة على عدد من الأقسام العلمية المتخصصة، من أبرزها (وفق الهيكل المعتمد في أغلب كليات الصيدلة المصرية):</p>
+                    <div class="specialties-grid">
+                        <div class="specialty-item">الصيدلانيات والصيدلة الصناعية</div>
+                        <div class="specialty-item">العقاقير (Pharmacognosy)</div>
+                        <div class="specialty-item">الأدوية والسموم (فارماكولوجي وتوكسيكولوجي)</div>
+                        <div class="specialty-item">الميكروبيولوجيا والمناعة</div>
+                        <div class="specialty-item">الكيمياء العضوية الصيدلية</div>
+                        <div class="specialty-item">الكيمياء التحليلية الصيدلية</div>
+                        <div class="specialty-item">الكيمياء الحيوية</div>
+                        <div class="specialty-item">الكيمياء الصيدلية</div>
+                        <div class="specialty-item">الصيدلة الإكلينيكية</div>
+                    </div>
+                    <div class="source-note">المصدر: الهيكل الأكاديمي لكلية الصيدلة - جامعة القاهرة</div>
+                </div>
+            </div>
+
+            <!-- الجامعات -->
+            <div class="detail-section university-selector">
+                <h2 class="section-title">🏛️ جامعات مصرية تضم كلية الصيدلة</h2>
+                <p style="color: var(--text-secondary); margin-bottom: 15px;">قائمة مبدئية لأبرز الجامعات الحكومية والخاصة التي تضم كلية صيدلة معتمدة. البيانات التفصيلية (الرسوم والحدود الدنيا للقبول) تتغير سنويًا، لذا يُنصح دائمًا بمراجعة الموقع الرسمي لبوابة تنسيق الجامعات وموقع كل جامعة.</p>
+
+                <div class="search-bar">
+                    <input type="text" class="search-input" id="universitySearch" placeholder="🔍 ابحث عن جامعة..." onkeyup="searchUniversities()">
+                </div>
+
+                <div class="section-content">
+                    <div class="custom-select">
+                        <button class="select-button" onclick="toggleUniversityList()">
+                            <span>اختر جامعة لعرض تفاصيلها</span>
+                            <span>▼</span>
+                        </button>
+                        <div class="options-list" id="universityOptions"></div>
+                    </div>
+
+                    <div class="university-detail" id="universityDetail"></div>
+                </div>
+            </div>
+
+            <!-- متطلبات القبول -->
+            <div class="detail-section">
+                <h2 class="section-title">📊 متطلبات وشروط القبول</h2>
+                <div class="section-content">
+                    <div class="info-grid">
+                        <div class="info-card">
+                            <div class="info-title">📈 الحد الأدنى للقبول</div>
+                            <div class="info-content">كلية الصيدلة من أعلى الكليات في التنسيق بعد الطب وطب الأسنان. في تنسيق 2025 بلغ الحد الأدنى للمرحلة الأولى بالجامعات الحكومية نحو 91.87% (294 درجة من 320) للشعبة العلمية "علوم"، ويختلف الحد قليلاً بين الجامعات ومن عام لآخر.</div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-title">🧮 الشعبة الدراسية</div>
+                            <div class="info-content">القبول مخصص لطلاب الثانوية العامة (الشعبة العلمية "علوم") أو ما يعادلها من الشهادات المعترف بها، مع أهمية خاصة لمواد الكيمياء والأحياء.</div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-title">🎯 الجامعات الخاصة والأهلية</div>
+                            <div class="info-content">تضع بعض الجامعات الخاصة والأهلية حدًا أدنى مختلفًا للقبول (غالبًا أقل من الجامعات الحكومية) إلى جانب مصروفات دراسية سنوية، وتفاصيلها تختلف من جامعة لأخرى.</div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-title">🌐 التنسيق الإلكتروني</div>
+                            <div class="info-content">يتم التقديم والتنسيق إلكترونيًا عبر البوابة الرسمية لتنسيق الجامعات: tansik.digital.gov.eg، التابعة لوزارة التعليم العالي والبحث العلمي.</div>
+                        </div>
+                    </div>
+                    <div class="source-note">المصادر: بيانات تنسيق المرحلة الأولى 2025 كما أعلنها وزير التعليم العالي والبحث العلمي (بوابة التنسيق الرسمية، تقارير صحفية موثقة أغسطس 2025). الأرقام تقريبية وتُحدَّث كل عام.</div>
+                </div>
+            </div>
+
+            <!-- سنوات الدراسة -->
+            <div class="detail-section">
+                <h2 class="section-title">📅 نظام الدراسة (فارم دي)</h2>
+                <div class="section-content">
+                    <p>اعتمد المجلس الأعلى للجامعات المصرية برنامج "فارم دي" (Pharm D) كنظام موحد لدراسة الصيدلة، ومدته خمس سنوات دراسية (عشرة فصول دراسية وفق نظام الساعات المعتمدة في أغلب الكليات)، تُختتم بسنة تدريب متقدم/امتياز في مواقع العمل (صيدليات ومستشفيات)، أي ما مجموعه ست سنوات (5+1) حتى الحصول على درجة بكالوريوس الصيدلة كاملة الترخيص.</p>
+                    <table class="years-table">
+                        <thead>
+                            <tr><th>المرحلة</th><th>المحتوى الدراسي التقريبي</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>السنوات الأولى</td>
+                                <td>علوم أساسية: كيمياء عامة وعضوية وتحليلية، أحياء دقيقة، تشريح ووظائف أعضاء، رياضيات وإحصاء حيوي، لغة إنجليزية علمية</td>
+                            </tr>
+                            <tr>
+                                <td>السنوات الوسطى</td>
+                                <td>كيمياء صيدلية، عقاقير، صيدلانيات، فارماكولوجي وتوكسيكولوجي، ميكروبيولوجي ومناعة، كيمياء حيوية</td>
+                            </tr>
+                            <tr>
+                                <td>السنوات المتقدمة</td>
+                                <td>صيدلة إكلينيكية، صيدلة صناعية ومراقبة جودة، تدريب صيفي فعلي في الصيدليات (نحو 100 ساعة وفق لوائح بعض الكليات)</td>
+                            </tr>
+                            <tr>
+                                <td>سنة الامتياز/التدريب المتقدم</td>
+                                <td>تدريب عملي متكامل في الصيدليات والمستشفيات قبل الحصول على الترخيص النهائي لمزاولة المهنة</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="source-note">المصدر: لوائح برنامج فارم دي - كلية الصيدلة جامعة القاهرة؛ تقارير عن قرارات المجلس الأعلى للجامعات (2023-2024)</div>
+                </div>
+            </div>
+
+            <!-- فرص العمل -->
+            <div class="detail-section">
+                <h2 class="section-title">💼 فرص العمل بعد التخرج</h2>
+                <div class="section-content">
+                    <p>يحصل خريج كلية الصيدلة على لقب "صيدلي/دكتور صيدلي"، ويتوفر له مجال واسع من فرص العمل من أبرزها:</p>
+                    <ul>
+                        <li><strong>الصيدليات المجتمعية (الأهلية):</strong> امتلاك أو العمل في صيدلية خاصة بعد القيد بنقابة الصيادلة</li>
+                        <li><strong>الصيدلة الإكلينيكية والمستشفيات:</strong> العمل ضمن الفريق الطبي داخل المستشفيات الحكومية والخاصة والجامعية</li>
+                        <li><strong>صناعة الأدوية:</strong> شركات إنتاج الأدوية المصرية والعالمية، في الإنتاج والبحث والتطوير ومراقبة الجودة</li>
+                        <li><strong>الرقابة الدوائية والتسجيل:</strong> العمل في هيئة الدواء المصرية (EDA) في مجالات التسجيل والرقابة على الأدوية</li>
+                        <li><strong>التسويق الطبي والعلمي:</strong> شركات الأدوية والمستلزمات الطبية في التسويق والتمثيل العلمي</li>
+                        <li><strong>البحث العلمي والأكاديميا:</strong> التدريس والبحث في الجامعات والمراكز البحثية بعد استكمال الدراسات العليا</li>
+                        <li><strong>الرعاية الصحية والتوعية الدوائية:</strong> برامج الصحة العامة والتثقيف الدوائي للمرضى</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- أزرار الإجراءات -->
+            <div class="buttons-container">
+                <button class="pharmacy-button" onclick="showAdmissionForm()">📝 بوابة تنسيق الجامعات</button>
+                <button class="pharmacy-button" onclick="downloadGuide()">📥 تحميل دليل الكلية</button>
+                <button class="pharmacy-button" onclick="contactUnion()">📞 نقابة الصيادلة</button>
+                <button class="pharmacy-button" onclick="showAllUniversities()">🏛️ عرض جميع الجامعات</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // بيانات الجامعات المصرية التي تضم كلية صيدلة
+        // ملاحظة: البيانات الرقمية (الرسوم، أرقام الهاتف) تختلف سنويًا ومن جامعة لأخرى،
+        // لذا تم الاكتفاء بالمعلومات الثابتة والموثقة (النوع، الموقع، ملاحظات عامة)
+        // وتوجيه الطالب لمصادر رسمية للتفاصيل الدقيقة والمتغيرة.
+        const pharmacyUniversities = {
+            'cairo-pharm': {
+                name: "جامعة القاهرة - كلية الصيدلة",
+                type: "حكومية",
+                location: "القاهرة (قصر العيني)",
+                note: "أول وأقدم كلية صيدلة مستقلة في مصر (استقلت عام 1955 عن كلية الطب)، وضمن أفضل 500 جامعة عالميًا في تصنيف QS لتخصص الصيدلة وعلم الأدوية.",
+                website: "pharma.cu.edu.eg"
+            },
+            'ainshams-pharm': {
+                name: "جامعة عين شمس - كلية الصيدلة",
+                type: "حكومية",
+                location: "القاهرة",
+                note: "من أعرق كليات الصيدلة الحكومية في مصر، وتتمتع بسمعة أكاديمية قوية وشراكات بحثية واسعة.",
+                website: "pharmasu.asu.edu.eg"
+            },
+            'alex-pharm': {
+                name: "جامعة الإسكندرية - كلية الصيدلة",
+                type: "حكومية",
+                location: "الإسكندرية",
+                note: "من أقدم كليات الصيدلة خارج القاهرة، وتشتهر بالتعاون مع مراكز بحثية دولية.",
+                website: "alexu.edu.eg"
+            },
+            'mansoura-pharm': {
+                name: "جامعة المنصورة - كلية الصيدلة",
+                type: "حكومية",
+                location: "المنصورة",
+                note: "تُعرف بقوة النشر العلمي الدولي والبحث الأكاديمي في مجال العلوم الصيدلية.",
+                website: "mans.edu.eg"
+            },
+            'assiut-pharm': {
+                name: "جامعة أسيوط - كلية الصيدلة",
+                type: "حكومية",
+                location: "أسيوط",
+                note: "أكبر وأقدم كلية صيدلة في صعيد مصر، وظهرت ضمن أفضل 1400 جامعة عالميًا وفق تصنيف QS.",
+                website: "aun.edu.eg"
+            },
+            'zagazig-pharm': {
+                name: "جامعة الزقازيق - كلية الصيدلة",
+                type: "حكومية",
+                location: "الزقازيق",
+                note: "كلية حكومية رئيسية تخدم منطقة الشرقية والدلتا الشرقية.",
+                website: "zu.edu.eg"
+            },
+            'tanta-pharm': {
+                name: "جامعة طنطا - كلية الصيدلة",
+                type: "حكومية",
+                location: "طنطا",
+                note: "كلية حكومية تخدم محافظات وسط الدلتا.",
+                website: "tanta.edu.eg"
+            },
+            'menoufia-pharm': {
+                name: "جامعة المنوفية - كلية الصيدلة",
+                type: "حكومية",
+                location: "شبين الكوم",
+                note: "كلية حكومية تخدم محافظة المنوفية والمناطق المجاورة.",
+                website: "menofia.edu.eg"
+            },
+            'helwan-pharm': {
+                name: "جامعة حلوان - كلية الصيدلة",
+                type: "حكومية",
+                location: "حلوان، القاهرة",
+                note: "من الكليات الحكومية التي لعبت دورًا تاريخيًا في تطور نظام تعليم الصيدلة بمصر.",
+                website: "helwan.edu.eg"
+            },
+            'beni-suef-pharm': {
+                name: "جامعة بني سويف - كلية الصيدلة",
+                type: "حكومية",
+                location: "بني سويف",
+                note: "كلية حكومية تخدم منطقة شمال الصعيد.",
+                website: "bsu.edu.eg"
+            },
+            'minia-pharm': {
+                name: "جامعة المنيا - كلية الصيدلة",
+                type: "حكومية",
+                location: "المنيا",
+                note: "كلية حكومية رئيسية في صعيد مصر الأوسط.",
+                website: "mu.edu.eg"
+            },
+            'sohag-pharm': {
+                name: "جامعة سوهاج - كلية الصيدلة",
+                type: "حكومية",
+                location: "سوهاج",
+                note: "كلية حكومية تخدم صعيد مصر الأوسط والجنوبي.",
+                website: "sohag-univ.edu.eg"
+            },
+            'suez-canal-pharm': {
+                name: "جامعة قناة السويس - كلية الصيدلة",
+                type: "حكومية",
+                location: "الإسماعيلية",
+                note: "كلية حكومية تخدم محافظات القناة وسيناء.",
+                website: "suez.edu.eg"
+            },
+            'kafr-elsheikh-pharm': {
+                name: "جامعة كفر الشيخ - كلية الصيدلة",
+                type: "حكومية",
+                location: "كفر الشيخ",
+                note: "من الكليات الحكومية الأحدث نسبيًا في شمال الدلتا.",
+                website: "kfs.edu.eg"
+            },
+            'aswan-pharm': {
+                name: "جامعة أسوان - كلية الصيدلة",
+                type: "حكومية",
+                location: "أسوان",
+                note: "كلية حكومية تخدم أقصى جنوب صعيد مصر.",
+                website: "aswu.edu.eg"
+            },
+            'azhar-pharm': {
+                name: "جامعة الأزهر - كلية الصيدلة",
+                type: "حكومية (أزهرية)",
+                location: "القاهرة (فرعان: بنين وبنات)",
+                note: "كلية عريقة تتبع جامعة الأزهر، ولها فروع منفصلة للطلاب والطالبات.",
+                website: "azhar.edu.eg"
+            },
+            'must-pharm': {
+                name: "جامعة مصر للعلوم والتكنولوجيا (MSA/MUST) - كلية العلوم الصيدلية والتصنيع الدوائي",
+                type: "خاصة",
+                location: "السادس من أكتوبر، الجيزة",
+                note: "من أكبر وأقدم كليات الصيدلة الخاصة في مصر، وتضم برامج فارم دي وفارم دي إكلينيكي بنظام الساعات المعتمدة.",
+                website: "must.edu.eg"
+            },
+            'oct6-pharm': {
+                name: "جامعة 6 أكتوبر - كلية الصيدلة",
+                type: "خاصة",
+                location: "السادس من أكتوبر، الجيزة",
+                note: "من أوائل الجامعات الخاصة التي قدمت برنامج بكالوريوس الصيدلة في مصر.",
+                website: "o6u.edu.eg"
+            },
+            'must-modern-pharm': {
+                name: "جامعة أكتوبر للعلوم الحديثة والآداب (MSA) - كلية الصيدلة",
+                type: "خاصة",
+                location: "السادس من أكتوبر، الجيزة",
+                note: "تقدم برنامج بكالوريوس صيدلة لمدة خمس سنوات ضمن أقسام علمية متعددة، وتُعرف اختصارًا بـ MSA.",
+                website: "msa.edu.eg"
+            },
+            'badr-pharm': {
+                name: "جامعة بدر (BUC) - كلية الصيدلة والصناعات الدوائية",
+                type: "خاصة",
+                location: "بدر، القاهرة",
+                note: "تقدم بكالوريوس الصيدلة وبرنامج الصيدلة السريرية بنظام الساعات المعتمدة.",
+                website: "buc.edu.eg"
+            },
+            'future-pharm': {
+                name: "جامعة المستقبل - كلية الصيدلة",
+                type: "خاصة",
+                location: "القاهرة الجديدة",
+                note: "كلية صيدلة خاصة معتمدة ضمن جامعة المستقبل بمصر.",
+                website: "fue.edu.eg"
+            }
+        };
+
+        function populateUniversityList() {
+            const optionsList = document.getElementById('universityOptions');
+            let html = '';
+            html += '<div class="option-category">🏛️ الجامعات الحكومية</div>';
+            const govIds = ['cairo-pharm','ainshams-pharm','alex-pharm','mansoura-pharm','assiut-pharm','zagazig-pharm','tanta-pharm','menoufia-pharm','helwan-pharm','beni-suef-pharm','minia-pharm','sohag-pharm','suez-canal-pharm','kafr-elsheikh-pharm','aswan-pharm','azhar-pharm'];
+            govIds.forEach(id => {
+                html += `<div class="option-item" onclick="showUniversityDetail('${id}')">${pharmacyUniversities[id].name}</div>`;
+            });
+            html += '<div class="option-category">🏢 الجامعات الخاصة والأهلية</div>';
+            const privIds = ['must-pharm','oct6-pharm','must-modern-pharm','badr-pharm','future-pharm'];
+            privIds.forEach(id => {
+                html += `<div class="option-item" onclick="showUniversityDetail('${id}')">${pharmacyUniversities[id].name}</div>`;
+            });
+            optionsList.innerHTML = html;
+        }
+
+        function searchUniversities() {
+            const searchTerm = document.getElementById('universitySearch').value.toLowerCase();
+            document.querySelectorAll('.option-item').forEach(item => {
+                item.style.display = item.textContent.toLowerCase().includes(searchTerm) ? 'block' : 'none';
+            });
+        }
+
+        function showUniversityDetail(universityId) {
+            const detailDiv = document.getElementById('universityDetail');
+            const uni = pharmacyUniversities[universityId];
+            if (!uni) return;
+
+            detailDiv.innerHTML = `
+                <h3 class="university-name">${uni.name}</h3>
+                <div style="text-align: center; margin-bottom: 20px;">
+                    <span style="background: ${uni.type.includes('حكومية') ? '#16a085' : '#c0392b'}; color: white; padding: 5px 15px; border-radius: 20px; font-weight: bold;">
+                        ${uni.type}
+                    </span>
+                    <span style="background: var(--pharmacy-dark-green); color: white; padding: 5px 15px; border-radius: 20px; font-weight: bold; margin-right: 10px;">
+                        ${uni.location}
+                    </span>
+                </div>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <div class="info-title">ℹ️ نبذة</div>
+                        <div class="info-content">${uni.note}</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-title">🌐 الموقع الإلكتروني للجامعة</div>
+                        <div class="info-content"><a href="https://${uni.website}" target="_blank" style="color: white; text-decoration: underline;">${uni.website}</a></div>
+                    </div>
+                </div>
+                <div class="note-box">
+                    ⚠️ الرسوم الدراسية والحدود الدنيا للقبول تتغير كل عام، ولذلك لم تُدرج أرقام ثابتة هنا تجنبًا لأي معلومة غير دقيقة. للحصول على أحدث البيانات الرسمية، يُرجى مراجعة بوابة تنسيق الجامعات (tansik.digital.gov.eg) والموقع الإلكتروني الرسمي للجامعة.
+                </div>
+                <div style="text-align: center; margin-top: 30px;">
+                    <button class="pharmacy-button" onclick="viewUniversityMap('${uni.name}')">🗺️ عرض الموقع على الخريطة</button>
+                </div>
+            `;
+
+            detailDiv.classList.add('active');
+            document.getElementById('universityOptions').classList.remove('active');
+        }
+
+        function toggleUniversityList() {
+            document.getElementById('universityOptions').classList.toggle('active');
+        }
+
+        document.addEventListener('click', function(event) {
+            const optionsList = document.getElementById('universityOptions');
+            const selectButton = document.querySelector('.select-button');
+            if (optionsList && selectButton && !optionsList.contains(event.target) && !selectButton.contains(event.target)) {
+                optionsList.classList.remove('active');
+            }
+        });
+
+        function showAdmissionForm() {
+            window.open('https://tansik.digital.gov.eg', '_blank');
+        }
+
+        function downloadGuide() {
+            alert("دليل كلية الصيدلة في مصر\n\nيشمل: تاريخ الكلية، الأقسام العلمية، نظام فارم دي، متطلبات القبول، وفرص العمل بعد التخرج.\n\nللحصول على أحدث بيانات القبول والمصروفات يُرجى زيارة موقع بوابة التنسيق الرسمية وموقع كل جامعة.");
+        }
+
+        function contactUnion() {
+            alert("النقابة العامة لصيادلة مصر\n\n📍 العنوان: 6 شارع الحديقة، جاردن سيتي (خلف دار الحكمة، القصر العيني) - القاهرة\n📞 الهاتف: 02-27956206 / 02-27925715 / 02-27964523\n\n(بيانات الاتصال قد تتغير، يُفضل التأكد منها عبر الصفحة الرسمية للنقابة قبل التواصل)");
+        }
+
+        function showAllUniversities() {
+            let msg = "الجامعات المصرية التي تضم كلية صيدلة (قائمة مبدئية):\n\n";
+            Object.values(pharmacyUniversities).forEach((uni, i) => {
+                msg += `${i + 1}. ${uni.name}\n`;
+            });
+            msg += "\nهذه القائمة لا تشمل بالضرورة جميع الجامعات، ويُنصح بمراجعة بوابة التنسيق الرسمية للقائمة الكاملة والمحدثة.";
+            alert(msg);
+        }
+
+        function viewUniversityMap(name) {
+            window.open(`https://www.google.com/maps/search/${encodeURIComponent(name)}`, '_blank');
+        }
+
+        function goBack() {
+            alert("العودة للصفحة الرئيسية\n\nفي التطبيق الكامل، ستكون هناك وظيفة للعودة للصفحة الرئيسية للدليل الشامل للكليات.");
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            const themeToggle = document.getElementById('themeToggle');
+            themeToggle.textContent = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
+            localStorage.setItem('pharmacy-theme', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedTheme = localStorage.getItem('pharmacy-theme');
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-mode');
+                document.getElementById('themeToggle').textContent = '☀️';
+            }
+            populateUniversityList();
+            showUniversityDetail('cairo-pharm');
+        });
+    </script>
+    <script src="faculty-videos.js"></script>
+</body>
+</html>

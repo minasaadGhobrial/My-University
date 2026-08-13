@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>كلية الذكاء الاصطناعي - جامعة كفر الشيخ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Cairo:wght@300;400;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+
+    :root{
+        --void:#f3f5fc;
+        --void-2:#e8ecfb;
+        --cyan:#0891b2;
+        --cyan-bright:#0ea5c4;
+        --violet:#6d28d9;
+        --violet-bright:#7c3aed;
+        --text-primary:#1a1f36;
+        --text-secondary:#4b5170;
+        --card-bg:#ffffff;
+        --section-bg:linear-gradient(160deg,#eef1fc 0%, #e2e7fb 100%);
+        --shadow:rgba(35,30,90,0.14);
+        --page-bg:linear-gradient(150deg,#f6f7fd 0%, #eceffb 55%, #e6e9fa 100%);
+        --header-bg:rgba(255,255,255,0.88);
+        --mono:'JetBrains Mono', monospace;
+        --node:#0891b2;
+    }
+
+    body.dark-mode{
+        --void:#0a0d1c;
+        --text-primary:#e7ecfb;
+        --text-secondary:#a3aad0;
+        --card-bg:#131a30;
+        --section-bg:linear-gradient(160deg,#0e1224 0%, #161d38 100%);
+        --shadow:rgba(0,0,0,0.55);
+        --page-bg:linear-gradient(150deg,#070a16 0%, #0d1224 55%, #121a34 100%);
+        --header-bg:rgba(10,13,28,0.85);
+        --cyan-bright:#22d3ee;
+        --violet-bright:#a78bfa;
+        --node:#22d3ee;
+    }
+
+    body{
+        font-family:'Cairo', Tahoma, sans-serif;
+        background:var(--page-bg);
+        color:var(--text-primary);
+        min-height:100vh;
+        line-height:1.75;
+        transition:background .4s ease, color .4s ease;
+        overflow-x:hidden;
+    }
+    h1,h2,h3,.brand{ font-family:'Almarai', 'Cairo', sans-serif; }
+    .mono{ font-family:var(--mono); }
+
+    /* ================= HEADER ================= */
+    header{
+        background:var(--header-bg); backdrop-filter:blur(10px);
+        box-shadow:0 4px 24px var(--shadow);
+        position:sticky; top:0; z-index:1000; padding:16px 0;
+    }
+    .header-inner{
+        max-width:1200px; margin:0 auto; padding:0 24px;
+        display:flex; align-items:center; justify-content:space-between; gap:16px;
+    }
+    .brand{ display:flex; align-items:center; gap:12px; }
+    .brand-mark{
+        width:44px; height:44px; border-radius:12px;
+        background:linear-gradient(135deg, var(--cyan-bright) 0%, var(--violet-bright) 100%);
+        display:flex; align-items:center; justify-content:center;
+        font-size:1.3em; box-shadow:0 4px 14px rgba(109,40,217,.35); flex-shrink:0;
+    }
+    .brand-text{ font-weight:800; font-size:1.15em; }
+    .brand-text small{ display:block; font-weight:400; font-size:.62em; color:var(--text-secondary); font-family:'Cairo',sans-serif; }
+    .theme-toggle{
+        background:transparent; border:2px solid var(--cyan-bright); color:var(--violet-bright);
+        width:46px; height:46px; border-radius:50%; cursor:pointer; font-size:1.2em;
+        transition:all .3s ease; display:flex; align-items:center; justify-content:center; flex-shrink:0;
+    }
+    .theme-toggle:hover{ transform:rotate(15deg) scale(1.08); background:rgba(109,40,217,.1); }
+
+    /* ================= HERO ================= */
+    .hero{
+        max-width:1200px; margin:0 auto; padding:70px 24px 40px;
+        display:grid; grid-template-columns:1.1fr .9fr; gap:40px; align-items:center;
+    }
+    .eyebrow{
+        display:inline-flex; align-items:center; gap:8px; color:var(--violet-bright);
+        font-weight:700; letter-spacing:.3px; background:rgba(109,40,217,.1);
+        padding:6px 16px; border-radius:30px; font-size:.9em; margin-bottom:18px;
+    }
+    .hero h1{ font-size:2.5em; font-weight:800; line-height:1.32; margin-bottom:18px; }
+    .hero h1 span{
+        background:linear-gradient(90deg, var(--cyan-bright), var(--violet-bright));
+        -webkit-background-clip:text; background-clip:text; color:transparent;
+    }
+    .hero p{ color:var(--text-secondary); font-size:1.12em; max-width:54ch; }
+    .hero-badges{ display:flex; flex-wrap:wrap; gap:10px; margin-top:26px; }
+    .hero-badge{
+        background:var(--card-bg); border:1px solid rgba(109,40,217,.2);
+        padding:8px 16px; border-radius:10px; font-size:.92em; font-weight:600;
+        color:var(--text-secondary); box-shadow:0 3px 10px var(--shadow);
+    }
+
+    /* neural net signature */
+    .net-wrap{
+        background:var(--card-bg); border-radius:24px; padding:20px;
+        box-shadow:0 20px 50px var(--shadow); border:1px solid rgba(109,40,217,.16);
+        min-height:280px; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden;
+    }
+    .net-wrap::after{
+        content:''; position:absolute; inset:0;
+        background:radial-gradient(circle at 50% 50%, rgba(34,211,238,.14), transparent 65%);
+    }
+    .neural-svg{ width:100%; max-width:280px; position:relative; z-index:1; }
+    .n-line{ stroke:var(--node); stroke-width:1.4; opacity:.35; animation:pulse-line 2.6s ease-in-out infinite; }
+    .n-node{ fill:var(--node); animation:pulse-node 2.6s ease-in-out infinite; }
+    @keyframes pulse-line{ 0%,100%{ opacity:.18; } 50%{ opacity:.65; } }
+    @keyframes pulse-node{ 0%,100%{ opacity:.55; r:4; } 50%{ opacity:1; r:6; } }
+
+    /* ================= STATS ================= */
+    .stats{
+        max-width:1200px; margin:0 auto; padding:10px 24px 50px;
+        display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:20px;
+    }
+    .stat{
+        background:var(--card-bg); border-radius:18px; padding:26px 18px; text-align:center;
+        box-shadow:0 10px 30px var(--shadow); border-top:4px solid var(--violet-bright);
+        transition:transform .3s ease;
+    }
+    .stat:hover{ transform:translateY(-6px); }
+    .stat-num{ font-size:2.1em; font-weight:800; color:var(--violet-bright); font-family:var(--mono); }
+    .stat-label{ color:var(--text-secondary); font-size:.95em; margin-top:6px; }
+
+    /* ================= SECTIONS ================= */
+    .container{ max-width:1200px; margin:0 auto; padding:0 24px 30px; }
+    section.block{
+        background:var(--section-bg); border-radius:22px; padding:42px; margin-bottom:34px;
+        box-shadow:0 10px 30px var(--shadow); border-right:5px solid var(--violet-bright);
+    }
+    .block h2{
+        font-size:1.7em; margin-bottom:20px; display:flex; align-items:center; gap:12px;
+        padding-bottom:14px; border-bottom:2px solid rgba(109,40,217,.2);
+    }
+    .block p{ color:var(--text-secondary); margin-bottom:14px; font-size:1.05em; }
+    .block p:last-child{ margin-bottom:0; }
+
+    .timeline{ list-style:none; margin-top:10px; }
+    .timeline li{
+        position:relative; padding-right:32px; padding-bottom:18px;
+        border-right:2px solid rgba(109,40,217,.28); margin-right:6px;
+    }
+    .timeline li:last-child{ border-color:transparent; padding-bottom:0; }
+    .timeline li::before{
+        content:''; position:absolute; right:-7px; top:4px; width:12px; height:12px;
+        border-radius:50%; background:var(--cyan-bright); box-shadow:0 0 0 4px var(--section-bg);
+    }
+    .timeline .yr{ font-weight:800; color:var(--violet-bright); font-family:var(--mono); }
+
+    /* department cards */
+    .dept-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px; margin-top:10px; }
+    .dept-card{
+        background:var(--card-bg); border-radius:16px; padding:22px; cursor:pointer;
+        box-shadow:0 8px 22px var(--shadow); border:1px solid rgba(109,40,217,.14);
+        transition:all .3s ease;
+    }
+    .dept-card:hover{ transform:translateY(-5px); box-shadow:0 16px 34px var(--shadow); }
+    .dept-card h3{ font-size:1.1em; display:flex; align-items:center; gap:10px; margin-bottom:8px; }
+    .dept-card .tag{
+        display:inline-block; font-size:.7em; font-weight:700; color:var(--violet-bright);
+        background:rgba(109,40,217,.1); padding:3px 10px; border-radius:20px; margin-bottom:10px;
+        font-family:var(--mono);
+    }
+    .dept-card p{
+        color:var(--text-secondary); font-size:.95em; max-height:0; overflow:hidden;
+        transition:max-height .35s ease, margin .35s ease; margin:0;
+    }
+    .dept-card.open p{ max-height:220px; margin-top:8px; }
+    .dept-card .expand-hint{ font-size:.8em; color:var(--cyan-bright); font-weight:600; }
+    .dept-card.special{ border:1px dashed var(--violet-bright); }
+
+    /* info grid */
+    .info-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px; margin-top:15px; }
+    .info-card{
+        background:linear-gradient(135deg, var(--violet) 0%, var(--cyan) 100%);
+        color:#eef1ff; padding:22px; border-radius:16px; box-shadow:0 10px 24px var(--shadow);
+    }
+    .info-card h4{ font-size:1.05em; margin-bottom:10px; display:flex; gap:8px; align-items:center; }
+    .info-card p{ color:#e6ecff; font-size:.95em; margin:0; }
+
+    /* careers */
+    .career-list{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin-top:12px; }
+    .career-item{
+        background:var(--card-bg); border-radius:12px; padding:16px 18px;
+        border-right:4px solid var(--cyan-bright); font-weight:600; font-size:.98em;
+        box-shadow:0 4px 14px var(--shadow);
+    }
+
+    /* universities grid */
+    .uni-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; margin-top:14px; }
+    .uni-item{
+        background:var(--card-bg); border-radius:12px; padding:14px; text-align:center;
+        box-shadow:0 6px 18px var(--shadow); border:1px dashed rgba(109,40,217,.3);
+        font-weight:700; font-size:.94em;
+    }
+
+    .note-box{
+        background:rgba(109,40,217,.07); border:1px solid rgba(109,40,217,.28);
+        border-radius:14px; padding:18px 20px; margin-top:18px; font-size:.95em;
+        color:var(--text-secondary); display:flex; gap:10px; align-items:flex-start;
+    }
+
+    /* footer / CTA */
+    .cta{ text-align:center; padding:16px 0 60px; }
+    .cta-buttons{ display:flex; flex-wrap:wrap; justify-content:center; gap:14px; margin-top:10px; }
+    .btn{
+        display:inline-flex; align-items:center; gap:10px;
+        background:linear-gradient(135deg, var(--cyan-bright) 0%, var(--violet-bright) 100%);
+        color:#0a0d1c; font-weight:700; padding:14px 30px; border-radius:50px;
+        text-decoration:none; box-shadow:0 10px 26px rgba(109,40,217,.32);
+        transition:all .3s ease; border:none; cursor:pointer; font-size:1em; font-family:inherit;
+    }
+    .btn:hover{ transform:translateY(-4px); box-shadow:0 16px 34px rgba(109,40,217,.48); }
+    .btn.ghost{ background:transparent; color:var(--text-primary); border:2px solid var(--violet-bright); box-shadow:none; }
+
+    footer{
+        text-align:center; padding:26px 20px; color:var(--text-secondary); font-size:.88em;
+        border-top:1px solid rgba(109,40,217,.18);
+    }
+
+    @media (max-width:860px){
+        .hero{ grid-template-columns:1fr; padding-top:40px; }
+        .hero h1{ font-size:2em; }
+        .net-wrap{ order:-1; }
+    }
+    @media (max-width:520px){
+        section.block{ padding:26px 18px; }
+        .block h2{ font-size:1.3em; }
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <div class="header-inner">
+        <div class="brand">
+            <div class="brand-mark">🤖</div>
+            <div class="brand-text">كلية الذكاء الاصطناعي
+                <small>جامعة كفر الشيخ · أول كلية من نوعها في مصر · 2019</small>
+            </div>
+        </div>
+        <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">🌙</button>
+    </div>
+</header>
+
+<div class="hero">
+    <div>
+        <div class="eyebrow">🧠 أول كلية متخصصة في الذكاء الاصطناعي بمصر والشرق الأوسط</div>
+        <h1>كلية <span>الذكاء الاصطناعي</span><br>جامعة كفر الشيخ</h1>
+        <p>كلية حكومية متخصصة أُنشئت بقرار رئيس مجلس الوزراء رقم 871 لسنة 2019، وتُعد أول كلية في الشرق الأوسط تتمحور دراستها بالكامل حول علوم الذكاء الاصطناعي، من الروبوتات وتعلّم الآلة إلى علوم البيانات والشبكات الذكية.</p>
+        <div class="hero-badges">
+            <div class="hero-badge mono">🎓 بكالوريوس – 4 سنوات / ساعات معتمدة</div>
+            <div class="hero-badge mono">🏗️ 4 أقسام + برنامج خاص</div>
+            <div class="hero-badge mono">🏛️ مبنى من 7 طوابق بمعامل متقدمة</div>
+        </div>
+    </div>
+    <div class="net-wrap">
+        <svg class="neural-svg" viewBox="0 0 260 220" xmlns="http://www.w3.org/2000/svg">
+            <!-- connecting lines -->
+            <g>
+                <line class="n-line" x1="40" y1="40" x2="130" y2="70" style="animation-delay:.1s"/>
+                <line class="n-line" x1="40" y1="110" x2="130" y2="70" style="animation-delay:.3s"/>
+                <line class="n-line" x1="40" y1="180" x2="130" y2="120" style="animation-delay:.5s"/>
+                <line class="n-line" x1="40" y1="40" x2="130" y2="120" style="animation-delay:.2s"/>
+                <line class="n-line" x1="40" y1="110" x2="130" y2="120" style="animation-delay:.4s"/>
+                <line class="n-line" x1="40" y1="180" x2="130" y2="70" style="animation-delay:.6s"/>
+                <line class="n-line" x1="130" y1="70" x2="220" y2="55" style="animation-delay:.15s"/>
+                <line class="n-line" x1="130" y1="70" x2="220" y2="110" style="animation-delay:.35s"/>
+                <line class="n-line" x1="130" y1="120" x2="220" y2="110" style="animation-delay:.25s"/>
+                <line class="n-line" x1="130" y1="120" x2="220" y2="165" style="animation-delay:.55s"/>
+            </g>
+            <!-- nodes -->
+            <circle class="n-node" cx="40" cy="40" r="5" style="animation-delay:.1s"/>
+            <circle class="n-node" cx="40" cy="110" r="5" style="animation-delay:.3s"/>
+            <circle class="n-node" cx="40" cy="180" r="5" style="animation-delay:.5s"/>
+            <circle class="n-node" cx="130" cy="70" r="6" style="animation-delay:.2s"/>
+            <circle class="n-node" cx="130" cy="120" r="6" style="animation-delay:.4s"/>
+            <circle class="n-node" cx="220" cy="55" r="5" style="animation-delay:.15s"/>
+            <circle class="n-node" cx="220" cy="110" r="5" style="animation-delay:.35s"/>
+            <circle class="n-node" cx="220" cy="165" r="5" style="animation-delay:.55s"/>
+        </svg>
+    </div>
+</div>
+
+<div class="stats">
+    <div class="stat"><div class="stat-num">2019</div><div class="stat-label">سنة الإنشاء</div></div>
+    <div class="stat"><div class="stat-num">4</div><div class="stat-label">سنوات دراسة (8 فصول)</div></div>
+    <div class="stat"><div class="stat-num">4</div><div class="stat-label">أقسام علمية + برنامج خاص</div></div>
+    <div class="stat"><div class="stat-num">13+</div><div class="stat-label">كلية ذكاء اصطناعي حكومية بمصر حاليًا</div></div>
+</div>
+
+<div class="container">
+
+    <section class="block">
+        <h2><span>📖</span> نشأة الكلية</h2>
+        <ul class="timeline">
+            <li><span class="yr">8 أبريل 2019</span> — صدور قرار رئيس مجلس الوزراء رقم 871 لسنة 2019 بإنشاء كلية الذكاء الاصطناعي بجامعة كفر الشيخ، لتصبح أول كلية حكومية متخصصة في الذكاء الاصطناعي في مصر.</li>
+            <li><span class="yr">2019 / 2020</span> — بدء الدراسة الفعلية بالكلية مع أول دفعة من طلاب الثانوية العامة (علمي علوم وعلمي رياضة).</li>
+            <li><span class="yr">لاحقًا</span> — إنشاء برنامج خاص بمصروفات تحت مسمى «الذكاء الاصطناعي الحيوي» يجمع بين تقنيات الذكاء الاصطناعي والتطبيقات الطبية.</li>
+            <li><span class="yr">2020 وما بعدها</span> — توسّع الدولة في افتتاح كليات مماثلة بعدد من الجامعات الحكومية الأخرى، لتصل إلى أكثر من 13 كلية ذكاء اصطناعي حكومية في مصر حتى الآن.</li>
+        </ul>
+        <p style="margin-top:18px;">تضم الكلية مبنى من 7 طوابق يحتوي على قاعات ذكية ومكاتب إدارية، بالإضافة إلى معامل متخصصة في تصميم وتصنيع وبرمجة الروبوتات، وتحليل البيانات الضخمة، والأمن السيبراني، والتعلّم العميق، ونظم المعلومات الذكية.</p>
+    </section>
+
+    <section class="block">
+        <h2><span>🏗️</span> الأقسام العلمية</h2>
+        <p>تضم الكلية أربعة أقسام علمية أساسية، بالإضافة إلى برنامج خاص بمصروفات. اضغط على أي قسم لعرض تفاصيله.</p>
+        <div class="dept-grid" id="deptGrid"></div>
+    </section>
+
+    <section class="block">
+        <h2><span>🎓</span> نظام الدراسة والقبول</h2>
+        <div class="info-grid">
+            <div class="info-card">
+                <h4>📅 مدة الدراسة</h4>
+                <p>4 سنوات دراسية (8 فصول دراسية) بنظام الساعات المعتمدة، ينتهي الطالب بمشروع تخرج تطبيقي، ليحصل على بكالوريوس علوم الذكاء الاصطناعي.</p>
+            </div>
+            <div class="info-card">
+                <h4>🧮 أساس القبول</h4>
+                <p>القبول عبر مكتب تنسيق القبول بالجامعات المصرية لطلاب الثانوية العامة «علمي علوم» و«علمي رياضة»، بدون امتحان قدرات، ويتغيّر الحد الأدنى للقبول كل عام حسب أعداد المتقدمين.</p>
+            </div>
+            <div class="info-card">
+                <h4>🌐 لغة الدراسة</h4>
+                <p>تُدرَّس المقررات باللغتين العربية والإنجليزية، مع استخدام قاعات ومحاضرات تفاعلية ومقررات إلكترونية.</p>
+            </div>
+            <div class="info-card">
+                <h4>🌍 الطلاب الوافدون</h4>
+                <p>تقبل الكلية الطلاب الوافدين وفق حد أدنى للقبول تحدده الجامعة، مع رسوم دراسية منفصلة عن نظام الطلاب المصريين.</p>
+            </div>
+        </div>
+        <div class="note-box">
+            ℹ️ أرقام الحد الأدنى للقبول والمصروفات تتغيّر كل عام دراسي. للحصول على أحدث الأرقام يُفضّل مراجعة موقع تنسيق القبول بالجامعات المصرية، وموقع كلية الذكاء الاصطناعي – جامعة كفر الشيخ مباشرة.
+        </div>
+    </section>
+
+    <section class="block">
+        <h2><span>💼</span> المجالات الوظيفية للخريجين</h2>
+        <p>يتجه خريجو الكلية للعمل في قطاعات التحول الرقمي وتقنيات الذكاء الاصطناعي المتنامية، من أبرزها:</p>
+        <div class="career-list">
+            <div class="career-item">🤖 تطوير أنظمة الذكاء الاصطناعي والتعلّم الآلي</div>
+            <div class="career-item">🦾 تصميم وبرمجة الروبوتات والآلات الذكية</div>
+            <div class="career-item">📊 علوم البيانات وتحليل البيانات الضخمة</div>
+            <div class="career-item">🔐 الأمن السيبراني وحماية الأنظمة الذكية</div>
+            <div class="career-item">🏥 تطبيقات الذكاء الاصطناعي في المجال الطبي</div>
+            <div class="career-item">🔬 البحث العلمي والدراسات العليا في الذكاء الاصطناعي</div>
+        </div>
+    </section>
+
+    <section class="block">
+        <h2><span>🏛️</span> كليات الذكاء الاصطناعي الأخرى في مصر</h2>
+        <p>بعد نجاح تجربة جامعة كفر الشيخ، توسّعت الدولة في إنشاء كليات وأقسام مماثلة للذكاء الاصطناعي وعلوم الحاسبات بعدد من الجامعات الحكومية، منها:</p>
+        <div class="uni-grid">
+            <div class="uni-item">القاهرة</div>
+            <div class="uni-item">حلوان</div>
+            <div class="uni-item">طنطا</div>
+            <div class="uni-item">الزقازيق</div>
+            <div class="uni-item">بنها</div>
+            <div class="uni-item">المنوفية</div>
+            <div class="uni-item">دمنهور</div>
+            <div class="uni-item">الأقصر</div>
+            <div class="uni-item">مطروح</div>
+            <div class="uni-item">السادات</div>
+            <div class="uni-item">جنوب الوادي (الغردقة)</div>
+            <div class="uni-item">وجامعات أخرى</div>
+        </div>
+        <div class="note-box">
+            ⚠️ تختلف مسمّيات الأقسام وشروط القبول ونظام الدراسة بين هذه الكليات، وبعضها يُدرَّس كقسم «حاسبات وذكاء اصطناعي» ضمن كلية أخرى وليس ككلية مستقلة. يُنصح بالتحقق من التفاصيل الحالية لكل جامعة من موقعها الرسمي قبل التقديم.
+        </div>
+    </section>
+
+    <div class="cta">
+        <h2 style="margin-bottom:8px;">🎯 هل تفكر في الالتحاق بالكلية؟</h2>
+        <p style="color:var(--text-secondary);">راجع دائمًا المصادر الرسمية قبل اتخاذ قرارك</p>
+        <div class="cta-buttons">
+            <a class="btn" href="https://kfs.edu.eg/ai/" target="_blank" rel="noopener">🌐 الموقع الرسمي للكلية</a>
+        </div>
+    </div>
+</div>
+
+<footer>
+    صفحة معلوماتية عن كلية الذكاء الاصطناعي – جامعة كفر الشيخ · المعلومات مجمّعة من مصادر عامة وقد تتغيّر، يُرجى التحقق من المصدر الرسمي.
+</footer>
+
+<script>
+    const departments = [
+        {
+            icon:"🧮",
+            name:"قسم برمجة الآلة واسترجاع المعلومات",
+            tag:"Machine Learning & Information Retrieval",
+            desc:"يُعنى بخوارزميات تعلّم الآلة وطرق تدريب النماذج الذكية، بالإضافة إلى أساليب البحث عن المعلومات واسترجاعها من قواعد البيانات الضخمة."
+        },
+        {
+            icon:"🦾",
+            name:"قسم الروبوتات والآلات الذكية",
+            tag:"Robotics & Intelligent Machines",
+            desc:"يركّز على تصميم وتصنيع وبرمجة الروبوتات والأنظمة الآلية الذكية، والتحكم فيها، ودمجها مع تقنيات الذكاء الاصطناعي."
+        },
+        {
+            icon:"🔌",
+            name:"قسم تكنولوجيا أنظمة الشبكات المدمجة",
+            tag:"Embedded Network Systems Technology",
+            desc:"يهتم بتصميم الأنظمة المدمجة وشبكات الاتصال بين الأجهزة الذكية (إنترنت الأشياء)، وربطها بالبنية التحتية الرقمية."
+        },
+        {
+            icon:"📊",
+            name:"قسم علوم البيانات",
+            tag:"Data Science",
+            desc:"يُعنى بدراسة كيفية جمع البيانات الضخمة وتحليلها واستخدامها في اتخاذ القرارات وحل المشكلات في مختلف القطاعات."
+        },
+        {
+            icon:"🧬",
+            name:"برنامج الذكاء الاصطناعي الحيوي",
+            tag:"برنامج خاص بمصروفات",
+            desc:"أول برنامج من نوعه على مستوى كليات الحاسبات والذكاء الاصطناعي في مصر، يجمع بين تقنيات الذكاء الاصطناعي وتطبيقاتها في المجال الطبي وصناعة الأدوية والأجهزة الطبية."
+        }
+    ];
+
+    const grid = document.getElementById('deptGrid');
+    departments.forEach((d)=>{
+        const card = document.createElement('div');
+        card.className = 'dept-card' + (d.tag.includes('خاص') ? ' special':'');
+        card.innerHTML = `
+            <span class="tag">${d.tag}</span>
+            <h3>${d.icon} ${d.name}</h3>
+            <p>${d.desc}</p>
+            <div class="expand-hint">اضغط لعرض التفاصيل ▾</div>
+        `;
+        card.addEventListener('click', ()=> card.classList.toggle('open'));
+        grid.appendChild(card);
+    });
+
+    function toggleTheme(){
+        document.body.classList.toggle('dark-mode');
+        const btn = document.getElementById('themeToggle');
+        const dark = document.body.classList.contains('dark-mode');
+        btn.textContent = dark ? '☀️' : '🌙';
+        try{ localStorage.setItem('ai-fac-theme', dark ? 'dark':'light'); }catch(e){}
+    }
+    try{
+        if(localStorage.getItem('ai-fac-theme') === 'dark'){
+            document.body.classList.add('dark-mode');
+            document.getElementById('themeToggle').textContent = '☀️';
+        }
+    }catch(e){}
+</script>
+    <script src="faculty-videos.js"></script>
+</body>
+</html>

@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>كلية التربية للطفولة المبكرة - دليل الكليات المصرية</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+:root {
+    --ece-teal: #2f7d6c;
+    --ece-teal-dark: #1f5a4d;
+    --ece-teal-light: #eaf5f1;
+    --ece-marigold: #e8a13c;
+    --ece-marigold-dark: #c9821f;
+    --ece-plum: #6b3f66;
+    --ece-rose: #d97a91;
+    --bg-primary: linear-gradient(135deg, #2f7d6c 0%, #1f5a4d 100%);
+    --bg-card: rgba(255,255,255,0.96);
+    --text-primary: #2c2620;
+    --text-secondary: #5a534c;
+    --text-light: #ffffff;
+    --header-bg: rgba(255,255,255,0.96);
+    --shadow-color: rgba(31,90,77,0.18);
+    --section-bg: linear-gradient(135deg, #f6f4ee 0%, #e7ede9 100%);
+}
+
+body.dark-mode {
+    --bg-primary: linear-gradient(135deg, #14231f 0%, #0d1815 100%);
+    --bg-card: rgba(26,36,32,0.96);
+    --text-primary: #ece7dd;
+    --text-secondary: #b7b0a4;
+    --text-light: #ece7dd;
+    --header-bg: rgba(26,36,32,0.96);
+    --shadow-color: rgba(0,0,0,0.5);
+    --section-bg: linear-gradient(135deg, #1b2925 0%, #12201b 100%);
+    --ece-teal-light: #1e2e29;
+    --ece-teal: #4faf98;
+    --ece-teal-dark: #2f7d6c;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--bg-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    transition: all .3s ease;
+    line-height: 1.7;
+}
+
+body::before {
+    content:'';
+    position: fixed; inset: 0;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(232,161,60,0.12) 0%, transparent 45%),
+        radial-gradient(circle at 85% 75%, rgba(217,122,145,0.10) 0%, transparent 45%);
+    animation: driftGlow 18s ease-in-out infinite;
+    pointer-events:none; z-index:0;
+}
+@keyframes driftGlow { 0%,100%{transform:translate(0,0);} 50%{transform:translate(25px,25px);} }
+
+header {
+    background: var(--header-bg);
+    box-shadow: 0 5px 30px var(--shadow-color);
+    padding: 22px 0;
+    position: relative; z-index: 1000;
+    animation: slideDown .8s ease-out;
+}
+@keyframes slideDown { from{transform:translateY(-100%);opacity:0;} to{transform:translateY(0);opacity:1;} }
+
+.header-content { max-width:1200px; margin:0 auto; text-align:center; padding:0 20px; position:relative; }
+
+.logo {
+    font-size: 2.3em;
+    color: var(--ece-teal);
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+.subtitle { color: var(--text-secondary); font-size: 1.15em; }
+
+.theme-toggle {
+    position:absolute; left:20px; top:50%; transform:translateY(-50%);
+    background: var(--ece-marigold); color:#2c2620; border:none;
+    padding:12px 20px; border-radius:50px; cursor:pointer; font-size:1.2em;
+    box-shadow:0 5px 15px var(--shadow-color); transition:all .3s ease;
+}
+.theme-toggle:hover { transform:translateY(-50%) scale(1.1); }
+
+.container { max-width:1400px; margin:50px auto; padding:0 20px; position:relative; z-index:1; }
+
+.college-detail {
+    background: var(--bg-card);
+    border-radius: 28px;
+    padding: 50px;
+    max-width: 1200px;
+    margin: 0 auto;
+    box-shadow: 0 20px 60px var(--shadow-color);
+    animation: zoomIn .5s ease-out;
+}
+@keyframes zoomIn { from{transform:scale(.85);opacity:0;} to{transform:scale(1);opacity:1;} }
+
+.back-button {
+    background: linear-gradient(135deg, var(--ece-teal) 0%, var(--ece-teal-dark) 100%);
+    color:#fff; border:none; padding:15px 40px; border-radius:50px;
+    font-size:1.05em; cursor:pointer; margin-bottom:30px;
+    box-shadow: 0 5px 20px rgba(47,125,108,0.35);
+    transition: all .3s ease; font-weight:bold;
+    display:flex; align-items:center; gap:10px; width:fit-content;
+}
+.back-button:hover { transform:translateY(-3px); box-shadow:0 10px 30px rgba(47,125,108,0.5); }
+
+.detail-title {
+    font-size: 2.6em;
+    color: var(--ece-teal-dark);
+    margin-bottom: 6px;
+    font-weight: 800;
+}
+.detail-kicker {
+    color: var(--ece-marigold-dark);
+    font-weight: 700;
+    letter-spacing: .5px;
+    margin-bottom: 18px;
+    font-size: 1.05em;
+}
+
+.ece-icon {
+    font-size: 5em;
+    text-align:center;
+    margin: 10px 0 30px;
+    animation: float 3.5s ease-in-out infinite;
+}
+@keyframes float { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-10px);} }
+
+.stats-container {
+    display:grid; grid-template-columns:repeat(4,1fr); gap:20px; margin:35px 0;
+}
+.stat-item {
+    background: var(--section-bg);
+    border-radius:20px; padding:30px 15px; text-align:center;
+    box-shadow:0 5px 20px var(--shadow-color);
+    border-bottom: 4px solid var(--ece-marigold);
+    transition: transform .3s ease;
+}
+.stat-item:hover { transform: translateY(-5px); }
+.stat-number { font-size:2.3em; font-weight:800; color:var(--ece-teal-dark); }
+.stat-label { color: var(--text-secondary); font-size:.95em; margin-top:6px; }
+
+.detail-section {
+    background: var(--section-bg);
+    border-radius:20px; padding:35px; margin:30px 0;
+    box-shadow:0 5px 25px var(--shadow-color);
+    border-right: 5px solid var(--ece-teal);
+}
+.section-title {
+    font-size:1.6em; color:var(--ece-teal-dark); margin-bottom:18px; font-weight:800;
+}
+.section-content { color: var(--text-primary); }
+.section-content p { margin-bottom:14px; }
+.section-content ul { padding-right: 22px; }
+.section-content li { margin-bottom:10px; }
+
+.note-box {
+    background: rgba(232,161,60,0.12);
+    border: 1px dashed var(--ece-marigold-dark);
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin-top: 16px;
+    font-size: .95em;
+    color: var(--text-secondary);
+}
+
+.specialties-grid {
+    display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:18px;
+}
+.specialty-item {
+    background: var(--bg-card); border-radius:14px; padding:16px;
+    text-align:center; font-weight:600; color:var(--ece-teal-dark);
+    box-shadow:0 3px 12px var(--shadow-color);
+    border: 1px solid rgba(47,125,108,0.15);
+    transition: all .25s ease;
+}
+.specialty-item:hover { background: var(--ece-teal); color:#fff; transform:translateY(-3px); }
+
+.info-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:20px; }
+.info-card {
+    background: var(--bg-card); border-radius:16px; padding:22px;
+    box-shadow:0 3px 15px var(--shadow-color);
+    border-top: 3px solid var(--ece-rose);
+}
+.info-title { font-weight:800; color:var(--ece-plum); margin-bottom:8px; }
+.info-content { color: var(--text-secondary); font-size:.96em; }
+
+.years-table { width:100%; border-collapse:collapse; margin-top:10px; background: var(--bg-card); border-radius:14px; overflow:hidden; }
+.years-table th { background: var(--ece-teal); color:#fff; padding:14px; text-align:right; }
+.years-table td { padding:14px; border-bottom:1px solid rgba(0,0,0,0.06); color:var(--text-primary); }
+.years-table tr:last-child td { border-bottom:none; }
+.years-table tr:nth-child(even) { background: rgba(47,125,108,0.05); }
+
+.search-bar { margin: 20px 0; position:relative; }
+.search-input {
+    width:100%; padding:16px 55px 16px 20px; border-radius:50px; border:2px solid transparent;
+    font-size:1em; background: var(--bg-card); box-shadow:0 5px 20px var(--shadow-color);
+    color: var(--text-primary); transition: all .3s ease;
+}
+.search-input:focus { outline:none; box-shadow:0 10px 25px rgba(47,125,108,0.3); border-color: var(--ece-teal); }
+.search-icon { position:absolute; right:20px; top:50%; transform:translateY(-50%); font-size:1.2em; color:var(--ece-teal); }
+
+.custom-select { position:relative; margin-bottom:20px; }
+.select-button {
+    width:100%; background: var(--ece-teal); color:#fff; border:none; padding:18px 25px;
+    border-radius:16px; font-size:1.05em; cursor:pointer; display:flex; justify-content:space-between; align-items:center;
+    box-shadow:0 5px 20px rgba(47,125,108,0.3); font-weight:700;
+}
+.options-list {
+    display:none; position:absolute; top:105%; right:0; left:0; background: var(--bg-card);
+    border-radius:16px; box-shadow:0 15px 40px var(--shadow-color); max-height:380px; overflow-y:auto; z-index:200; padding:10px;
+}
+.options-list.active { display:block; }
+.option-category { padding:10px 15px; font-weight:800; color:var(--ece-marigold-dark); font-size:.9em; }
+.option-item { padding:12px 15px; cursor:pointer; border-radius:10px; color:var(--text-primary); transition: background .2s; }
+.option-item:hover { background: var(--ece-teal-light); }
+
+.university-detail { background: linear-gradient(135deg, var(--ece-teal) 0%, var(--ece-teal-dark) 100%); border-radius:20px; padding:30px; color:#fff; display:none; }
+.university-detail.active { display:block; animation: fadeUp .4s ease; }
+@keyframes fadeUp { from{opacity:0; transform:translateY(15px);} to{opacity:1; transform:translateY(0);} }
+.university-name { font-size:1.5em; font-weight:800; text-align:center; margin-bottom:16px; }
+.university-detail .info-grid { }
+.university-detail .info-card { background: rgba(255,255,255,0.12); box-shadow:none; border-top: 3px solid var(--ece-marigold); }
+.university-detail .info-title { color:#fff; }
+.university-detail .info-content { color: rgba(255,255,255,0.9); }
+.university-detail .info-content ul { padding-right:18px; }
+
+.buttons-container { display:flex; flex-wrap:wrap; gap:14px; margin-top:35px; justify-content:center; }
+.ece-button {
+    background: linear-gradient(135deg, var(--ece-marigold) 0%, var(--ece-marigold-dark) 100%);
+    color:#2c2620; border:none; padding:15px 28px; border-radius:50px; font-size:1em; font-weight:800;
+    cursor:pointer; box-shadow:0 5px 18px rgba(232,161,60,0.4); transition: all .3s ease;
+}
+.ece-button:hover { transform: translateY(-3px); box-shadow:0 10px 26px rgba(232,161,60,0.55); }
+.ece-button.alt { background: linear-gradient(135deg, var(--ece-plum) 0%, #4d2e4b 100%); color:#fff; box-shadow:0 5px 18px rgba(107,63,102,0.4); }
+
+@media (max-width:992px) {
+    .college-detail { padding:30px; }
+    .detail-title { font-size:2.1em; }
+    .ece-icon { font-size:4em; }
+    .detail-section { padding:26px; }
+    .specialties-grid { grid-template-columns: repeat(2,1fr); }
+}
+@media (max-width:768px) {
+    .container { margin:30px auto; padding:0 15px; }
+    .college-detail { padding:24px 18px; border-radius:20px; }
+    .detail-title { font-size:1.7em; }
+    .logo { font-size:1.7em; }
+    .theme-toggle { position:static; transform:none; margin:10px auto; display:block; width:fit-content; }
+    .stats-container { grid-template-columns: repeat(2,1fr); }
+    .specialties-grid { grid-template-columns:1fr; }
+    .info-grid { grid-template-columns:1fr; }
+    .years-table { font-size:.85em; }
+    .ece-button { padding:14px 22px; font-size:.95em; }
+}
+@media (max-width:480px) {
+    .stats-container { grid-template-columns:1fr; }
+    .stat-number { font-size:2em; }
+    .buttons-container { flex-direction:column; }
+    .ece-button { width:100%; text-align:center; }
+}
+</style>
+</head>
+<body>
+<header>
+    <div class="header-content">
+        <button class="theme-toggle" onclick="toggleTheme()" id="themeToggle">🌙</button>
+        <div class="logo">👶 كلية التربية للطفولة المبكرة - الدليل الشامل</div>
+        <div class="subtitle">إعداد معلمة الجيل الأول · رعاية · تربية · تنمية مبكرة</div>
+    </div>
+</header>
+
+<div class="container">
+    <div class="college-detail">
+        <button class="back-button" onclick="goBack()"><span>←</span> العودة للصفحة الرئيسية</button>
+
+        <div class="detail-kicker">دليل الكليات المصرية</div>
+        <h1 class="detail-title">كلية التربية للطفولة المبكرة في مصر</h1>
+        <div class="ece-icon">🧸</div>
+
+        <div class="stats-container">
+            <div class="stat-item"><div class="stat-number">25+</div><div class="stat-label">جامعة حكومية بها كلية أو قسم متخصص</div></div>
+            <div class="stat-item"><div class="stat-number">4</div><div class="stat-label">سنوات الدراسة</div></div>
+            <div class="stat-item"><div class="stat-number">1988</div><div class="stat-label">تأسيس أول كلية مستقلة (القاهرة)</div></div>
+            <div class="stat-item"><div class="stat-number">غالبًا بنات</div><div class="stat-label">القبول في معظم الجامعات الحكومية للطالبات فقط</div></div>
+        </div>
+
+        <!-- نظرة عامة -->
+        <div class="detail-section">
+            <h2 class="section-title">📖 نظرة عامة عن الكلية</h2>
+            <div class="section-content">
+                <p>كلية التربية للطفولة المبكرة تخصص أكاديمي وتربوي حديث نسبيًا في الجامعات المصرية، يهدف إلى إعداد معلمات ومتخصصات مؤهلات علميًا ونفسيًا وتربويًا للتعامل مع الطفل في مرحلة ما قبل المدرسة (من الميلاد وحتى سن الثامنة تقريبًا)، وهي المرحلة التي يُجمع التربويون على أهميتها الكبرى في تكوين شخصية الطفل ومهاراته المستقبلية.</p>
+                <p>أول كلية مستقلة بهذا الاسم في مصر كانت <strong>كلية رياض الأطفال بجامعة القاهرة</strong>، التي أُنشئت عام 1988 خارج إطار الجامعة، ثم ضُمّت رسميًا إلى جامعة القاهرة بالقرار الجمهوري رقم 329 الصادر في 1 أكتوبر 1998، وتغير اسمها لاحقًا إلى «كلية التربية للطفولة المبكرة».</p>
+                <p>في أغلب الجامعات الحكومية الأخرى، لا توجد كلية مستقلة بالضرورة، بل يوجد <strong>قسم أو برنامج متخصص في الطفولة المبكرة/رياض الأطفال</strong> داخل كلية التربية أو كلية البنات (كما هو الحال في جامعة عين شمس)، وتختلف تسمية الكلية أو القسم قليلًا من جامعة لأخرى (تربية طفولة مبكرة / رياض أطفال / تربية الطفل).</p>
+                <div class="note-box">ملاحظة: القبول في كليات وأقسام التربية للطفولة المبكرة الحكومية مقصور في الغالب على الطالبات، مع استثناءات محدودة في بعض البرامج أو الجامعات، لذا يُنصح دائمًا بمراجعة شروط القبول الخاصة بكل جامعة قبل التقديم.</div>
+            </div>
+        </div>
+
+        <!-- الأقسام والبرامج -->
+        <div class="detail-section">
+            <h2 class="section-title">🎯 الأقسام والبرامج الدراسية</h2>
+            <div class="section-content">
+                <p>تختلف الأقسام قليلًا حسب الجامعة، وأبرز نموذج هو تقسيم <strong>جامعة القاهرة</strong> إلى ثلاثة أقسام رئيسية:</p>
+                <div class="specialties-grid">
+                    <div class="specialty-item">قسم العلوم التربوية</div>
+                    <div class="specialty-item">قسم العلوم النفسية</div>
+                    <div class="specialty-item">قسم العلوم الأساسية</div>
+                </div>
+                <p style="margin-top:20px;">وتضم برامج الطفولة المبكرة في معظم الجامعات مسارات مثل:</p>
+                <ul>
+                    <li>إعداد معلمة رياض الأطفال (باللغة العربية)</li>
+                    <li>إعداد معلمة رياض الأطفال باللغة الإنجليزية (في بعض الجامعات)</li>
+                    <li>إعداد معلمي/معلمات التربية الخاصة وذوي الاحتياجات الخاصة</li>
+                    <li>إعداد معلمة الحضانة (مرحلة ما قبل الروضة)</li>
+                    <li>برامج الإعلام التربوي للطفل (في بعض الكليات)</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- الجامعات -->
+        <div class="detail-section university-selector">
+            <h2 class="section-title">🏛️ الجامعات المصرية التي تضم كلية أو قسم التربية للطفولة المبكرة</h2>
+            <div class="search-bar">
+                <input type="text" class="search-input" id="universitySearch" placeholder="🔍 ابحث عن جامعة..." onkeyup="searchUniversities()">
+                <span class="search-icon">🔍</span>
+            </div>
+            <div class="section-content">
+                <div class="custom-select">
+                    <button class="select-button" onclick="toggleUniversityList()">
+                        <span>اختر جامعة لعرض تفاصيلها</span><span>▼</span>
+                    </button>
+                    <div class="options-list" id="universityOptions"></div>
+                </div>
+                <div class="university-detail" id="universityDetail"></div>
+            </div>
+        </div>
+
+        <!-- متطلبات القبول -->
+        <div class="detail-section">
+            <h2 class="section-title">📊 متطلبات وشروط القبول</h2>
+            <div class="section-content">
+                <div class="info-grid">
+                    <div class="info-card">
+                        <div class="info-title">📈 التنسيق (الحد الأدنى للقبول)</div>
+                        <div class="info-content">يختلف كل عام حسب الجامعة وعدد المتقدمين، وتُعد بعض كليات التربية للطفولة المبكرة (مثل الزقازيق وبورسعيد والمنصورة) من الأعلى تنسيقًا بين كليات التربية عمومًا. يجب مراجعة بوابة تنسيق الجامعات الرسمية كل عام لمعرفة الأرقام الدقيقة والمحدثة.</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-title">👩‍🎓 النوع</div>
+                        <div class="info-content">القبول في معظم الجامعات الحكومية مقصور على الطالبات (بنات)، مع بعض الاستثناءات حسب لائحة كل جامعة.</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-title">📄 الأوراق المطلوبة</div>
+                        <div class="info-content">أصل شهادة الثانوية العامة (بالعلامة المائية ومختومة من المدرسة)، أصل شهادة الميلاد حديثة برقم ثلاثي، بالإضافة للأوراق المعتادة لتنسيق الجامعات.</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-title">💰 المصروفات الدراسية</div>
+                        <div class="info-content">كلية حكومية مدعومة، وتتراوح المصروفات السنوية تقريبًا بين 500 و1800 جنيه مصري حسب الجامعة والبرنامج (تزيد في بعض البرامج الخاصة أو باللغة الإنجليزية داخل نفس الكلية).</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- خطة الدراسة -->
+        <div class="detail-section">
+            <h2 class="section-title">📅 خطة سنوات الدراسة (4 سنوات)</h2>
+            <div class="section-content">
+                <table class="years-table">
+                    <thead><tr><th>المرحلة</th><th>المحتوى الدراسي</th><th>المهارات المكتسبة</th></tr></thead>
+                    <tbody>
+                        <tr><td>السنة الأولى</td><td>أسس التربية وعلم النفس العام، مبادئ في العلوم الأساسية (لغة، رياضيات، علوم)، مهارات اتصال</td><td>الأساسيات النظرية والتربوية العامة</td></tr>
+                        <tr><td>السنة الثانية</td><td>سيكولوجية الطفل ونموه، أساليب رعاية الطفولة المبكرة، فنون وأناشيد الطفل، حاسب آلي تعليمي</td><td>فهم مراحل نمو الطفل وطرق التعامل معه</td></tr>
+                        <tr><td>السنة الثالثة</td><td>مناهج وطرق تدريس رياض الأطفال، تصميم الأنشطة التعليمية، تربية خاصة، تدريب ميداني مبدئي</td><td>تصميم الأنشطة وإدارة الفصل</td></tr>
+                        <tr><td>السنة الرابعة</td><td>التدريب الميداني الموسع في الروضات والحضانات، مشروع تخرج، تقييم الطفل ومتابعة النمو</td><td>التطبيق العملي الكامل والاستعداد لسوق العمل</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- فرص العمل -->
+        <div class="detail-section">
+            <h2 class="section-title">💼 فرص العمل بعد التخرج</h2>
+            <div class="section-content">
+                <p>يعمل خريجو وخريجات الكلية في مجالات متعددة مرتبطة بالطفل ورعايته وتعليمه، منها:</p>
+                <ul>
+                    <li><strong>التدريس:</strong> معلمة/معلم في رياض الأطفال والحضانات الحكومية والخاصة</li>
+                    <li><strong>التربية الخاصة:</strong> العمل مع ذوي الاحتياجات الخاصة من الأطفال ومراكز التأهيل</li>
+                    <li><strong>الإشراف التربوي:</strong> بوزارة التربية والتعليم بعد سنوات من الخبرة</li>
+                    <li><strong>إعداد المناهج والمحتوى:</strong> المشاركة في تصميم مناهج وأنشطة تعليمية للطفولة المبكرة</li>
+                    <li><strong>الإعلام التربوي للطفل:</strong> برامج الأطفال بالإذاعة والتلفزيون ومنصات المحتوى التعليمي</li>
+                    <li><strong>مراكز ثقافة الطفل ومتاحف ومكتبات الأطفال</strong></li>
+                    <li><strong>القطاع الأهلي والمجتمع المدني:</strong> الجمعيات ومؤسسات رعاية الطفولة</li>
+                    <li><strong>الدراسات العليا والأكاديميا:</strong> استكمال الماجستير والدكتوراه والتدريس الجامعي</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="buttons-container">
+            <button class="ece-button" onclick="showAdmissionForm()">📝 التقديم الإلكتروني</button>
+            <button class="ece-button" onclick="downloadGuide()">📥 تحميل الدليل الكامل</button>
+            <button class="ece-button alt" onclick="contactMinistry()">📞 وزارة التعليم العالي</button>
+            <button class="ece-button alt" onclick="showAllUniversities()">🏛️ عرض جميع الجامعات</button>
+        </div>
+    </div>
+</div>
+
+<script>
+// بيانات الجامعات - المعلومات الأساسية موثقة من مصادر رسمية وإخبارية موثوقة (تحديث تقريبي، يُنصح بمراجعة الموقع الرسمي لكل جامعة للتفاصيل الدقيقة والمحدثة)
+const eceUniversities = {
+    'cairo-ece': {
+        name: "جامعة القاهرة - كلية التربية للطفولة المبكرة",
+        type: "حكومية", location: "الجيزة (الدقي)",
+        status: "كلية مستقلة",
+        note: "أول كلية مستقلة لهذا التخصص في مصر، أُنشئت عام 1988 باسم كلية رياض الأطفال، وضُمت لجامعة القاهرة عام 1998. تضم 3 أقسام: العلوم التربوية، العلوم النفسية، العلوم الأساسية.",
+        gender: "طالبات فقط",
+        fees: "من 500 إلى 1800 جنيه سنويًا تقريبًا (حكومية مدعومة)",
+        website: "kind.cu.edu.eg"
+    },
+    'ain-shams-ece': {
+        name: "جامعة عين شمس - قسم تربية الطفل (كلية البنات)",
+        type: "حكومية", location: "القاهرة (العباسية)",
+        status: "قسم داخل كلية البنات",
+        note: "يهدف القسم لإعداد وتأهيل متخصصات علميًا ونفسيًا وتربويًا في مجال تربية الطفل لمرحلة ما قبل المدرسة، للعمل في دور الحضانة ورياض الأطفال ومراكز ثقافة الطفل ومسرح الطفل والإعلام.",
+        gender: "طالبات فقط",
+        fees: "من 500 إلى 1800 جنيه سنويًا تقريبًا",
+        website: ""
+    },
+    'alexandria-ece': {
+        name: "جامعة الإسكندرية - تربية طفولة مبكرة",
+        type: "حكومية", location: "الإسكندرية",
+        status: "قسم/شعبة ضمن كلية التربية",
+        note: "من الأقسام المطلوبة في محافظات الساحل الشمالي.",
+        gender: "طالبات فقط",
+        fees: "من 500 إلى 1800 جنيه سنويًا تقريبًا",
+        website: ""
+    },
+    'zagazig-ece': {
+        name: "جامعة الزقازيق - تربية طفولة مبكرة",
+        type: "حكومية", location: "الزقازيق (الشرقية)",
+        status: "قسم/شعبة ضمن كلية التربية",
+        note: "من أعلى كليات/أقسام الطفولة المبكرة تنسيقًا في مصر خلال السنوات الأخيرة.",
+        gender: "طالبات فقط",
+        fees: "قد تصل إلى نحو 1800 جنيه سنويًا",
+        website: ""
+    },
+    'mansoura-ece': {
+        name: "جامعة المنصورة - تربية طفولة مبكرة",
+        type: "حكومية", location: "المنصورة (الدقهلية)",
+        status: "قسم/شعبة ضمن كلية التربية",
+        note: "من كليات التربية المرغوبة في إقليم الدلتا.",
+        gender: "طالبات فقط",
+        fees: "من 500 إلى 1800 جنيه سنويًا تقريبًا",
+        website: ""
+    },
+    'tanta-ece': {
+        name: "جامعة طنطا - تربية طفولة مبكرة",
+        type: "حكومية", location: "طنطا (الغربية)",
+        status: "قسم/شعبة ضمن كلية التربية",
+        note: "",
+        gender: "طالبات فقط",
+        fees: "من 500 إلى 1800 جنيه سنويًا تقريبًا",
+        website: ""
+    },
+    'menoufia-ece': {
+        name: "جامعة المنوفية - تربية طفولة مبكرة (شبين الكوم)",
+        type: "حكومية", location: "شبين الكوم (المنوفية)",
+        status: "قسم/شعبة ضمن كلية التربية",
+        note: "",
+        gender: "طالبات فقط",
+        fees: "من 500 إلى 1800 جنيه سنويًا تقريبًا",
+        website: ""
+    },
+    'banha-ece': {
+        name: "جامعة بنها - تربية طفولة مبكرة",
+        type: "حكومية", location: "بنها (القليوبية)",
+        status: "قسم/شعبة ضمن كلية التربية",
+        note: "",
+        gender: "طالبات فقط",
+        fees: "من 500 إلى 1800 جنيه سنويًا تقريبًا",
+        website: ""
+    },
+    'kafrelsheikh-ece': {
+        name: "جامعة كفر الشيخ - تربية طفولة مبكرة",
+        type: "حكومية", location: "كفر الشيخ",
+        status: "قسم/شعبة ضمن كلية التربية",
+        note: "",
+        gender: "طالبات فقط",
+        fees: "من 500 إلى 1800 جنيه سنويًا تقريبًا",
+        website: ""
+    },
+    'damietta-ece': {
+        name: "جامعة دمياط - تربية طفولة مبكرة (رياض أطفال)",
+        type: "حكومية", location: "دمياط",
+        status: "قسم/شعبة ضمن كلية التربية",
+        note: "",
+        gender: "طالبات فقط",
+        fees: "من 500 إلى 1800 جنيه سنويًا تقريبًا",
+        website: ""
+    },
+    'portsaid-ece': {
+        name: "جامعة بورسعيد - تربية طفولة مبكرة",
+        type: "حكومية", location: "بورسعيد",
+        status: "قسم/شعبة ضمن كلية التربية",
+        note: "من الكليات ذات مؤشرات تنسيق مرتفعة نسبيًا في إقليم القناة.",
+        gender: "طالبات فقط",
+        fees: "من 500 إلى 1800 جنيه سنويًا تقريبًا",
+        website: ""
+    },
+    'suez-canal-ece': {
+        name: "جامعة قناة السويس - تربية طفولة مبكرة (الإسماعيلية)",
+        type: "حكومية", location: "الإسماعيلية",
+        status: "قسم/شعبة ضمن كلية التربية",
+        note: "",
+        gender: "طالبات فقط",
+        fees: "من 500 إلى 1800 جنيه سنويًا تقريبًا",
+        website: ""
+    },
+    'suez-ece': {
+        name: "جامعة السويس - تربية طفولة مبكرة",
+        type: "حكومية", location: "السويس",
+        status: "قسم/شعبة ضمن كلية التربية",
+        note: "",
+        gender: "طالبات فقط",
+        fees: "من 500 إلى 1800 جنيه سنويًا تقريبًا",
+        website: ""
+    },
+    'damanhour-ece': {
+        name: "جامعة دمنهور - تربية طفولة مبكرة",
+        type: "حكومية", location: "دمنهور (البحيرة)",
+        status: "قسم/شعبة ضمن كلية التربية",
+        note: "",
+        gender: "طالبات فقط",
+        fees: "من 500 إلى 1800 جنيه سنويًا تقريبًا",
+        website: ""
+    },
+    'fayoum-ece': {
+        name: "جامعة الفيوم - كلية التربية للطفولة المبكرة",
+        type: "حكومية", location: "الفيوم",
+        status: "كلية/قسم متخصص",
+        note: "تضم برامج: إعداد معلمي رياض الأطفال (عربي وإنجليزي)، إعداد معلمي التربية الخاصة، إعداد معلمة الحضانة، وبرنامج الإعلام التربوي.",
+        gender: "طالبات فقط",
+        fees: "من 500 إلى 1800 جنيه سنويًا تقريبًا",
+        website: "fayoum.edu.eg/ece"
+    },
+    'benisuef-ece': {
+        name: "جامعة بني سويف - تربية طفولة مبكرة",
+        type: "حكومية", location: "بني سويف",
+        status: "قسم/شعبة ضمن كلية التربية",
+        note: "",
+        gender: "طالبات فقط",
+        fees: "من 500 إلى 1800 جنيه سنويًا تقريبًا",
+        website: ""
+    },
+    'minya-ece': {
+        name: "جامعة المنيا - تربية طفولة مبكرة",
+        type: "حكومية", location: "المنيا",
+        status: "قسم/شعبة ضمن كلية التربية",
+        note: "من الكليات المهمة في جامعات صعيد مصر، تخرّج معلمات متخصصات في رعاية وتعليم الأطفال قبل سن المدرسة.",
+        gender: "طالبات فقط",
+        fees: "من 500 إلى 1800 جنيه سنويًا تقريبًا",
+        website: ""
+    },
+    'assiut-ece': {
+        name: "جامعة أسيوط - تربية طفولة مبكرة",
+        type: "حكومية", location: "أسيوط",
+        status: "قسم/شعبة ضمن كلية التربية",
+        note: "",
+        gender: "طالبات فقط",
+        fees: "من 500 إلى 1800 جنيه سنويًا تقريبًا",
+        website: ""
+    },
+    'sohag-ece': {
+        name: "جامعة سوهاج - تربية طفولة مبكرة",
+        type: "حكومية", location: "سوهاج",
+        status: "قسم/شعبة ضمن كلية التربية",
+        note: "",
+        gender: "طالبات فقط",
+        fees: "من 500 إلى 1800 جنيه سنويًا تقريبًا",
+        website: ""
+    },
+    'southvalley-ece': {
+        name: "جامعة جنوب الوادي - تربية طفولة مبكرة",
+        type: "حكومية", location: "قنا",
+        status: "قسم/شعبة ضمن كلية التربية",
+        note: "",
+        gender: "طالبات فقط",
+        fees: "من 500 إلى 1800 جنيه سنويًا تقريبًا",
+        website: ""
+    },
+    'aswan-ece': {
+        name: "جامعة أسوان - تربية طفولة مبكرة",
+        type: "حكومية", location: "أسوان",
+        status: "قسم/شعبة ضمن كلية التربية",
+        note: "",
+        gender: "طالبات فقط",
+        fees: "من 500 إلى 1800 جنيه سنويًا تقريبًا",
+        website: ""
+    },
+    'sadatcity-ece': {
+        name: "جامعة مدينة السادات - تربية طفولة مبكرة",
+        type: "حكومية", location: "مدينة السادات (المنوفية)",
+        status: "قسم/شعبة ضمن كلية التربية",
+        note: "",
+        gender: "طالبات فقط",
+        fees: "من 500 إلى 1800 جنيه سنويًا تقريبًا",
+        website: ""
+    },
+    'matrouh-ece': {
+        name: "جامعة مطروح - تربية طفولة مبكرة",
+        type: "حكومية", location: "مرسى مطروح",
+        status: "قسم/شعبة ضمن كلية التربية",
+        note: "",
+        gender: "طالبات فقط",
+        fees: "من 500 إلى 1800 جنيه سنويًا تقريبًا",
+        website: ""
+    },
+    'elarish-ece': {
+        name: "جامعة العريش - تربية طفولة مبكرة",
+        type: "حكومية", location: "العريش (شمال سيناء)",
+        status: "قسم/شعبة ضمن كلية التربية",
+        note: "",
+        gender: "طالبات فقط",
+        fees: "من 500 إلى 1800 جنيه سنويًا تقريبًا",
+        website: ""
+    },
+    'helwan-ece': {
+        name: "جامعة حلوان - تربية طفولة مبكرة (رياض أطفال)",
+        type: "حكومية", location: "حلوان (القاهرة)",
+        status: "قسم/شعبة ضمن كلية التربية",
+        note: "",
+        gender: "طالبات فقط",
+        fees: "من 500 إلى 1800 جنيه سنويًا تقريبًا",
+        website: ""
+    }
+};
+
+function populateUniversityList() {
+    const optionsList = document.getElementById('universityOptions');
+    let html = '';
+    html += '<div class="option-category">القاهرة الكبرى</div>';
+    ['cairo-ece','ain-shams-ece','helwan-ece'].forEach(id => addOption(id));
+    html += '<div class="option-category">الإسكندرية والدلتا</div>';
+    ['alexandria-ece','zagazig-ece','mansoura-ece','tanta-ece','menoufia-ece','banha-ece','kafrelsheikh-ece','damietta-ece','damanhour-ece','sadatcity-ece'].forEach(id => addOption(id));
+    html += '<div class="option-category">قناة السويس وسيناء</div>';
+    ['portsaid-ece','suez-canal-ece','suez-ece','elarish-ece'].forEach(id => addOption(id));
+    html += '<div class="option-category">صعيد مصر</div>';
+    ['fayoum-ece','benisuef-ece','minya-ece','assiut-ece','sohag-ece','southvalley-ece','aswan-ece'].forEach(id => addOption(id));
+    html += '<div class="option-category">مطروح وسيناء</div>';
+    ['matrouh-ece'].forEach(id => addOption(id));
+
+    function addOption(id) {
+        const u = eceUniversities[id];
+        html += `<div class="option-item" onclick="showUniversityDetail('${id}')">${u.name}</div>`;
+    }
+    optionsList.innerHTML = html;
+}
+
+function searchUniversities() {
+    const term = document.getElementById('universitySearch').value.toLowerCase();
+    document.querySelectorAll('.option-item').forEach(item => {
+        item.style.display = item.textContent.toLowerCase().includes(term) ? 'block' : 'none';
+    });
+}
+
+function showUniversityDetail(id) {
+    const detailDiv = document.getElementById('universityDetail');
+    const u = eceUniversities[id];
+    if (!u) return;
+    detailDiv.innerHTML = `
+        <h3 class="university-name">${u.name}</h3>
+        <div style="text-align:center; margin-bottom:20px;">
+            <span style="background:#27ae60; color:#fff; padding:5px 15px; border-radius:20px; font-weight:bold;">${u.type}</span>
+            <span style="background:var(--ece-marigold-dark); color:#fff; padding:5px 15px; border-radius:20px; font-weight:bold; margin-right:10px;">${u.location}</span>
+            <span style="background:var(--ece-plum); color:#fff; padding:5px 15px; border-radius:20px; font-weight:bold; margin-right:10px;">${u.status}</span>
+        </div>
+        <div class="info-grid">
+            <div class="info-card"><div class="info-title">👩‍🎓 القبول</div><div class="info-content">${u.gender}</div></div>
+            <div class="info-card"><div class="info-title">💰 المصروفات التقريبية</div><div class="info-content">${u.fees}</div></div>
+            ${u.note ? `<div class="info-card" style="grid-column:1 / -1;"><div class="info-title">ℹ️ معلومة إضافية</div><div class="info-content">${u.note}</div></div>` : ''}
+            ${u.website ? `<div class="info-card"><div class="info-title">🌐 الموقع الإلكتروني</div><div class="info-content"><a href="https://${u.website}" target="_blank" style="color:#fff; text-decoration:underline;">${u.website}</a></div></div>` : ''}
+        </div>
+        <div style="text-align:center; margin-top:25px;">
+            <button class="ece-button" onclick="applyToUniversity('${id}')">🎯 التقدم لهذه الجامعة</button>
+            <button class="ece-button alt" onclick="viewUniversityMap('${u.location}')">🗺️ عرض الموقع على الخريطة</button>
+        </div>
+    `;
+    detailDiv.classList.add('active');
+    document.getElementById('universityOptions').classList.remove('active');
+}
+
+function toggleUniversityList() { document.getElementById('universityOptions').classList.toggle('active'); }
+
+document.addEventListener('click', function(e) {
+    const optionsList = document.getElementById('universityOptions');
+    const selectButton = document.querySelector('.select-button');
+    if (optionsList && selectButton && !optionsList.contains(e.target) && !selectButton.contains(e.target)) {
+        optionsList.classList.remove('active');
+    }
+});
+
+function showAdmissionForm() {
+    alert("للتقديم الفعلي، يجب التسجيل عبر بوابة تنسيق الجامعات الرسمية التابعة لوزارة التعليم العالي والبحث العلمي.\n\nهذه الصفحة دليل معلوماتي فقط ولا تُقدّم طلبات تسجيل مباشرة.");
+}
+function downloadGuide() {
+    alert("هذا الدليل تفاعلي داخل الصفحة نفسها. لأحدث المؤشرات والأرقام الرسمية، يُنصح بمراجعة موقع تنسيق الجامعات الرسمي كل عام.");
+}
+function contactMinistry() {
+    alert("وزارة التعليم العالي والبحث العلمي المصرية\nللاستعلام عن التنسيق ونسب القبول، يُرجى مراجعة الموقع الرسمي لتنسيق الجامعات الحكومية.");
+}
+function showAllUniversities() {
+    document.getElementById('universityOptions').classList.add('active');
+    document.querySelector('.university-selector').scrollIntoView({behavior:'smooth'});
+}
+function applyToUniversity(id) {
+    const name = eceUniversities[id]?.name || "الجامعة المحددة";
+    alert(`للتقدم إلى:\n${name}\n\nيُرجى مراجعة بوابة تنسيق الجامعات الرسمية أو موقع الجامعة مباشرة لمعرفة خطوات التقديم الدقيقة.`);
+}
+function viewUniversityMap(location) {
+    window.open(`https://www.google.com/maps/search/${encodeURIComponent(location)}`, '_blank');
+}
+function goBack() {
+    alert("هذه الصفحة جزء من دليل شامل للكليات المصرية.\nفي النسخة الكاملة ستتوفر صفحة رئيسية تجمع كل الكليات.");
+}
+function toggleTheme() {
+    document.body.classList.toggle('dark-mode');
+    const btn = document.getElementById('themeToggle');
+    btn.textContent = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
+    localStorage.setItem('theme-ece', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    if (localStorage.getItem('theme-ece') === 'dark') {
+        document.body.classList.add('dark-mode');
+        document.getElementById('themeToggle').textContent = '☀️';
+    }
+    populateUniversityList();
+    showUniversityDetail('cairo-ece');
+});
+</script>
+    <script src="faculty-videos.js"></script>
+</body>
+</html>

@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>كلية الإعلام — دليل الكليات المصرية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Roboto+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+    :root{
+        --paper:#eceae3;
+        --paper-deep:#dcd8cc;
+        --panel:#f6f4ee;
+        --ink:#1b1c1f;
+        --ink-soft:#54555c;
+        --red:#c31f3a;
+        --red-deep:#8d1428;
+        --blue:#1d3a5f;
+        --amber:#dd9c2f;
+        --line: rgba(27,28,31,0.14);
+        --shadow: 0 16px 34px rgba(20,20,25,0.16);
+    }
+    body.dim{
+        --paper:#131417;
+        --paper-deep:#1c1e22;
+        --panel:#1a1c20;
+        --ink:#eae7de;
+        --ink-soft:#a9a9ad;
+        --red:#e14a63;
+        --red-deep:#c31f3a;
+        --blue:#7fa3cc;
+        --amber:#f0bb5c;
+        --line: rgba(234,231,222,0.12);
+        --shadow: 0 16px 34px rgba(0,0,0,0.55);
+    }
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{
+        background:var(--paper); color:var(--ink);
+        font-family:'IBM Plex Sans Arabic','Cairo',sans-serif;
+        line-height:1.8;
+        transition:background .35s ease, color .35s ease;
+    }
+    h1,h2,h3,.mast{font-family:'Tajawal',sans-serif; font-weight:800;}
+    .mono{font-family:'Roboto Mono',monospace; letter-spacing:0.02em;}
+    a{color:inherit;}
+
+    /* ===== شريط الأخبار العاجلة ===== */
+    .ticker-wrap{
+        background:var(--red); color:#fff; overflow:hidden; white-space:nowrap;
+        position:sticky; top:0; z-index:200; display:flex; align-items:stretch;
+        border-bottom:2px solid var(--red-deep);
+    }
+    .ticker-tag{
+        background:var(--red-deep); padding:9px 20px; font-family:'Tajawal',sans-serif;
+        font-weight:800; font-size:0.85em; display:flex; align-items:center; gap:8px; flex:0 0 auto;
+    }
+    .dot{width:8px;height:8px;border-radius:50%;background:#fff; animation:blink 1.4s infinite;}
+    @keyframes blink{0%,100%{opacity:1;}50%{opacity:.25;}}
+    .ticker-track{display:flex; align-items:center; overflow:hidden; flex:1;}
+    .ticker-move{
+        display:inline-flex; gap:60px; padding-inline-start:40px;
+        animation:scroll-rtl 32s linear infinite;
+        font-size:0.92em; font-weight:500;
+    }
+    @keyframes scroll-rtl{
+        from{transform:translateX(0);}
+        to{transform:translateX(-50%);}
+    }
+    @media (prefers-reduced-motion: reduce){
+        .ticker-move{animation:none;}
+    }
+
+    /* ===== الهيدر / اللافتة ===== */
+    header{
+        background:linear-gradient(180deg, var(--paper-deep), var(--paper));
+        padding:54px 20px 40px; text-align:center; border-bottom:4px solid var(--ink);
+        position:relative;
+    }
+    .toolbar{position:absolute; top:20px; inset-inline-start:20px;}
+    .toolbar button{
+        background:var(--ink); color:var(--paper); border:none; padding:10px 18px;
+        border-radius:3px; cursor:pointer; font-family:'IBM Plex Sans Arabic',sans-serif;
+        font-size:0.9em; font-weight:600; display:flex; align-items:center; gap:8px;
+    }
+    .onair{
+        display:inline-flex; align-items:center; gap:8px; background:var(--red); color:#fff;
+        padding:6px 16px; border-radius:3px; font-family:'Roboto Mono',monospace; font-size:0.8em;
+        font-weight:700; letter-spacing:0.12em; margin-bottom:18px;
+    }
+    .onair .dot{background:#fff;}
+    header h1{font-size:clamp(2.6em,7vw,4.2em); letter-spacing:-0.01em;}
+    header .rule{
+        width:120px; height:5px; background:repeating-linear-gradient(90deg, var(--red) 0 14px, var(--ink) 14px 28px);
+        margin:18px auto 20px;
+    }
+    header p{max-width:640px; margin:0 auto; color:var(--ink-soft); font-size:1.1em;}
+    .masthead-meta{
+        display:flex; justify-content:center; gap:26px; margin-top:26px; flex-wrap:wrap;
+        font-family:'Roboto Mono',monospace; font-size:0.8em; color:var(--ink-soft); letter-spacing:0.05em;
+    }
+
+    .wrap{max-width:1180px; margin:0 auto; padding:0 22px;}
+    section{margin:64px 0;}
+    .section-head{
+        display:flex; align-items:center; gap:14px; margin-bottom:26px; flex-wrap:wrap;
+    }
+    .section-head .tag{
+        background:var(--ink); color:var(--paper); font-family:'Roboto Mono',monospace;
+        font-size:0.72em; padding:5px 10px; border-radius:2px; letter-spacing:0.08em;
+    }
+    .section-head h2{font-size:1.85em;}
+    .section-head .sub{color:var(--ink-soft); font-size:0.9em; margin-inline-start:auto;}
+    p.lead{color:var(--ink-soft); font-size:1.04em; margin-bottom:14px;}
+
+    /* ===== إحصاءات ===== */
+    .stat-strip{
+        display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+        border:1px solid var(--line); border-radius:6px; overflow:hidden;
+    }
+    .stat-strip .cell{
+        padding:24px 16px; text-align:center; border-inline-start:1px solid var(--line); background:var(--panel);
+    }
+    .stat-strip .cell:first-child{border-inline-start:none;}
+    .stat-strip .num{font-family:'Tajawal',sans-serif; font-weight:900; font-size:2.1em; color:var(--red);}
+    .stat-strip .lbl{font-size:0.85em; color:var(--ink-soft); margin-top:4px;}
+
+    /* ===== الخط الزمني (واير إخباري) ===== */
+    .wire{border-inline-start:3px solid var(--ink); padding-inline-start:0; margin-top:20px;}
+    .wire-item{
+        position:relative; padding:18px 22px; border-bottom:1px dashed var(--line);
+        display:grid; grid-template-columns:110px 1fr; gap:18px; align-items:start;
+    }
+    .wire-item:last-child{border-bottom:none;}
+    .wire-item::before{
+        content:''; position:absolute; inset-inline-start:-9px; top:24px; width:15px; height:15px;
+        background:var(--red); border:3px solid var(--paper);
+    }
+    .wire-date{font-family:'Roboto Mono',monospace; color:var(--red); font-weight:700; font-size:0.95em;}
+    .wire-item p{color:var(--ink-soft); margin:0;}
+
+    /* ===== الأقسام كقنوات ===== */
+    .channels{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px;}
+    .channel{
+        background:var(--panel); border:1px solid var(--line); border-radius:8px; overflow:hidden;
+        box-shadow:var(--shadow);
+    }
+    .channel .band{height:8px;}
+    .channel .body{padding:22px;}
+    .channel .num{font-family:'Roboto Mono',monospace; color:var(--ink-soft); font-size:0.8em;}
+    .channel h3{margin:6px 0 10px; font-size:1.25em;}
+    .channel p{color:var(--ink-soft); font-size:0.95em; margin:0;}
+    .channel:nth-child(1) .band{background:var(--red);}
+    .channel:nth-child(2) .band{background:var(--blue);}
+    .channel:nth-child(3) .band{background:var(--amber);}
+    .channel:nth-child(4) .band{background:#4a7a5e;}
+
+    /* ===== دليل الجامعات (بطاقات صحفية) ===== */
+    .press-search{
+        display:flex; align-items:center; gap:10px; background:var(--panel); border:1px solid var(--line);
+        border-radius:4px; padding:12px 18px; margin-bottom:22px;
+    }
+    .press-search input{border:none; background:transparent; outline:none; flex:1; font-size:1em; color:var(--ink); font-family:inherit;}
+    .press-tabs{display:flex; gap:8px; margin-bottom:20px; flex-wrap:wrap;}
+    .press-tab{
+        border:1px solid var(--line); background:var(--panel); color:var(--ink-soft);
+        padding:8px 16px; border-radius:3px; cursor:pointer; font-family:'IBM Plex Sans Arabic',sans-serif;
+        font-size:0.88em; font-weight:600;
+    }
+    .press-tab.on{background:var(--ink); color:var(--paper); border-color:var(--ink);}
+    .press-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:14px;}
+    .press-card{
+        border:1px solid var(--line); background:var(--panel); border-radius:6px; padding:16px;
+        cursor:pointer; position:relative; overflow:hidden; transition:transform .2s ease, box-shadow .2s ease;
+    }
+    .press-card:hover{transform:translateY(-3px); box-shadow:var(--shadow);}
+    .press-card::before{
+        content:''; position:absolute; inset-inline-start:0; top:0; bottom:0; width:5px; background:var(--blue);
+    }
+    .press-card.gov::before{background:var(--red);}
+    .press-card .id-line{font-family:'Roboto Mono',monospace; font-size:0.7em; color:var(--ink-soft); margin-bottom:6px;}
+    .press-card .name{font-weight:700; font-size:1.02em;}
+    .press-card .loc{font-size:0.85em; color:var(--ink-soft); margin-top:3px;}
+
+    .detail-card{
+        margin-top:26px; background:var(--panel); border:1px solid var(--line); border-radius:8px;
+        display:none; overflow:hidden; box-shadow:var(--shadow);
+    }
+    .detail-card.show{display:block; animation:slidein .4s ease;}
+    @keyframes slidein{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);}}
+    .detail-head{
+        background:var(--ink); color:var(--paper); padding:20px 26px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;
+    }
+    .detail-head h3{font-size:1.4em;}
+    .detail-head .stamp{
+        font-family:'Roboto Mono',monospace; font-size:0.75em; border:1px solid rgba(236,234,227,0.4);
+        padding:5px 12px; border-radius:3px;
+    }
+    .detail-body{padding:26px;}
+    .detail-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px;}
+    .df{background:var(--paper); border:1px solid var(--line); border-radius:6px; padding:14px 16px;}
+    .df .k{font-family:'Roboto Mono',monospace; font-size:0.72em; color:var(--red); margin-bottom:6px; letter-spacing:0.06em;}
+    .df .v{font-size:0.96em; color:var(--ink);}
+    .df ul{padding-inline-start:18px;}
+    .df li{margin-bottom:4px; color:var(--ink-soft);}
+    .foot-note{
+        margin-top:16px; padding:12px 16px; background:var(--paper-deep); border-inline-start:3px solid var(--amber);
+        font-size:0.88em; color:var(--ink-soft); border-radius:4px;
+    }
+
+    /* ===== جدول البرنامج الدراسي (يشبه جدول بث) ===== */
+    table{width:100%; border-collapse:collapse;}
+    th{
+        background:var(--ink); color:var(--paper); text-align:start; padding:13px 16px;
+        font-family:'Tajawal',sans-serif; font-weight:800; font-size:0.95em;
+    }
+    td{padding:13px 16px; border-bottom:1px solid var(--line); background:var(--panel); color:var(--ink-soft);}
+
+    /* ===== المجالات (تغطيات) ===== */
+    .beats{display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:14px;}
+    .beat{background:var(--panel); border:1px solid var(--line); border-inline-start:4px solid var(--red); border-radius:6px; padding:16px 18px;}
+    .beat .t{font-weight:700; margin-bottom:4px;}
+    .beat .d{font-size:0.92em; color:var(--ink-soft);}
+
+    footer{
+        text-align:center; padding:44px 20px; color:var(--ink-soft); border-top:4px solid var(--ink);
+        font-size:0.92em;
+    }
+
+    @media (max-width:760px){
+        .wire-item{grid-template-columns:1fr;}
+        .detail-head{flex-direction:column; align-items:flex-start;}
+    }
+</style>
+</head>
+<body>
+
+<div class="ticker-wrap">
+    <div class="ticker-tag"><span class="dot"></span> عاجل</div>
+    <div class="ticker-track">
+        <div class="ticker-move mono" id="tickerMove">
+            <span>1974 — تحويل معهد الإعلام بجامعة القاهرة إلى أول كلية إعلام مستقلة في العالم العربي</span>
+            <span>8 كليات إعلام حكومية في مصر حتى الآن</span>
+            <span>1935 — طه حسين يقترح تدريس الصحافة والترجمة أكاديميًا لأول مرة</span>
+            <span>3 أقسام تأسست بها كلية إعلام القاهرة: الصحافة، الإذاعة والتليفزيون، العلاقات العامة والإعلان</span>
+            <span>1974 — تحويل معهد الإعلام بجامعة القاهرة إلى أول كلية إعلام مستقلة في العالم العربي</span>
+            <span>8 كليات إعلام حكومية في مصر حتى الآن</span>
+            <span>1935 — طه حسين يقترح تدريس الصحافة والترجمة أكاديميًا لأول مرة</span>
+            <span>3 أقسام تأسست بها كلية إعلام القاهرة: الصحافة، الإذاعة والتليفزيون، العلاقات العامة والإعلان</span>
+        </div>
+    </div>
+</div>
+
+<header>
+    <div class="toolbar"><button onclick="toggleDim()" id="dimBtn">🌓 وضع الاستوديو المظلم</button></div>
+    <div class="onair"><span class="dot"></span> ON AIR</div>
+    <h1 class="mast">كلية الإعلام</h1>
+    <div class="rule"></div>
+    <p>من مقترح طه حسين عام 1935 إلى أول كلية إعلام مستقلة في العالم العربي — دليل موثّق بكليات الإعلام في الجامعات المصرية</p>
+    <div class="masthead-meta">
+        <span>NO. 04 — دليل الكليات</span>
+        <span>القسم: تعليم عالٍ</span>
+        <span>مصر — 2026</span>
+    </div>
+</header>
+
+<div class="wrap">
+
+    <!-- نظرة عامة -->
+    <section>
+        <div class="section-head"><span class="tag">01</span><h2>نظرة عامة</h2></div>
+        <p class="lead">يرجع تاريخ الدراسة الإعلامية الجامعية في مصر إلى عام 1935، حين اقترح الدكتور طه حسين في كتابه "مستقبل الثقافة في مصر" تدريس التحرير والصحافة والترجمة ضمن كلية الآداب بجامعة فؤاد الأول (القاهرة حاليًا). تحوّل هذا المقترح إلى معهد عالٍ للصحافة على يد الدكتور محمود عزمي، ثم إلى قسم للتحرير والترجمة والصحافة عام 1954، فمعهد للإعلام بدأت فيه دراسة البكالوريوس عام 1971، حتى صار كلية مستقلة عام 1974 — أول كلية إعلام مستقلة في العالم العربي.</p>
+        <p class="lead">اليوم توجد كلية إعلام حكومية مستقلة في 8 جامعات مصرية، إلى جانب عشرات الكليات والمعاهد في الجامعات الخاصة والأهلية التي واكبت التوسع الكبير في هذا المجال خلال العقدين الأخيرين.</p>
+        <div class="stat-strip">
+            <div class="cell"><div class="num">1974</div><div class="lbl">تأسيس أول كلية إعلام مستقلة (القاهرة)</div></div>
+            <div class="cell"><div class="num">8</div><div class="lbl">كليات إعلام في جامعات حكومية</div></div>
+            <div class="cell"><div class="num">3</div><div class="lbl">أقسام أساسية تأسست بها الكلية الأم</div></div>
+            <div class="cell"><div class="num">4</div><div class="lbl">سنوات دراسية للحصول على البكالوريوس</div></div>
+        </div>
+    </section>
+
+    <!-- التاريخ -->
+    <section>
+        <div class="section-head"><span class="tag">02</span><h2>من الأرشيف — محطات موثقة</h2></div>
+        <div class="wire">
+            <div class="wire-item"><div class="wire-date">1935</div><p>د. طه حسين يقترح في كتابه "مستقبل الثقافة في مصر" تدريس التحرير والصحافة والترجمة أكاديميًا ضمن كلية الآداب.</p></div>
+            <div class="wire-item"><div class="wire-date">1939</div><p>إنشاء "معهد الصحافة العالي" (المعروف لاحقًا بمعهد التحرير والترجمة والصحافة) داخل كلية الآداب بجامعة فؤاد الأول، على يد د. محمود عزمي.</p></div>
+            <div class="wire-item"><div class="wire-date">1954</div><p>تحوّل المعهد إلى "قسم التحرير والترجمة والصحافة" داخل كلية الآداب، يمنح درجات الليسانس والماجستير والدكتوراه.</p></div>
+            <div class="wire-item"><div class="wire-date">1969</div><p>موافقة على تأسيس معهد للإعلام برئاسة د. إبراهيم إمام، يضم أقسام الصحافة، والإذاعة والتليفزيون، والعلاقات العامة والإعلان.</p></div>
+            <div class="wire-item"><div class="wire-date">1971</div><p>بدء الدراسة الفعلية بمعهد الإعلام؛ الدراسات العليا أولًا ثم مرحلة البكالوريوس.</p></div>
+            <div class="wire-item"><div class="wire-date">1974</div><p>تحوّل المعهد إلى "كلية الإعلام" بجامعة القاهرة — أول كلية إعلام مستقلة في العالم العربي.</p></div>
+            <div class="wire-item"><div class="wire-date">2013</div><p>إنشاء كلية الإعلام بجامعة بني سويف، من أوائل كليات الإعلام الحكومية خارج القاهرة.</p></div>
+            <div class="wire-item"><div class="wire-date">2022</div><p>صدور قرار رئيس مجلس الوزراء رقم 699 لسنة 2022 بإنشاء كلية الإعلام المستقلة بجامعة عين شمس.</p></div>
+        </div>
+    </section>
+
+    <!-- الأقسام كقنوات -->
+    <section>
+        <div class="section-head"><span class="tag">03</span><h2>الأقسام الأساسية</h2><span class="sub">كما تأسست بها كلية إعلام القاهرة عام 1974</span></div>
+        <div class="channels">
+            <div class="channel">
+                <div class="band"></div>
+                <div class="body">
+                    <div class="num">CH.01</div>
+                    <h3>📰 الصحافة والنشر</h3>
+                    <p>التحرير الصحفي، الصحافة الاستقصائية، الصحافة الرقمية، وفن كتابة الخبر والتقرير والعمود الصحفي.</p>
+                </div>
+            </div>
+            <div class="channel">
+                <div class="band"></div>
+                <div class="body">
+                    <div class="num">CH.02</div>
+                    <h3>📻 الإذاعة والتليفزيون</h3>
+                    <p>الإنتاج الإذاعي والتليفزيوني، تقديم البرامج، الإخراج، والمونتاج والتصوير التليفزيوني.</p>
+                </div>
+            </div>
+            <div class="channel">
+                <div class="band"></div>
+                <div class="body">
+                    <div class="num">CH.03</div>
+                    <h3>📢 العلاقات العامة والإعلان</h3>
+                    <p>إدارة السمعة المؤسسية، الحملات الإعلانية، الاتصال المؤسسي، وصناعة المحتوى التسويقي.</p>
+                </div>
+            </div>
+            <div class="channel">
+                <div class="band"></div>
+                <div class="body">
+                    <div class="num">CH.04</div>
+                    <h3>💻 الإعلام الرقمي (في كليات حديثة)</h3>
+                    <p>برامج مستحدثة في عدد من الجامعات تشمل الإعلام الرقمي وتكنولوجيا الاتصال وصناعة المحتوى.</p>
+                </div>
+            </div>
+        </div>
+        <p class="lead" style="margin-top:18px;">تختلف مسميات وعدد الأقسام باختلاف الجامعة؛ فبعض الكليات الحديثة تضيف أقسامًا كـ"تكنولوجيا الاتصال" أو "الإنتاج الإعلامي الرقمي".</p>
+    </section>
+
+    <!-- دليل الجامعات -->
+    <section>
+        <div class="section-head"><span class="tag">04</span><h2>دليل الجامعات</h2></div>
+        <p class="lead">بطاقات موثّقة لكليات الإعلام في مصر، مبنية على مصادر رسمية وصحفية. اضغط أي بطاقة لعرض التفاصيل.</p>
+        <div class="press-search"><span>🔍</span><input id="pSearch" placeholder="ابحث باسم الجامعة..." onkeyup="filterPress()"></div>
+        <div class="press-tabs">
+            <button class="press-tab on" data-f="all" onclick="setTab('all',this)">الكل</button>
+            <button class="press-tab" data-f="gov" onclick="setTab('gov',this)">حكومية</button>
+            <button class="press-tab" data-f="private" onclick="setTab('private',this)">خاصة / أهلية</button>
+        </div>
+        <div class="press-grid" id="pressGrid"></div>
+        <div class="detail-card" id="detailCard"></div>
+    </section>
+
+    <!-- شروط القبول -->
+    <section>
+        <div class="section-head"><span class="tag">05</span><h2>شروط القبول العامة</h2></div>
+        <div class="beats">
+            <div class="beat"><div class="t">📈 حدود التنسيق</div><div class="d">من كليات القمة في التنسيق الأدبي والعلمي بالجامعات الحكومية، وتتغيّر الحدود الدنيا كل عام — راجع مكتب تنسيق القبول الرسمي.</div></div>
+            <div class="beat"><div class="t">🗣️ اختبار الشخصية والصوت</div><div class="d">تطلب بعض الكليات (كالإعلام بجامعة القاهرة) اجتياز اختبار قدرات أو مقابلة شخصية لتقييم الطلاقة اللغوية ومهارات التواصل.</div></div>
+            <div class="beat"><div class="t">🇬🇧 القسم الإنجليزي</div><div class="d">توجد في بعض كليات الإعلام الحكومية برامج بالعربية وأخرى بالإنجليزية، بشروط قبول مستقلة لكل منهما.</div></div>
+            <div class="beat"><div class="t">💰 الجامعات الخاصة</div><div class="d">تختلف المصروفات بشدة بين الجامعات الخاصة، وتُحدَّث سنويًا — راجع موقع كل جامعة مباشرة لأحدث الأرقام.</div></div>
+        </div>
+    </section>
+
+    <!-- الخطة الدراسية -->
+    <section>
+        <div class="section-head"><span class="tag">06</span><h2>خطة سنوات الدراسة</h2></div>
+        <table>
+            <thead><tr><th>المرحلة</th><th>المحتوى العام</th></tr></thead>
+            <tbody>
+                <tr><td>السنة الأولى</td><td>مقررات عامة تمهيدية في نظريات الاتصال، مبادئ الصحافة والإذاعة والعلاقات العامة، ومواد ثقافية عامة</td></tr>
+                <tr><td>السنة الثانية</td><td>بداية التخصص في أحد الأقسام الثلاثة الأساسية، مع تدريب عملي أولي على أدوات التحرير والإنتاج</td></tr>
+                <tr><td>السنة الثالثة</td><td>مقررات تخصصية متقدمة، وتدريب صيفي داخل مؤسسات إعلامية حقيقية</td></tr>
+                <tr><td>السنة الرابعة</td><td>مشروع تخرج (إنتاج صحفي أو إذاعي أو حملة علاقات عامة)، وتأهيل نهائي لسوق العمل</td></tr>
+            </tbody>
+        </table>
+        <div class="foot-note">ℹ️ يبدأ التخصص الفعلي داخل كل قسم عادة من السنة الثانية، وقد يختلف الترتيب الدقيق باختلاف الجامعة.</div>
+    </section>
+
+    <!-- فرص العمل -->
+    <section>
+        <div class="section-head"><span class="tag">07</span><h2>مجالات العمل بعد التخرج</h2></div>
+        <div class="beats">
+            <div class="beat"><div class="t">📰 الصحافة المكتوبة والرقمية</div><div class="d">العمل محررًا أو مراسلًا في الصحف والمواقع الإخبارية</div></div>
+            <div class="beat"><div class="t">📺 الإذاعة والتليفزيون</div><div class="d">تقديم البرامج، الإخراج، الإنتاج التنفيذي، والمونتاج</div></div>
+            <div class="beat"><div class="t">📢 العلاقات العامة والإعلان</div><div class="d">إدارة اتصالات المؤسسات والشركات، والحملات الإعلانية والتسويقية</div></div>
+            <div class="beat"><div class="t">💻 صناعة المحتوى الرقمي</div><div class="d">إدارة المنصات الرقمية ووسائل التواصل الاجتماعي وصناعة المحتوى المرئي</div></div>
+            <div class="beat"><div class="t">🏛️ المتحدثون الرسميون</div><div class="d">العمل متحدثًا إعلاميًا في الوزارات والهيئات والشركات الكبرى</div></div>
+            <div class="beat"><div class="t">🎓 الأكاديميا والبحث</div><div class="d">استكمال الدراسات العليا في علوم الاتصال والإعلام والعمل بالتدريس الجامعي</div></div>
+        </div>
+    </section>
+
+</div>
+
+<footer>
+    <p>دليل معلوماتي — البيانات مبنية على مصادر رسمية للجامعات، ويكيبيديا، وتقارير صحفية موثّقة. المصروفات وحدود القبول تتغير سنويًا.</p>
+</footer>
+
+<script>
+const mediaColleges = {
+    'cairo':{name:'جامعة القاهرة', type:'حكومية', gov:true, location:'الجيزة',
+        established:'1974 (بعد تطور تدريجي بدأ باقتراح طه حسين عام 1935)',
+        note:'أول كلية إعلام مستقلة في العالم العربي، وتُعد الصرح الأكاديمي الأكبر والأقدم في مصر',
+        departments:['الصحافة والنشر','الإذاعة والتليفزيون','العلاقات العامة والإعلان'],
+        website:'masscomm.cu.edu.eg'},
+    'ain-shams':{name:'جامعة عين شمس', type:'حكومية', gov:true, location:'العباسية، القاهرة',
+        established:'2022 — بقرار رئيس مجلس الوزراء رقم 699 لسنة 2022',
+        note:'كلية حديثة الاستقلال، كانت الدراسات الإعلامية قبلها ضمن كلية الآداب',
+        departments:['أقسام إعلامية أساسية حسب هيكل الكلية الحديث']},
+    'menoufia':{name:'جامعة المنوفية', type:'حكومية', gov:true, location:'شبين الكوم',
+        established:'من كليات الإعلام الحكومية القائمة', note:'تخدم محافظة المنوفية',
+        departments:['أقسام إعلامية أساسية حسب هيكل الكلية']},
+    'beni-suef':{name:'جامعة بني سويف', type:'حكومية', gov:true, location:'بني سويف',
+        established:'2013 — من أوائل كليات الإعلام الحكومية خارج القاهرة',
+        note:'تعمل بنظام الساعات المعتمدة؛ مدة البكالوريوس 4 سنوات جامعية',
+        departments:['أقسام إعلامية أساسية حسب هيكل الكلية'], website:'media.bsu.edu.eg'},
+    'suez':{name:'جامعة السويس', type:'حكومية', gov:true, location:'السويس',
+        established:'من كليات الإعلام الحكومية القائمة', note:'تحمل اسم "كلية الإعلام وتكنولوجيا الاتصال"',
+        departments:['أقسام إعلامية مع تركيز على تكنولوجيا الاتصال']},
+    'south-valley':{name:'جامعة جنوب الوادي', type:'حكومية', gov:true, location:'قنا',
+        established:'من كليات الإعلام الحكومية القائمة', note:'تخدم محافظات جنوب الصعيد',
+        departments:['أقسام إعلامية أساسية حسب هيكل الكلية']},
+    'alazhar':{name:'جامعة الأزهر', type:'حكومية', gov:true, location:'القاهرة',
+        established:'من كليات الإعلام الحكومية القائمة (فروع للذكور والإناث)', note:'تتبع نظام تنسيق الأزهر المستقل',
+        departments:['أقسام إعلامية أساسية حسب هيكل الكلية']},
+    'helwan':{name:'جامعة حلوان', type:'حكومية', gov:true, location:'حلوان، القاهرة',
+        established:'من كليات الإعلام الحكومية القائمة', note:'تخدم منطقة حلوان وجنوب القاهرة الكبرى',
+        departments:['أقسام إعلامية أساسية حسب هيكل الكلية']},
+    'cairo-ahlia':{name:'جامعة القاهرة الأهلية', type:'أهلية', gov:false, location:'القاهرة الجديدة', established:'من الجامعات الأهلية الحديثة', note:'تتبع منظومة الجامعات الأهلية غير الهادفة للربح', departments:['برامج إعلامية حديثة']},
+    'ain-shams-ahlia':{name:'جامعة عين شمس الأهلية', type:'أهلية', gov:false, location:'القاهرة', established:'من الجامعات الأهلية الحديثة', note:'امتداد أهلي لجامعة عين شمس الحكومية', departments:['برامج إعلامية حديثة']},
+    'helwan-ahlia':{name:'جامعة حلوان الأهلية', type:'أهلية', gov:false, location:'القاهرة', established:'من الجامعات الأهلية الحديثة', note:'امتداد أهلي لجامعة حلوان الحكومية', departments:['برامج إعلامية حديثة']},
+    'sohag-ahlia':{name:'جامعة سوهاج الأهلية', type:'أهلية', gov:false, location:'سوهاج', established:'من الجامعات الأهلية الحديثة', note:'تخدم محافظات الصعيد', departments:['برامج إعلامية حديثة']},
+    'must':{name:'جامعة مصر للعلوم والتكنولوجيا (MUST)', type:'خاصة', gov:false, location:'6 أكتوبر، الجيزة', established:'كلية قائمة ضمن هيكل الجامعة', note:'تحمل اسم "كلية الإعلام وتكنولوجيا الاتصال"', departments:['برامج إعلامية وتقنية اتصال متعددة']},
+    'msa':{name:'جامعة أكتوبر للعلوم الحديثة والآداب (MSA)', type:'خاصة', gov:false, location:'6 أكتوبر، الجيزة', established:'كلية قائمة ضمن هيكل الجامعة', note:'شراكات أكاديمية دولية', departments:['برامج إعلامية متعددة']},
+    'auc':{name:'الجامعة الأمريكية بالقاهرة (AUC)', type:'خاصة', gov:false, location:'التجمع الخامس، القاهرة الجديدة', established:'كلية قائمة ضمن هيكل الجامعة', note:'من أعرق برامج الإعلام بالجامعات الخاصة في مصر', departments:['صحافة وإعلام رقمي وعلاقات عامة']},
+    'bue':{name:'الجامعة البريطانية في مصر (BUE)', type:'خاصة', gov:false, location:'الشروق', established:'كلية قائمة ضمن هيكل الجامعة', note:'تحمل اسم "كلية الاتصال والإعلام"، مصروفاتها من الأعلى بين الجامعات الخاصة', departments:['اتصال وإعلام بمعايير بريطانية']},
+    'guc':{name:'الجامعة الألمانية بالقاهرة (GUC)', type:'خاصة', gov:false, location:'التجمع الخامس، القاهرة الجديدة', established:'كلية قائمة ضمن هيكل الجامعة', note:'مناهج بمعايير ألمانية', departments:['برامج إعلامية متعددة']},
+    'miu':{name:'جامعة مصر الدولية (MIU)', type:'خاصة', gov:false, location:'القاهرة', established:'كلية قائمة ضمن هيكل الجامعة', note:'من الجامعات الخاصة ذات البرامج الإعلامية المتنوعة', departments:['برامج إعلامية متعددة']},
+    'pharos':{name:'جامعة فاروس بالإسكندرية', type:'خاصة', gov:false, location:'الإسكندرية', established:'كلية قائمة ضمن هيكل الجامعة', note:'تخدم منطقة الإسكندرية والدلتا', departments:['برامج إعلامية متعددة']},
+    'ahram-canadian':{name:'جامعة الأهرام الكندية', type:'خاصة', gov:false, location:'6 أكتوبر، الجيزة', established:'2005 — ضمن خمس كليات تأسست بها الجامعة', note:'تابعة لمؤسسة الأهرام للنشر والتوزيع؛ يدرّس فيها عدد من كبار الصحفيين', departments:['صحافة وإذاعة وتليفزيون وعلاقات عامة']},
+    'sinai':{name:'جامعة سيناء', type:'خاصة', gov:false, location:'العريش / القنطرة', established:'كلية قائمة ضمن هيكل الجامعة', note:'تخدم محافظات القناة وسيناء', departments:['برامج إعلامية متعددة']},
+    'heliopolis':{name:'جامعة هليوبوليس', type:'أهلية', gov:false, location:'القاهرة الجديدة', established:'كلية قائمة ضمن هيكل الجامعة', note:'من الجامعات غير الهادفة للربح', departments:['برامج إعلامية متعددة']},
+    'october6':{name:'جامعة 6 أكتوبر', type:'خاصة', gov:false, location:'6 أكتوبر، الجيزة', established:'كلية قائمة ضمن هيكل الجامعة', note:'تحمل اسم "كلية الإعلام وفنون الاتصال"؛ مصروفاتها نحو 70 ألف جنيه سنويًا (قد تتغير)', departments:['إعلام وفنون اتصال']},
+};
+
+let currentFilter = 'all';
+function renderPress(){
+    const grid = document.getElementById('pressGrid');
+    grid.innerHTML = Object.entries(mediaColleges)
+        .filter(([,u])=> currentFilter==='all' || (currentFilter==='gov'? u.gov : !u.gov))
+        .map(([id,u])=>`
+            <div class="press-card ${u.gov?'gov':''}" onclick="showDetail('${id}')">
+                <div class="id-line">PRESS · ${u.type}</div>
+                <div class="name">${u.name}</div>
+                <div class="loc">${u.location}</div>
+            </div>`).join('');
+}
+
+function setTab(f, el){
+    currentFilter = f;
+    document.querySelectorAll('.press-tab').forEach(b=>b.classList.remove('on'));
+    el.classList.add('on');
+    renderPress();
+}
+
+function filterPress(){
+    const term = document.getElementById('pSearch').value.trim();
+    document.querySelectorAll('.press-card').forEach(c=>{
+        c.style.display = c.textContent.includes(term) ? 'block' : 'none';
+    });
+}
+
+function showDetail(id){
+    const u = mediaColleges[id];
+    if(!u) return;
+    const card = document.getElementById('detailCard');
+    card.innerHTML = `
+        <div class="detail-head">
+            <h3>${u.name} — كلية الإعلام</h3>
+            <div class="stamp mono">${u.type} · ${u.location}</div>
+        </div>
+        <div class="detail-body">
+            <div class="detail-grid">
+                <div class="df"><div class="k">التأسيس</div><div class="v">${u.established}</div></div>
+                <div class="df"><div class="k">يُعرف عنها</div><div class="v">${u.note}</div></div>
+                <div class="df"><div class="k">الأقسام</div><div class="v"><ul>${u.departments.map(d=>`<li>${d}</li>`).join('')}</ul></div></div>
+                ${u.website?`<div class="df"><div class="k">الموقع الإلكتروني</div><div class="v"><a href="https://${u.website}" target="_blank" style="color:var(--red); text-decoration:underline;">${u.website}</a></div></div>`:''}
+            </div>
+            <div class="foot-note">ℹ️ الحدود الدنيا للقبول والمصروفات تتغير كل عام دراسي؛ راجع الموقع الرسمي للكلية أو مكتب تنسيق القبول لأحدث الأرقام.</div>
+        </div>
+    `;
+    card.classList.add('show');
+    card.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+function toggleDim(){
+    document.body.classList.toggle('dim');
+    document.getElementById('dimBtn').textContent = document.body.classList.contains('dim') ? '💡 وضع الاستوديو المضيء' : '🌓 وضع الاستوديو المظلم';
+    localStorage.setItem('mediaTheme', document.body.classList.contains('dim') ? 'dim' : 'light');
+}
+
+document.addEventListener('DOMContentLoaded', ()=>{
+    if(localStorage.getItem('mediaTheme')==='dim'){
+        document.body.classList.add('dim');
+        document.getElementById('dimBtn').textContent = '💡 وضع الاستوديو المضيء';
+    }
+    renderPress();
+    showDetail('cairo');
+    // مضاعفة شريط الأخبار لتصفح متصل
+    const t = document.getElementById('tickerMove');
+    t.innerHTML += t.innerHTML;
+});
+</script>
+    <script src="faculty-videos.js"></script>
+</body>
+</html>

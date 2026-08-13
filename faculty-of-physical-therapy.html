@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>كلية العلاج الطبيعي في مصر - الدليل الشامل الموثوق</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+        --teal-900: #0B4A52;
+        --teal-700: #106470;
+        --teal-500: #16838F;
+        --mint-50:  #F0F7F6;
+        --mint-100: #E1EEEC;
+        --amber-500:#E08D3C;
+        --amber-600:#C7752A;
+        --sand-400: #D9A441;
+        --ink-900:  #202B2B;
+        --ink-600:  #4E6062;
+        --paper:    #FBFAF7;
+        --card:     rgba(255,255,255,0.97);
+        --shadow:   rgba(11,74,82,0.16);
+        --line:     rgba(11,74,82,0.14);
+        --bg-page:  linear-gradient(160deg, #0B4A52 0%, #106470 45%, #16838F 100%);
+    }
+
+    body.dark-mode {
+        --mint-50:  #10201F;
+        --mint-100: #142927;
+        --ink-900:  #E9F2F1;
+        --ink-600:  #B4C6C6;
+        --paper:    #14201F;
+        --card:     rgba(20,34,33,0.96);
+        --shadow:   rgba(0,0,0,0.45);
+        --line:     rgba(255,255,255,0.1);
+        --bg-page:  linear-gradient(160deg, #061E20 0%, #0A2C2E 50%, #0E3A3D 100%);
+    }
+
+    body {
+        font-family: 'Tajawal', 'Segoe UI', sans-serif;
+        background: var(--bg-page);
+        min-height: 100vh;
+        line-height: 1.7;
+        color: var(--ink-900);
+        transition: background 0.4s ease;
+    }
+    h1, h2, h3, .display { font-family: 'Cairo', 'Tajawal', sans-serif; }
+
+    /* ===== Signature element: range-of-motion arc ===== */
+    .rom-divider { width: 100%; height: 56px; margin: 6px 0 34px; }
+    .rom-divider .arm { transform-origin: 90px 46px; animation: sweep 2.6s ease-in-out infinite alternate; }
+    .rom-divider line { stroke: var(--amber-500); stroke-width: 4; stroke-linecap: round; }
+    .rom-divider circle.pivot { fill: var(--teal-700); }
+    .rom-divider path.baseline { stroke: var(--line); stroke-width: 2; fill:none; }
+    .rom-divider path.tick { stroke: var(--amber-500); opacity: 0.35; stroke-width: 2; fill:none; }
+    @keyframes sweep { from { transform: rotate(0deg);} to { transform: rotate(-70deg);} }
+
+    /* ===== Header ===== */
+    header { background: var(--card); backdrop-filter: blur(6px); box-shadow: 0 4px 24px var(--shadow); padding: 22px 0; position: sticky; top: 0; z-index: 1000; }
+    .header-content { max-width: 1200px; margin: 0 auto; text-align: center; padding: 0 20px; position: relative; }
+    .eyebrow { letter-spacing: 3px; font-size: 0.78em; color: var(--amber-600); font-weight: 700; text-transform: uppercase; }
+    .logo { font-size: 2.3em; font-weight: 900; color: var(--teal-900); margin: 6px 0 6px; display:flex; align-items:center; justify-content:center; gap:14px; }
+    .logo .badge-ico {
+        width: 34px; height: 34px; border-radius: 50%; border: 5px solid var(--amber-500);
+        position: relative; flex-shrink: 0;
+    }
+    .subtitle { color: var(--ink-600); font-size: 1.05em; }
+    .theme-toggle {
+        position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+        background: var(--teal-900); color: #fff; border: none; width: 46px; height: 46px;
+        border-radius: 50%; cursor: pointer; font-size: 1.1em; box-shadow: 0 4px 14px var(--shadow);
+        transition: transform 0.25s ease;
+    }
+    .theme-toggle:hover { transform: translateY(-50%) scale(1.08); }
+
+    /* ===== Layout ===== */
+    .container { max-width: 1300px; margin: 46px auto; padding: 0 20px; }
+    .college-detail { background: var(--card); border-radius: 28px; padding: 50px; box-shadow: 0 24px 70px rgba(0,0,0,0.25); }
+
+    .back-button {
+        background: transparent; color: var(--teal-900); border: 2px solid var(--teal-900);
+        padding: 12px 28px; border-radius: 50px; font-size: 1em; font-weight: 700; cursor: pointer;
+        margin-bottom: 26px; display: inline-flex; align-items:center; gap: 8px; transition: all 0.25s ease;
+    }
+    .back-button:hover { background: var(--teal-900); color: #fff; }
+
+    .hero { text-align: center; padding: 10px 0 6px; }
+    .detail-title { font-size: 2.6em; font-weight: 900; color: var(--teal-900); margin-bottom: 8px; }
+    .hero-sub { max-width: 720px; margin: 0 auto 26px; color: var(--ink-600); font-size: 1.12em; }
+
+    /* ===== Stats ===== */
+    .stats-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 22px; margin: 10px 0 12px; }
+    .stat-item { text-align: center; padding: 26px 18px; background: var(--mint-50); border-radius: 18px; border-bottom: 4px solid var(--amber-500); transition: transform 0.25s ease; }
+    .stat-item:hover { transform: translateY(-6px); }
+    .stat-number { font-family:'Cairo'; font-size: 2.2em; font-weight: 900; color: var(--teal-900); }
+    .stat-label { color: var(--ink-600); font-weight: 500; font-size: 0.95em;}
+
+    /* ===== Sections ===== */
+    .detail-section { margin: 10px 0 44px; }
+    .section-eyebrow { font-size: 0.8em; font-weight: 700; color: var(--amber-600); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px; }
+    .section-title { font-size: 1.85em; color: var(--teal-900); font-weight: 800; margin-bottom: 20px; display: flex; align-items: center; gap: 12px; }
+    .section-content { color: var(--ink-600); font-size: 1.06em; }
+    .section-content p { margin-bottom: 14px; }
+    .section-content ul { list-style: none; }
+    .section-content li { padding: 10px 0; padding-right: 34px; position: relative; border-bottom: 1px dashed var(--line); }
+    .section-content li::before { content: '↻'; position: absolute; right: 0; color: var(--amber-500); font-weight: 700; }
+
+    .note-box { background: var(--mint-100); border-right: 4px solid var(--sand-400); border-radius: 14px; padding: 18px 22px; margin-top: 16px; font-size: 0.98em; color: var(--ink-600); }
+    .warn-box { background: var(--mint-100); border-right: 4px solid var(--amber-600); border-radius: 14px; padding: 18px 22px; margin-top: 16px; font-size: 0.98em; color: var(--ink-600); }
+
+    /* ===== Grids / cards ===== */
+    .specialties-grid, .info-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(250px,1fr)); gap: 18px; margin-top: 20px; }
+    .specialty-item { background: var(--mint-50); padding: 20px; border-radius: 14px; border-right: 4px solid var(--teal-500); font-weight: 600; color: var(--ink-900); transition: all 0.25s ease; }
+    .specialty-item:hover { background: var(--teal-900); color:#fff; transform: translateX(-6px); }
+    .specialty-item small { display:block; font-weight:400; color:var(--ink-600); margin-top:6px; font-size: 0.86em;}
+    .specialty-item:hover small { color: #cfe4e3; }
+
+    .info-card { background: linear-gradient(150deg, var(--teal-700) 0%, var(--teal-900) 100%); color: #fff; padding: 22px; border-radius: 16px; box-shadow: 0 10px 26px var(--shadow); }
+    .info-title { font-weight: 700; margin-bottom: 10px; display:flex; align-items:center; gap:8px; font-size: 1.08em;}
+    .info-content { line-height: 1.7; font-size: 0.98em; opacity: 0.95;}
+
+    /* ===== Timeline ===== */
+    .timeline { position: relative; padding-right: 30px; margin-top: 26px; }
+    .timeline::before { content:''; position:absolute; right: 6px; top: 6px; bottom: 6px; width: 3px; background: linear-gradient(var(--amber-500), var(--teal-500)); border-radius: 3px; }
+    .t-item { position: relative; padding-bottom: 26px; }
+    .t-item::before { content:''; position: absolute; right: -3px; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: var(--amber-500); box-shadow: 0 0 0 4px var(--mint-100); }
+    .t-year { font-family:'Cairo'; font-weight:800; color: var(--teal-900); font-size:1.1em; }
+    .t-text { color: var(--ink-600); }
+
+    /* ===== Table ===== */
+    .years-table { width: 100%; border-collapse: collapse; margin: 22px 0; border-radius: 12px; overflow: hidden; box-shadow: 0 8px 24px var(--shadow); }
+    .years-table th { background: var(--teal-900); color: #fff; padding: 16px; text-align: right; font-size: 1.05em; }
+    .years-table td { padding: 15px 16px; border-bottom: 1px solid var(--line); background: var(--paper); text-align: right; }
+    .years-table tr:last-child td { border-bottom: none; }
+    .years-table tr:hover td { background: var(--mint-100); }
+
+    /* ===== University selector ===== */
+    .search-bar { margin: 6px 0 18px; }
+    .search-input { width: 100%; padding: 16px 46px 16px 18px; border: 2px solid var(--teal-500); border-radius: 14px; font-size: 1.05em; background: var(--paper); color: var(--ink-900); }
+    .search-input:focus { outline: none; box-shadow: 0 0 0 4px rgba(22,131,143,0.18); }
+
+    .custom-select { position: relative; }
+    .select-button { width: 100%; padding: 18px 22px; background: var(--paper); border: 2px solid var(--teal-500); border-radius: 14px; font-size: 1.1em; cursor: pointer; color: var(--ink-900); font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
+    .options-list { display: none; position: absolute; width: 100%; max-height: 420px; overflow-y: auto; background: var(--paper); border: 2px solid var(--teal-500); border-top: none; border-radius: 0 0 14px 14px; z-index: 999; box-shadow: 0 20px 40px var(--shadow); }
+    .options-list.active { display: block; }
+    .option-category { font-weight: 700; color: #fff; padding: 10px 18px; background: var(--teal-700); position: sticky; top: 0; }
+    .option-item { padding: 14px 18px; cursor: pointer; border-bottom: 1px solid var(--line); color: var(--ink-900); display:flex; justify-content:space-between; align-items:center; }
+    .option-item:hover { background: var(--amber-500); color: #fff; padding-right: 26px; }
+    .mini-badge { font-size: 0.72em; background: var(--sand-400); color:#402e05; padding: 2px 8px; border-radius: 10px; font-weight:700;}
+
+    .university-detail { display: none; margin-top: 28px; padding: 32px; background: var(--mint-50); border-radius: 18px; border: 2px solid var(--teal-500); }
+    .university-detail.active { display: block; animation: fadeUp 0.4s ease-out; }
+    @keyframes fadeUp { from { opacity:0; transform: translateY(16px);} to {opacity:1; transform:translateY(0);} }
+    .university-name { font-size: 1.6em; font-weight: 800; color: var(--teal-900); text-align:center; margin-bottom: 18px; }
+    .badge-row { text-align: center; margin-bottom: 18px; }
+    .badge { display:inline-block; padding: 6px 16px; border-radius: 20px; color:#fff; font-weight:700; font-size:0.88em; margin: 3px 4px;}
+    .badge.gov { background: var(--teal-700); }
+    .badge.loc { background: var(--sand-400); color: #402e05;}
+    .badge.priv { background: var(--amber-500); }
+    .badge.new { background: #7a5cc4; }
+
+    /* ===== Buttons ===== */
+    .sci-button { background: linear-gradient(135deg, var(--teal-700), var(--teal-900)); color:#fff; border:none; padding: 14px 30px; border-radius: 50px; cursor:pointer; font-weight:700; font-size:1em; margin: 8px; display:inline-flex; align-items:center; gap:10px; box-shadow: 0 8px 20px var(--shadow); transition: transform .25s ease; }
+    .sci-button:hover { transform: translateY(-4px); }
+    .sci-button.outline { background: transparent; color: var(--teal-900); border: 2px solid var(--teal-900); box-shadow:none;}
+    .buttons-container { text-align:center; margin-top: 30px; padding-top: 24px; border-top: 1px solid var(--line); }
+
+    footer.credit { text-align:center; color: rgba(255,255,255,0.75); font-size:0.85em; padding: 20px; }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 900px) { .college-detail { padding: 30px; } .detail-title { font-size: 2em; } }
+    @media (max-width: 600px) {
+        .container { margin: 24px auto; padding: 0 14px; }
+        .college-detail { padding: 22px 16px; border-radius: 20px; }
+        .detail-title { font-size: 1.6em; }
+        .logo { font-size: 1.6em; }
+        .stats-container { grid-template-columns: repeat(2,1fr); }
+        .specialties-grid, .info-grid { grid-template-columns: 1fr; }
+        .sci-button { width: 100%; justify-content:center; margin: 6px 0; }
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <div class="header-content">
+        <button class="theme-toggle" onclick="toggleTheme()" id="themeToggle">🌙</button>
+        <div class="eyebrow">دليل الكليات المصرية الموثوق</div>
+        <div class="logo"><span class="badge-ico"></span> كلية العلاج الطبيعي في مصر</div>
+        <div class="subtitle">معلومات مُتحقق منها من المواقع الرسمية للجامعات ونقابة العلاج الطبيعي المصرية</div>
+    </div>
+</header>
+
+<div class="container">
+    <div class="college-detail">
+        <button class="back-button" onclick="goBack()"><span>←</span> العودة للصفحة الرئيسية</button>
+
+        <div class="hero">
+            <h1 class="detail-title">كلية العلاج الطبيعي</h1>
+            <p class="hero-sub">تخصص طبي تطبيقي يهدف لتشخيص وعلاج اضطرابات الحركة الوظيفية واستعادتها بالوسائل الطبيعية دون تدخل جراحي أو دوائي، ويُعد من أكثر الكليات الصحية تنافسية في تنسيق الثانوية العامة المصرية.</p>
+        </div>
+
+        <div class="stats-container">
+            <div class="stat-item"><div class="stat-number">5</div><div class="stat-label">سنوات حتى الترخيص (4 دراسة + امتياز)</div></div>
+            <div class="stat-item"><div class="stat-number">8</div><div class="stat-label">كليات علاج طبيعي حكومية حاليًا</div></div>
+            <div class="stat-item"><div class="stat-number">1962</div><div class="stat-label">عام إنشاء أول معهد للعلاج الطبيعي بمصر</div></div>
+            <div class="stat-item"><div class="stat-number">1994</div><div class="stat-label">عام إنشاء نقابة العلاج الطبيعي المصرية</div></div>
+        </div>
+
+        <svg class="rom-divider" viewBox="0 0 900 56">
+            <path class="baseline" d="M20,46 H160"/>
+            <path class="tick" d="M90,46 L90,10"/>
+            <path class="tick" d="M55,44 L70,14"/>
+            <path class="tick" d="M125,44 L110,14"/>
+            <g class="arm">
+                <line x1="90" y1="46" x2="90" y2="10"/>
+            </g>
+            <circle class="pivot" cx="90" cy="46" r="6"/>
+            <path class="baseline" d="M740,46 H880"/>
+            <path class="tick" d="M810,46 L810,10"/>
+            <path class="tick" d="M775,44 L790,14"/>
+            <path class="tick" d="M845,44 L830,14"/>
+            <g class="arm" style="transform-origin:810px 46px; animation-delay:0.4s;">
+                <line x1="810" y1="46" x2="810" y2="10"/>
+            </g>
+            <circle class="pivot" cx="810" cy="46" r="6"/>
+        </svg>
+
+        <!-- نظرة عامة -->
+        <div class="detail-section">
+            <div class="section-eyebrow">من نحن</div>
+            <h2 class="section-title">📖 نظرة عامة عن كلية العلاج الطبيعي</h2>
+            <div class="section-content">
+                <p>بدأ التعليم الجامعي في العلاج الطبيعي بمصر بقرار وزاري صدر عام 1962 بإنشاء المعهد العالي للعلاج الطبيعي، بعد إيفاد بعثات علمية لدراسة هذا التخصص في ألمانيا لتكوين نواة هيئة تدريس مصرية. انتقل المعهد إلى شارع هارون بالدقي عام 1969، ثم أُلحق بجامعة القاهرة تحت إشراف كلية الطب عام 1975.</p>
+                <p>في عام 1976 بدأت الدراسات العليا (دبلوم، ماجستير، دكتوراه)، وفي ديسمبر 1978 أُضيفت سنة تدريب إلزامية (امتياز) بعد السنة الرابعة. وأخيرًا، وبالقرار الجمهوري رقم 20 لسنة 1992، تحوّل المعهد رسميًا إلى "كلية العلاج الطبيعي" تابعة مباشرة لجامعة القاهرة.</p>
+                <p>على عكس كليات التمريض والعلوم المنتشرة في أغلب الجامعات المصرية، ظل العلاج الطبيعي الحكومي لعقود مقتصرًا على عدد محدود جدًا من الجامعات، مما يجعله من أعلى الكليات الصحية تنافسية في تنسيق الثانوية العامة، قريبًا من كليات الطب وطب الأسنان.</p>
+            </div>
+        </div>
+
+        <!-- الخط الزمني -->
+        <div class="detail-section">
+            <div class="section-eyebrow">تطوّر المهنة</div>
+            <h2 class="section-title">🕰️ محطات في تاريخ العلاج الطبيعي بمصر</h2>
+            <div class="timeline">
+                <div class="t-item"><div class="t-year">1962</div><div class="t-text">قرار وزاري بإنشاء المعهد العالي للعلاج الطبيعي، أول مؤسسة من نوعها في مصر.</div></div>
+                <div class="t-item"><div class="t-year">1975</div><div class="t-text">انتقال تبعية المعهد إلى جامعة القاهرة تحت إدارة كلية الطب.</div></div>
+                <div class="t-item"><div class="t-year">1976</div><div class="t-text">بدء الدراسات العليا لمنح درجات الدبلوم والماجستير والدكتوراه.</div></div>
+                <div class="t-item"><div class="t-year">1978</div><div class="t-text">إضافة سنة تدريب إلزامية (امتياز) بعد الفرقة الرابعة، ديسمبر 1978.</div></div>
+                <div class="t-item"><div class="t-year">1985</div><div class="t-text">صدور القانون رقم 3 لسنة 1985 بتنظيم مزاولة مهنة العلاج الطبيعي في مصر.</div></div>
+                <div class="t-item"><div class="t-year">1992</div><div class="t-text">القرار الجمهوري رقم 20 لسنة 1992: تحويل المعهد إلى "كلية العلاج الطبيعي" تابعة مباشرة لجامعة القاهرة.</div></div>
+                <div class="t-item"><div class="t-year">1994</div><div class="t-text">القانون رقم 209 لسنة 1994 بإنشاء النقابة العامة للعلاج الطبيعي.</div></div>
+                <div class="t-item"><div class="t-year">2000s–2020s</div><div class="t-text">إنشاء تباعًا كليات علاج طبيعي حكومية جديدة: بني سويف، كفر الشيخ، جنوب الوادي، بنها، السويس، ثم بورسعيد والزقازيق لاحقًا، إلى جانب انتشار الكلية في عدد من الجامعات الخاصة والأهلية.</div></div>
+            </div>
+        </div>
+
+        <!-- الأقسام العلمية -->
+        <div class="detail-section">
+            <div class="section-eyebrow">التخصص الدقيق</div>
+            <h2 class="section-title">🦴 الأقسام العلمية الرئيسية</h2>
+            <div class="section-content">
+                <p>تتشابه الأقسام العلمية بين كليات العلاج الطبيعي المصرية، وتشمل عادة:</p>
+                <div class="specialties-grid">
+                    <div class="specialty-item">العلاج الطبيعي للعظام والمفاصل<small>Orthopedic Physical Therapy</small></div>
+                    <div class="specialty-item">العلاج الطبيعي العصبي<small>Neurological Physical Therapy</small></div>
+                    <div class="specialty-item">علاج طبيعي القلب والصدر<small>Cardiopulmonary Physical Therapy</small></div>
+                    <div class="specialty-item">العلاج الطبيعي للأطفال<small>Pediatric Physical Therapy</small></div>
+                    <div class="specialty-item">علاج طبيعي المرأة وصحة الطفل<small>Women's Health &amp; Obstetric PT</small></div>
+                    <div class="specialty-item">العلاج الطبيعي للحروق والتجميل<small>Burns &amp; Plastic Surgery PT</small></div>
+                    <div class="specialty-item">العلوم الأساسية<small>Basic Sciences: تشريح، فسيولوجي، ميكانيكا حيوية</small></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- خطة الدراسة -->
+        <div class="detail-section">
+            <div class="section-eyebrow">المسار الأكاديمي</div>
+            <h2 class="section-title">📅 خطة سنوات الدراسة (5 سنوات حتى الترخيص)</h2>
+            <div class="section-content">
+                <table class="years-table">
+                    <thead><tr><th>المرحلة</th><th>المحتوى الدراسي</th></tr></thead>
+                    <tbody>
+                        <tr><td>السنة الأولى</td><td>علوم أساسية: تشريح، فسيولوجي، هستولوجي، فيزياء طبية، لغة إنجليزية علمية</td></tr>
+                        <tr><td>السنة الثانية</td><td>ميكانيكا حيوية (Biomechanics)، علم الحركة (Kinesiology)، مبادئ العلاج الطبيعي وأساليب التقييم</td></tr>
+                        <tr><td>السنة الثالثة</td><td>العلاج الطبيعي للعظام والأعصاب، الوسائل العلاجية الكهربائية والحرارية، تدريب إكلينيكي موسّع</td></tr>
+                        <tr><td>السنة الرابعة</td><td>علاج طبيعي القلب والصدر، الأطفال، المرأة وصحة الطفل، بحث علمي ومشروع تخرج</td></tr>
+                        <tr><td>سنة الامتياز (الخامسة)</td><td>سنة تدريب إكلينيكي إلزامية بدوام كامل في مستشفيات ومراكز تأهيل معتمدة، شرط أساسي لاستخراج ترخيص مزاولة المهنة والقيد بالنقابة</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- شروط القبول -->
+        <div class="detail-section">
+            <div class="section-eyebrow">القبول والتنسيق</div>
+            <h2 class="section-title">📊 شروط وأسس القبول</h2>
+            <div class="section-content">
+                <div class="info-grid">
+                    <div class="info-card">
+                        <div class="info-title">🎓 الشعبة المطلوبة</div>
+                        <div class="info-content">الثانوية العامة القسم العلمي (علمي علوم) هي المسار الوحيد تقريبًا للقبول في كليات العلاج الطبيعي الحكومية.</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-title">📈 حد أدنى مرتفع جدًا</div>
+                        <div class="info-content">من أعلى الكليات الصحية تنافسية. كأمثلة حقيقية من تنسيق 2022: كفر الشيخ 374، القاهرة وبنها 373، جنوب الوادي والسويس وبني سويف 372 (من المجموع الكلي). الأرقام تتغير سنويًا وترتفع عادة مع الإقبال.</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-title">🪑 أعداد مقاعد محدودة</div>
+                        <div class="info-content">كانت الكليات الحكومية الست الأصلية تستقبل مجتمعة نحو 1500 طالب سنويًا فقط من جميع المحافظات، ما يفسر ارتفاع الحد الأدنى مقارنة بكليات صحية أخرى.</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-title">🏫 الجامعات الأهلية والخاصة</div>
+                        <div class="info-content">حد أدنى أقل نسبيًا (غالبًا في حدود 50-55% في السنوات الأخيرة)، ويختلف كل عام حسب الجامعة والإقبال.</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-title">💰 الرسوم الدراسية</div>
+                        <div class="info-content">رسوم رمزية بالجامعات الحكومية للنظام العادي، مقابل رسوم أعلى بكثير في الجامعات الخاصة والأهلية (تتراوح تقديرًا بين آلاف إلى عشرات آلاف الجنيهات أو ما يعادلها بالدولار للوافدين، وتُحدَّد سنويًا).</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-title">📜 الترخيص والقيد النقابي</div>
+                        <div class="info-content">بعد التخرج وإتمام سنة الامتياز، يلزم القيد بالنقابة العامة للعلاج الطبيعي واستيفاء اشتراطات القانون 3 لسنة 1985 لمزاولة المهنة رسميًا.</div>
+                    </div>
+                </div>
+                <div class="warn-box">⚠️ الأرقام أعلاه تاريخية وللاسترشاد فقط، وتتغير كل عام. للحصول على الحد الأدنى الرسمي الدقيق للعام الحالي، راجع بوابة تنسيق القبول بالجامعات المصرية التابعة لوزارة التعليم العالي.</div>
+            </div>
+        </div>
+
+        <!-- الجامعات -->
+        <div class="detail-section university-selector">
+            <div class="section-eyebrow">أين تدرس</div>
+            <h2 class="section-title">🏛️ الجامعات المصرية التي تضم كلية علاج طبيعي</h2>
+            <div class="section-content">
+                <p>على عكس كليتي العلوم والتمريض، لا تزال كلية العلاج الطبيعي غير متاحة في كل الجامعات الحكومية. القائمة التالية تفصل الكليات الحكومية والخاصة/الأهلية المعروفة، مع روابط مواقعها الرسمية حيثما توفرت.</p>
+                <div class="search-bar">
+                    <input type="text" class="search-input" id="universitySearch" placeholder="🔍 ابحث عن جامعة..." onkeyup="searchUniversities()">
+                </div>
+                <div class="custom-select">
+                    <button class="select-button" onclick="toggleUniversityList()">
+                        <span>اختر جامعة لعرض تفاصيلها</span><span>▼</span>
+                    </button>
+                    <div class="options-list" id="universityOptions"></div>
+                </div>
+                <div class="university-detail" id="universityDetail"></div>
+            </div>
+        </div>
+
+        <!-- فرص العمل -->
+        <div class="detail-section">
+            <div class="section-eyebrow">بعد التخرج</div>
+            <h2 class="section-title">💼 فرص العمل بعد التخرج</h2>
+            <div class="section-content">
+                <p>يتمتع خريجو العلاج الطبيعي بفرص عمل متنوعة نظرًا لاتساع دور التخصص في المنظومة الصحية:</p>
+                <ul>
+                    <li><strong>المستشفيات الجامعية والحكومية:</strong> وحدات التأهيل الطبي والعلاج الطبيعي بالمستشفيات الكبرى.</li>
+                    <li><strong>مراكز التأهيل والعيادات الخاصة:</strong> فرص واسعة في القطاع الخاص المتنامي لخدمات إعادة التأهيل.</li>
+                    <li><strong>الطب الرياضي:</strong> العمل مع الأندية والمنتخبات الرياضية في الوقاية من الإصابات وإعادة التأهيل.</li>
+                    <li><strong>العمل بالخارج:</strong> خاصة في دول الخليج العربي، بعد استيفاء متطلبات الترخيص والمعادلة.</li>
+                    <li><strong>التدريس والبحث العلمي:</strong> بعد استكمال الدراسات العليا (ماجستير ودكتوراه).</li>
+                    <li><strong>القطاع التأميني والتأهيلي:</strong> مراكز رعاية كبار السن وذوي الإعاقة والاحتياجات الخاصة.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- النقابة -->
+        <div class="detail-section">
+            <div class="section-eyebrow">الجهة المهنية الناظمة</div>
+            <h2 class="section-title">🏥 النقابة العامة للعلاج الطبيعي المصرية</h2>
+            <div class="section-content">
+                <div class="info-grid">
+                    <div class="info-card">
+                        <div class="info-title">📜 التأسيس</div>
+                        <div class="info-content">أُنشئت النقابة بموجب القانون رقم 209 لسنة 1994، بينما ينظم القانون رقم 3 لسنة 1985 أسس مزاولة المهنة نفسها.</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-title">🎯 من أهداف النقابة</div>
+                        <div class="info-content">رفع مستوى مهنة العلاج الطبيعي وتطويرها، والمشاركة في وضع السياسات التعليمية للتخصص، وتنظيم العلاقة المهنية بين الأعضاء.</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-title">🌐 الموقع الرسمي</div>
+                        <div class="info-content"><a href="https://gpts-egypt.org" target="_blank" style="color:#fff; text-decoration:underline;">gpts-egypt.org</a></div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-title">🪪 شرط العضوية</div>
+                        <div class="info-content">يشترط القانون أن يكون العضو مصري الجنسية وحاصلًا على المؤهل العلمي المنصوص عليه، مع جداول خاصة لغير المصريين وفق شرط المعاملة بالمثل.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="buttons-container">
+            <button class="sci-button" onclick="window.open('https://tansik.egypt.gov.eg','_blank')">🎯 بوابة تنسيق القبول بالجامعات</button>
+            <button class="sci-button" onclick="window.open('https://gpts-egypt.org','_blank')">🏥 نقابة العلاج الطبيعي المصرية</button>
+        </div>
+
+    </div>
+</div>
+
+<footer class="credit">هذا الدليل يهدف لتقديم معلومات عامة موثوقة اعتمادًا على المواقع الرسمية للجامعات والنقابة والنصوص القانونية المنشورة؛ يُرجى التحقق من الأرقام الدقيقة (كالمصاريف والحدود الدنيا) من المصدر الرسمي كل عام قبل اتخاذ قرار التقديم.</footer>
+
+<script>
+    const ptFaculties = {
+        'cairo': { name:"جامعة القاهرة", loc:"الجيزة", type:"gov", note:"الكلية الأم للعلاج الطبيعي في مصر؛ بدأت كمعهد عالٍ عام 1962 وتحولت لكلية بالقرار الجمهوري 20 لسنة 1992.", site:"pt.cu.edu.eg" },
+        'kafrelsheikh': { name:"جامعة كفر الشيخ", loc:"كفر الشيخ", type:"gov", note:"إحدى الكليات الحكومية الست الأصلية، وسجّلت أعلى حد أدنى للقبول بتنسيق 2022 (374 درجة).", site:"kfs.edu.eg/pt" },
+        'beni-suef': { name:"جامعة بني سويف", loc:"بني سويف", type:"gov", note:"إحدى الكليات الحكومية الست الأصلية، بأقسام تشمل الباطنة والعظام والأعصاب والمرأة وصحة الطفل.", site:"bsu.edu.eg" },
+        'benha': { name:"جامعة بنها", loc:"بنها", type:"gov", note:"إحدى الكليات الحكومية الست الأصلية بمحافظة القليوبية.", site:null },
+        'suez': { name:"جامعة السويس", loc:"السويس", type:"gov", note:"إحدى الكليات الحكومية الست الأصلية بمحافظة السويس.", site:null },
+        'south-valley': { name:"جامعة جنوب الوادي", loc:"قنا", type:"gov", note:"إحدى الكليات الحكومية الست الأصلية بصعيد مصر.", site:null },
+        'port-said': { name:"جامعة بورسعيد", loc:"بورسعيد", type:"gov-new", note:"من الإضافات الحديثة نسبيًا لقائمة كليات العلاج الطبيعي الحكومية.", site:"pt.psu.edu.eg" },
+        'zagazig': { name:"جامعة الزقازيق", loc:"الزقازيق", type:"gov-new", note:"من الإضافات الحديثة نسبيًا لقائمة كليات العلاج الطبيعي الحكومية.", site:null },
+        'o6u': { name:"جامعة 6 أكتوبر", loc:"السادس من أكتوبر", type:"priv", note:"من أقدم الجامعات الخاصة التي تضم كلية علاج طبيعي معتمدة.", site:"o6u.edu.eg" },
+        'must': { name:"جامعة مصر للعلوم والتكنولوجيا (MUST)", loc:"السادس من أكتوبر", type:"priv", note:"جامعة خاصة تضم كلية علاج طبيعي ضمن كلياتها الطبية.", site:"must.edu.eg" },
+        'sinai': { name:"جامعة سيناء", loc:"العريش / القنطرة", type:"priv", note:"جامعة خاصة بفروع متعددة تضم كلية علاج طبيعي.", site:null },
+        'ahram-canadian': { name:"جامعة الأهرام الكندية", loc:"السادس من أكتوبر", type:"priv", note:"جامعة خاصة تضم كلية علاج طبيعي معتمدة.", site:null },
+        'delta': { name:"جامعة الدلتا للعلوم والتكنولوجيا", loc:"المنصورة الجديدة", type:"priv", note:"جامعة خاصة حديثة تضم كلية علاج طبيعي.", site:null },
+        'heliopolis': { name:"جامعة هليوبوليس", loc:"القاهرة", type:"priv", note:"جامعة أهلية غير هادفة للربح تضم كلية علاج طبيعي.", site:null },
+        'horus': { name:"جامعة حورس", loc:"دمياط الجديدة", type:"priv", note:"جامعة خاصة تضم كلية علاج طبيعي.", site:null },
+        'badr': { name:"جامعة بدر", loc:"القاهرة / أسيوط", type:"priv", note:"جامعة خاصة بفروع متعددة تضم كلية علاج طبيعي.", site:null },
+        'pharos': { name:"جامعة فاروس", loc:"الإسكندرية", type:"priv", note:"جامعة خاصة تضم كلية علاج طبيعي.", site:null },
+        'nahda': { name:"جامعة النهضة", loc:"بني سويف", type:"priv", note:"من الجامعات الخاصة ذات المصروفات الأقل نسبيًا للوافدين مقارنة بجامعات خاصة أخرى.", site:null },
+    };
+
+    function populateUniversityList() {
+        const el = document.getElementById('universityOptions');
+        let html = '<div class="option-category">الجامعات الحكومية</div>';
+        Object.keys(ptFaculties).filter(k => ptFaculties[k].type.startsWith('gov')).forEach(id => {
+            const u = ptFaculties[id];
+            html += `<div class="option-item" onclick="showUniversityDetail('${id}')"><span>${u.name}</span>${u.type==='gov-new' ? '<span class="mini-badge">حديثة</span>' : ''}</div>`;
+        });
+        html += '<div class="option-category">الجامعات الخاصة والأهلية (نماذج)</div>';
+        Object.keys(ptFaculties).filter(k => ptFaculties[k].type === 'priv').forEach(id => {
+            html += `<div class="option-item" onclick="showUniversityDetail('${id}')"><span>${ptFaculties[id].name}</span></div>`;
+        });
+        el.innerHTML = html;
+    }
+
+    function showUniversityDetail(id) {
+        const uni = ptFaculties[id];
+        if (!uni) return;
+        const detailDiv = document.getElementById('universityDetail');
+        const typeBadge = uni.type === 'priv' ? '<span class="badge priv">خاصة/أهلية</span>' : '<span class="badge gov">حكومية</span>';
+        const newBadge = uni.type === 'gov-new' ? '<span class="badge new">إضافة حديثة</span>' : '';
+        detailDiv.innerHTML = `
+            <h3 class="university-name">كلية العلاج الطبيعي - ${uni.name}</h3>
+            <div class="badge-row">
+                ${typeBadge} ${newBadge}
+                <span class="badge loc">📍 ${uni.loc}</span>
+            </div>
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="info-title">ℹ️ عن الكلية</div>
+                    <div class="info-content">${uni.note}</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-title">🌐 الموقع الرسمي</div>
+                    <div class="info-content">${uni.site ? `<a href="https://${uni.site}" target="_blank" style="color:#fff;text-decoration:underline;">${uni.site}</a>` : 'يُرجى مراجعة بوابة الجامعة الرئيسية للتواصل مع الكلية.'}</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-title">📈 الحد الأدنى للقبول</div>
+                    <div class="info-content">${uni.type === 'priv' ? 'أقل نسبيًا من الحكومية، ويُعلن كل عام حسب الجامعة.' : 'من أعلى الحدود بين الكليات الصحية الحكومية؛ يُعلن سنويًا عبر بوابة التنسيق.'}</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-title">💰 الرسوم الدراسية</div>
+                    <div class="info-content">${uni.type === 'priv' ? 'رسوم سنوية أعلى من الحكومية، تُحدَّد وتُعلن من الجامعة نفسها وتختلف كل عام.' : 'رسوم رمزية للنظام العادي حسب لائحة الجامعة، تُحدَّد رسميًا كل عام دراسي.'}</div>
+                </div>
+            </div>
+            <div style="text-align:center; margin-top:26px;">
+                <button class="sci-button" onclick="window.open('https://tansik.egypt.gov.eg','_blank')">🎯 تنسيق القبول لهذا العام</button>
+            </div>
+        `;
+        detailDiv.classList.add('active');
+        document.getElementById('universityOptions').classList.remove('active');
+    }
+
+    function toggleUniversityList() { document.getElementById('universityOptions').classList.toggle('active'); }
+
+    document.addEventListener('click', function(e) {
+        const optionsList = document.getElementById('universityOptions');
+        const selectButton = document.querySelector('.select-button');
+        if (optionsList && selectButton && !optionsList.contains(e.target) && !selectButton.contains(e.target)) {
+            optionsList.classList.remove('active');
+        }
+    });
+
+    function searchUniversities() {
+        const term = document.getElementById('universitySearch').value.trim();
+        document.querySelectorAll('.option-item').forEach(item => {
+            item.style.display = item.textContent.includes(term) ? 'flex' : 'none';
+        });
+        document.getElementById('universityOptions').classList.add('active');
+    }
+
+    function goBack() { history.back(); }
+
+    function toggleTheme() {
+        document.body.classList.toggle('dark-mode');
+        const btn = document.getElementById('themeToggle');
+        btn.textContent = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
+        localStorage.setItem('ptTheme', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        if (localStorage.getItem('ptTheme') === 'dark') {
+            document.body.classList.add('dark-mode');
+            document.getElementById('themeToggle').textContent = '☀️';
+        }
+        populateUniversityList();
+        showUniversityDetail('cairo');
+    });
+</script>
+    <script src="faculty-videos.js"></script>
+</body>
+</html>

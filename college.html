@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معلومات الكلية - College Information</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 25%, #16213e 50%, #0f3460 75%, #533483 100%);
+            color: #e0e0e0;
+        }
+        
+        .college-header {
+            background: rgba(20, 20, 30, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 2rem 0;
+            margin-bottom: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(102, 126, 234, 0.3);
+            animation: slideInFromTop 1s ease-out;
+            border: 1px solid rgba(102, 126, 234, 0.2);
+        }
+        
+        @keyframes slideInFromTop {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .college-info {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .college-icon {
+            font-size: 4rem;
+            color: #667eea;
+            animation: iconBounce 2s ease-in-out infinite;
+            filter: drop-shadow(0 0 15px rgba(102, 126, 234, 0.8));
+        }
+        
+        @keyframes iconBounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .college-details h2 {
+            font-size: 2.5rem;
+            color: #e0e0e0;
+            margin-bottom: 0.5rem;
+            animation: textGlow 2s ease-in-out infinite alternate;
+            text-shadow: 0 0 20px rgba(102, 126, 234, 0.8);
+        }
+        
+        @keyframes textGlow {
+            from { text-shadow: 0 0 5px rgba(102, 126, 234, 0.3); }
+            to { text-shadow: 0 0 20px rgba(102, 126, 234, 0.6); }
+        }
+        
+        .college-details .english-name {
+            font-size: 1.5rem;
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+        
+        .college-details .description {
+            color: #b0b0b0;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+        
+        .back-button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Cairo', sans-serif;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .back-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+        
+        .back-button:hover::before {
+            left: 100%;
+        }
+        
+        .back-button:hover {
+            background: #5a6fd8;
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.6);
+        }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+            animation: fadeInUp 1s ease-out 0.5s both;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .video-section {
+            background: rgba(20, 20, 30, 0.95);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(102, 126, 234, 0.2);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(102, 126, 234, 0.2);
+        }
+        
+        .video-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(102, 126, 234, 0.4);
+        }
+        
+        .video-section h3 {
+            font-size: 1.8rem;
+            color: #e0e0e0;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            position: relative;
+        }
+        
+        .video-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 2px;
+        }
+        
+        .video-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .video-container:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 15px;
+        }
+        
+        .universities-section {
+            background: rgba(20, 20, 30, 0.95);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(102, 126, 234, 0.2);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(102, 126, 234, 0.2);
+        }
+        
+        .universities-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(102, 126, 234, 0.4);
+        }
+        
+        .universities-section h3 {
+            font-size: 1.8rem;
+            color: #e0e0e0;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            position: relative;
+        }
+        
+        .universities-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 2px;
+        }
+        
+        .search-universities {
+            margin-bottom: 1.5rem;
+        }
+        
+        .search-universities input {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 2px solid rgba(102, 126, 234, 0.3);
+            border-radius: 25px;
+            font-size: 1rem;
+            font-family: 'Cairo', sans-serif;
+            transition: all 0.3s ease;
+            background: rgba(30, 30, 40, 0.9);
+            color: #e0e0e0;
+            backdrop-filter: blur(10px);
+        }
+        
+        .search-universities input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .search-universities input::placeholder {
+            color: #888;
+        }
+        
+        .universities-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .university-item {
+            background: rgba(30, 30, 40, 0.9);
+            border: 2px solid rgba(102, 126, 234, 0.2);
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .university-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.1), transparent);
+            transition: left 0.5s;
+        }
+        
+        .university-item:hover::before {
+            left: 100%;
+        }
+        
+        .university-item:hover {
+            border-color: #667eea;
+            background: rgba(40, 40, 50, 0.95);
+            transform: translateX(-5px) scale(1.02);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.2);
+        }
+        
+        .university-item:active {
+            transform: translateX(-3px) scale(1.01);
+        }
+        
+        .university-item h4 {
+            color: #e0e0e0;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+            transition: color 0.3s ease;
+        }
+        
+        .university-item:hover h4 {
+            color: #667eea;
+        }
+        
+        .university-item p {
+            color: #b0b0b0;
+            font-size: 0.9rem;
+            margin: 0;
+            transition: color 0.3s ease;
+        }
+        
+        .university-item:hover p {
+            color: #d0d0d0;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            animation: slideInFromLeft 1s ease-out 0.3s both;
+        }
+        
+        @keyframes slideInFromLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .stat-card {
+            background: rgba(20, 20, 30, 0.95);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(102, 126, 234, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(102, 126, 234, 0.2);
+        }
+        
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.1), transparent);
+            transition: left 0.5s;
+        }
+        
+        .stat-card:hover::before {
+            left: 100%;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(102, 126, 234, 0.4);
+        }
+        
+        .stat-card .number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+            transition: all 0.3s ease;
+            text-shadow: 0 0 10px rgba(102, 126, 234, 0.5);
+        }
+        
+        .stat-card:hover .number {
+            color: #764ba2;
+            transform: scale(1.1);
+        }
+        
+        .stat-card .label {
+            color: #b0b0b0;
+            font-size: 1rem;
+            transition: color 0.3s ease;
+        }
+        
+        .stat-card:hover .label {
+            color: #e0e0e0;
+        }
+        
+        /* Animated Counter */
+        .counter-animation {
+            animation: countUp 2s ease-out;
+        }
+        
+        @keyframes countUp {
+            from {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        /* Loading Animation */
+        .loading-universities {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+        
+        .loading-spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(102, 126, 234, 0.3);
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            filter: drop-shadow(0 0 15px rgba(102, 126, 234, 0.5));
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Filter Tags */
+        .filter-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .filter-tag {
+            background: #667eea;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            user-select: none;
+            box-shadow: 0 2px 10px rgba(102, 126, 234, 0.3);
+        }
+        
+        .filter-tag:hover {
+            background: #5a6fd8;
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .filter-tag.active {
+            background: #764ba2;
+            transform: scale(1.1);
+            box-shadow: 0 5px 20px rgba(118, 75, 162, 0.5);
+        }
+        
+        @media (max-width: 768px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .college-info {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .college-details h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <button class="back-button" onclick="goBack()">
+            <i class="fas fa-arrow-right"></i>
+            العودة للصفحة الرئيسية
+        </button>
+        
+        <div class="college-header">
+            <div class="college-info">
+                <div class="college-icon" id="collegeIcon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="college-details">
+                    <h2 id="collegeName">كلية الطب</h2>
+                    <p class="english-name" id="collegeEnglishName">Faculty of Medicine</p>
+                    <p class="description" id="collegeDescription">تختص بدراسة الطب البشري والعلوم الطبية</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="number" id="universitiesCount">25</div>
+                <div class="label">جامعة تحتوي على هذه الكلية</div>
+            </div>
+            <div class="stat-card">
+                <div class="number" id="studentsCount">120,000+</div>
+                <div class="label">إجمالي الطلاب</div>
+            </div>
+        </div>
+        
+        <div class="content-grid">
+            <div class="video-section">
+                <h3>فيديو تعريفي بالكلية</h3>
+                <div class="video-container">
+                    <iframe id="collegeVideo"
+                            src="about:blank"
+                            title="College Introduction Video"
+                            loading="lazy"
+                            referrerpolicy="strict-origin-when-cross-origin"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+            
+            <div class="universities-section">
+                <h3>الجامعات التي تحتوي على هذه الكلية</h3>
+                
+                <div class="search-universities">
+                    <input type="text" id="universitySearch" placeholder="ابحث في الجامعات...">
+                </div>
+                
+                <div class="filter-tags" id="filterTags">
+                    <!-- Filter tags will be added here -->
+                </div>
+                
+                <div class="universities-list" id="universitiesList">
+                    <!-- Universities will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Comprehensive universities data for all colleges including private universities
+        const universitiesData = {
+            1: [ // Medicine
+                { name: "جامعة القاهرة", location: "القاهرة", established: "1908", type: "حكومية" },
+                { name: "جامعة عين شمس", location: "القاهرة", established: "1950", type: "حكومية" },
+                { name: "جامعة الإسكندرية", location: "الإسكندرية", established: "1942", type: "حكومية" },
+                { name: "جامعة أسيوط", location: "أسيوط", established: "1957", type: "حكومية" },
+                { name: "جامعة المنصورة", location: "المنصورة", established: "1972", type: "حكومية" },
+                { name: "جامعة الزقازيق", location: "الزقازيق", established: "1974", type: "حكومية" },
+                { name: "جامعة طنطا", location: "طنطا", established: "1972", type: "حكومية" },
+                { name: "جامعة بنها", location: "بنها", established: "1976", type: "حكومية" },
+                { name: "جامعة بني سويف", location: "بني سويف", established: "1976", type: "حكومية" },
+                { name: "جامعة الفيوم", location: "الفيوم", established: "1975", type: "حكومية" },
+                { name: "جامعة المنيا", location: "المنيا", established: "1976", type: "حكومية" },
+                { name: "جامعة جنوب الوادي", location: "قنا", established: "1995", type: "حكومية" },
+                { name: "جامعة سوهاج", location: "سوهاج", established: "1975", type: "حكومية" },
+                { name: "جامعة أسوان", location: "أسوان", established: "2012", type: "حكومية" },
+                { name: "جامعة الأزهر", location: "القاهرة", established: "1961", type: "أزهرية" },
+                { name: "جامعة حلوان", location: "حلوان", established: "1975", type: "حكومية" },
+                { name: "جامعة 6 أكتوبر", location: "6 أكتوبر", established: "1996", type: "خاصة" },
+                { name: "جامعة مصر للعلوم والتكنولوجيا", location: "6 أكتوبر", established: "1996", type: "خاصة" },
+                { name: "جامعة المستقبل", location: "6 أكتوبر", established: "2006", type: "خاصة" },
+                { name: "جامعة النيل", location: "6 أكتوبر", established: "2006", type: "خاصة" },
+                { name: "جامعة بدر", location: "بدر", established: "2014", type: "خاصة" },
+                { name: "جامعة الجلالة", location: "العين السخنة", established: "2020", type: "خاصة" },
+                { name: "جامعة الملك سلمان الدولية", location: "الطور", established: "2020", type: "خاصة" },
+                { name: "جامعة العلمين الدولية", location: "العلمين", established: "2020", type: "خاصة" },
+                { name: "جامعة المنصورة الجديدة", location: "المنصورة الجديدة", established: "2017", type: "خاصة" },
+                { name: "جامعة سيناء", location: "العريش", established: "2016", type: "حكومية" }
+            ],
+            2: [ // Dentistry
+                { name: "جامعة القاهرة", location: "القاهرة", established: "1908", type: "حكومية" },
+                { name: "جامعة عين شمس", location: "القاهرة", established: "1950", type: "حكومية" },
+                { name: "جامعة الإسكندرية", location: "الإسكندرية", established: "1942", type: "حكومية" },
+                { name: "جامعة أسيوط", location: "أسيوط", established: "1957", type: "حكومية" },
+                { name: "جامعة المنصورة", location: "المنصورة", established: "1972", type: "حكومية" },
+                { name: "جامعة الزقازيق", location: "الزقازيق", established: "1974", type: "حكومية" },
+                { name: "جامعة طنطا", location: "طنطا", established: "1972", type: "حكومية" },
+                { name: "جامعة بنها", location: "بنها", established: "1976", type: "حكومية" },
+                { name: "جامعة بني سويف", location: "بني سويف", established: "1976", type: "حكومية" },
+                { name: "جامعة الفيوم", location: "الفيوم", established: "1975", type: "حكومية" },
+                { name: "جامعة المنيا", location: "المنيا", established: "1976", type: "حكومية" },
+                { name: "جامعة جنوب الوادي", location: "قنا", established: "1995", type: "حكومية" },
+                { name: "جامعة سوهاج", location: "سوهاج", established: "1975", type: "حكومية" },
+                { name: "جامعة أسوان", location: "أسوان", established: "2012", type: "حكومية" },
+                { name: "جامعة الأزهر", location: "القاهرة", established: "1961", type: "أزهرية" },
+                { name: "جامعة حلوان", location: "حلوان", established: "1975", type: "حكومية" },
+                { name: "جامعة 6 أكتوبر", location: "6 أكتوبر", established: "1996", type: "خاصة" },
+                { name: "جامعة مصر للعلوم والتكنولوجيا", location: "6 أكتوبر", established: "1996", type: "خاصة" },
+                { name: "جامعة المستقبل", location: "6 أكتوبر", established: "2006", type: "خاصة" },
+                { name: "جامعة النيل", location: "6 أكتوبر", established: "2006", type: "خاصة" },
+                { name: "جامعة بدر", location: "بدر", established: "2014", type: "خاصة" },
+                { name: "جامعة الجلالة", location: "العين السخنة", established: "2020", type: "خاصة" }
+            ],
+            6: [ // Computer Science
+                { name: "جامعة القاهرة", location: "القاهرة", established: "1908", type: "حكومية" },
+                { name: "جامعة عين شمس", location: "القاهرة", established: "1950", type: "حكومية" },
+                { name: "جامعة الإسكندرية", location: "الإسكندرية", established: "1942", type: "حكومية" },
+                { name: "جامعة أسيوط", location: "أسيوط", established: "1957", type: "حكومية" },
+                { name: "جامعة المنصورة", location: "المنصورة", established: "1972", type: "حكومية" },
+                { name: "جامعة الزقازيق", location: "الزقازيق", established: "1974", type: "حكومية" },
+                { name: "جامعة طنطا", location: "طنطا", established: "1972", type: "حكومية" },
+                { name: "جامعة بنها", location: "بنها", established: "1976", type: "حكومية" },
+                { name: "جامعة بني سويف", location: "بني سويف", established: "1976", type: "حكومية" },
+                { name: "جامعة الفيوم", location: "الفيوم", established: "1975", type: "حكومية" },
+                { name: "جامعة المنيا", location: "المنيا", established: "1976", type: "حكومية" },
+                { name: "جامعة جنوب الوادي", location: "قنا", established: "1995", type: "حكومية" },
+                { name: "جامعة سوهاج", location: "سوهاج", established: "1975", type: "حكومية" },
+                { name: "جامعة أسوان", location: "أسوان", established: "2012", type: "حكومية" },
+                { name: "جامعة الأزهر", location: "القاهرة", established: "1961", type: "أزهرية" },
+                { name: "جامعة حلوان", location: "حلوان", established: "1975", type: "حكومية" },
+                { name: "جامعة 6 أكتوبر", location: "6 أكتوبر", established: "1996", type: "خاصة" },
+                { name: "جامعة مصر للعلوم والتكنولوجيا", location: "6 أكتوبر", established: "1996", type: "خاصة" },
+                { name: "جامعة المستقبل", location: "6 أكتوبر", established: "2006", type: "خاصة" },
+                { name: "جامعة النيل", location: "6 أكتوبر", established: "2006", type: "خاصة" },
+                { name: "جامعة بدر", location: "بدر", established: "2014", type: "خاصة" },
+                { name: "جامعة الجلالة", location: "العين السخنة", established: "2020", type: "خاصة" },
+                { name: "جامعة الملك سلمان الدولية", location: "الطور", established: "2020", type: "خاصة" },
+                { name: "جامعة العلمين الدولية", location: "العلمين", established: "2020", type: "خاصة" },
+                { name: "جامعة المنصورة الجديدة", location: "المنصورة الجديدة", established: "2017", type: "خاصة" },
+                { name: "جامعة سيناء", location: "العريش", established: "2016", type: "حكومية" },
+                { name: "جامعة دمنهور", location: "دمنهور", established: "2010", type: "حكومية" },
+                { name: "جامعة كفر الشيخ", location: "كفر الشيخ", established: "2006", type: "حكومية" },
+                { name: "جامعة دمياط", location: "دمياط", established: "2012", type: "حكومية" },
+                { name: "جامعة بورسعيد", location: "بورسعيد", established: "2010", type: "حكومية" },
+                { name: "جامعة السويس", location: "السويس", established: "2012", type: "حكومية" },
+                { name: "جامعة قناة السويس", location: "الإسماعيلية", established: "1976", type: "حكومية" },
+                { name: "جامعة العريش", location: "العريش", established: "2016", type: "حكومية" },
+                { name: "جامعة الوادي الجديد", location: "الخارجة", established: "2018", type: "حكومية" },
+                { name: "جامعة مطروح", location: "مرسى مطروح", established: "2018", type: "حكومية" },
+                { name: "جامعة شمال سيناء", location: "العريش", established: "2016", type: "حكومية" },
+                { name: "جامعة جنوب سيناء", location: "الطور", established: "2016", type: "حكومية" }
+            ],
+            3: [ // Engineering
+                { name: "جامعة القاهرة", location: "القاهرة", established: "1908", type: "حكومية" },
+                { name: "جامعة عين شمس", location: "القاهرة", established: "1950", type: "حكومية" },
+                { name: "جامعة الإسكندرية", location: "الإسكندرية", established: "1942", type: "حكومية" },
+                { name: "جامعة أسيوط", location: "أسيوط", established: "1957", type: "حكومية" },
+                { name: "جامعة المنصورة", location: "المنصورة", established: "1972", type: "حكومية" },
+                { name: "جامعة الزقازيق", location: "الزقازيق", established: "1974", type: "حكومية" },
+                { name: "جامعة طنطا", location: "طنطا", established: "1972", type: "حكومية" },
+                { name: "جامعة بنها", location: "بنها", established: "1976", type: "حكومية" },
+                { name: "جامعة بني سويف", location: "بني سويف", established: "1976", type: "حكومية" },
+                { name: "جامعة الفيوم", location: "الفيوم", established: "1975", type: "حكومية" },
+                { name: "جامعة المنيا", location: "المنيا", established: "1976", type: "حكومية" },
+                { name: "جامعة جنوب الوادي", location: "قنا", established: "1995", type: "حكومية" },
+                { name: "جامعة سوهاج", location: "سوهاج", established: "1975", type: "حكومية" },
+                { name: "جامعة أسوان", location: "أسوان", established: "2012", type: "حكومية" },
+                { name: "جامعة الأزهر", location: "القاهرة", established: "1961", type: "أزهرية" },
+                { name: "جامعة حلوان", location: "حلوان", established: "1975", type: "حكومية" },
+                { name: "جامعة 6 أكتوبر", location: "6 أكتوبر", established: "1996", type: "خاصة" },
+                { name: "جامعة مصر للعلوم والتكنولوجيا", location: "6 أكتوبر", established: "1996", type: "خاصة" },
+                { name: "جامعة المستقبل", location: "6 أكتوبر", established: "2006", type: "خاصة" },
+                { name: "جامعة النيل", location: "6 أكتوبر", established: "2006", type: "خاصة" },
+                { name: "جامعة بدر", location: "بدر", established: "2014", type: "خاصة" },
+                { name: "جامعة الجلالة", location: "العين السخنة", established: "2020", type: "خاصة" },
+                { name: "جامعة الملك سلمان الدولية", location: "الطور", established: "2020", type: "خاصة" },
+                { name: "جامعة العلمين الدولية", location: "العلمين", established: "2020", type: "خاصة" },
+                { name: "جامعة المنصورة الجديدة", location: "المنصورة الجديدة", established: "2017", type: "خاصة" },
+                { name: "جامعة سيناء", location: "العريش", established: "2016", type: "حكومية" },
+                { name: "جامعة دمنهور", location: "دمنهور", established: "2010", type: "حكومية" },
+                { name: "جامعة كفر الشيخ", location: "كفر الشيخ", established: "2006", type: "حكومية" },
+                { name: "جامعة دمياط", location: "دمياط", established: "2012", type: "حكومية" },
+                { name: "جامعة بورسعيد", location: "بورسعيد", established: "2010", type: "حكومية" },
+                { name: "جامعة السويس", location: "السويس", established: "2012", type: "حكومية" },
+                { name: "جامعة قناة السويس", location: "الإسماعيلية", established: "1976", type: "حكومية" },
+                { name: "جامعة العريش", location: "العريش", established: "2016", type: "حكومية" },
+                { name: "جامعة الوادي الجديد", location: "الخارجة", established: "2018", type: "حكومية" },
+                { name: "جامعة مطروح", location: "مرسى مطروح", established: "2018", type: "حكومية" },
+                { name: "جامعة شمال سيناء", location: "العريش", established: "2016", type: "حكومية" },
+                { name: "جامعة جنوب سيناء", location: "الطور", established: "2016", type: "حكومية" }
+            ],
+            4: [ // Media
+                { name: "جامعة القاهرة", location: "القاهرة", established: "1908", type: "حكومية" },
+                { name: "جامعة عين شمس", location: "القاهرة", established: "1950", type: "حكومية" },
+                { name: "جامعة الإسكندرية", location: "الإسكندرية", established: "1942", type: "حكومية" },
+                { name: "جامعة أسيوط", location: "أسيوط", established: "1957", type: "حكومية" },
+                { name: "جامعة المنصورة", location: "المنصورة", established: "1972", type: "حكومية" },
+                { name: "جامعة الزقازيق", location: "الزقازيق", established: "1974", type: "حكومية" },
+                { name: "جامعة طنطا", location: "طنطا", established: "1972", type: "حكومية" },
+                { name: "جامعة بنها", location: "بنها", established: "1976", type: "حكومية" },
+                { name: "جامعة بني سويف", location: "بني سويف", established: "1976", type: "حكومية" },
+                { name: "جامعة الفيوم", location: "الفيوم", established: "1975", type: "حكومية" },
+                { name: "جامعة المنيا", location: "المنيا", established: "1976", type: "حكومية" },
+                { name: "جامعة جنوب الوادي", location: "قنا", established: "1995", type: "حكومية" },
+                { name: "جامعة سوهاج", location: "سوهاج", established: "1975", type: "حكومية" },
+                { name: "جامعة أسوان", location: "أسوان", established: "2012", type: "حكومية" },
+                { name: "جامعة الأزهر", location: "القاهرة", established: "1961", type: "أزهرية" },
+                { name: "جامعة حلوان", location: "حلوان", established: "1975", type: "حكومية" },
+                { name: "جامعة 6 أكتوبر", location: "6 أكتوبر", established: "1996", type: "خاصة" },
+                { name: "جامعة مصر للعلوم والتكنولوجيا", location: "6 أكتوبر", established: "1996", type: "خاصة" },
+                { name: "جامعة المستقبل", location: "6 أكتوبر", established: "2006", type: "خاصة" },
+                { name: "جامعة النيل", location: "6 أكتوبر", established: "2006", type: "خاصة" },
+                { name: "جامعة بدر", location: "بدر", established: "2014", type: "خاصة" },
+                { name: "جامعة الجلالة", location: "العين السخنة", established: "2020", type: "خاصة" },
+                { name: "جامعة الملك سلمان الدولية", location: "الطور", established: "2020", type: "خاصة" },
+                { name: "جامعة العلمين الدولية", location: "العلمين", established: "2020", type: "خاصة" },
+                { name: "جامعة المنصورة الجديدة", location: "المنصورة الجديدة", established: "2017", type: "خاصة" },
+                { name: "جامعة سيناء", location: "العريش", established: "2016", type: "حكومية" },
+                { name: "جامعة دمنهور", location: "دمنهور", established: "2010", type: "حكومية" },
+                { name: "جامعة كفر الشيخ", location: "كفر الشيخ", established: "2006", type: "حكومية" },
+                { name: "جامعة دمياط", location: "دمياط", established: "2012", type: "حكومية" },
+                { name: "جامعة بورسعيد", location: "بورسعيد", established: "2010", type: "حكومية" },
+                { name: "جامعة السويس", location: "السويس", established: "2012", type: "حكومية" },
+                { name: "جامعة قناة السويس", location: "الإسماعيلية", established: "1976", type: "حكومية" },
+                { name: "جامعة العريش", location: "العريش", established: "2016", type: "حكومية" },
+                { name: "جامعة الوادي الجديد", location: "الخارجة", established: "2018", type: "حكومية" },
+                { name: "جامعة مطروح", location: "مرسى مطروح", established: "2018", type: "حكومية" },
+                { name: "جامعة شمال سيناء", location: "العريش", established: "2016", type: "حكومية" },
+                { name: "جامعة جنوب سيناء", location: "الطور", established: "2016", type: "حكومية" }
+            ],
+            5: [ // Petroleum Engineering
+                { name: "جامعة القاهرة", location: "القاهرة", established: "1908", type: "حكومية" },
+                { name: "جامعة عين شمس", location: "القاهرة", established: "1950", type: "حكومية" },
+                { name: "جامعة الإسكندرية", location: "الإسكندرية", established: "1942", type: "حكومية" },
+                { name: "جامعة أسيوط", location: "أسيوط", established: "1957", type: "حكومية" },
+                { name: "جامعة المنصورة", location: "المنصورة", established: "1972", type: "حكومية" },
+                { name: "جامعة الزقازيق", location: "الزقازيق", established: "1974", type: "حكومية" },
+                { name: "جامعة طنطا", location: "طنطا", established: "1972", type: "حكومية" },
+                { name: "جامعة بنها", location: "بنها", established: "1976", type: "حكومية" },
+                { name: "جامعة بني سويف", location: "بني سويف", established: "1976", type: "حكومية" },
+                { name: "جامعة الفيوم", location: "الفيوم", established: "1975", type: "حكومية" },
+                { name: "جامعة المنيا", location: "المنيا", established: "1976", type: "حكومية" },
+                { name: "جامعة جنوب الوادي", location: "قنا", established: "1995", type: "حكومية" },
+                { name: "جامعة سوهاج", location: "سوهاج", established: "1975", type: "حكومية" },
+                { name: "جامعة أسوان", location: "أسوان", established: "2012", type: "حكومية" },
+                { name: "جامعة الأزهر", location: "القاهرة", established: "1961", type: "أزهرية" },
+                { name: "جامعة حلوان", location: "حلوان", established: "1975", type: "حكومية" },
+                { name: "جامعة 6 أكتوبر", location: "6 أكتوبر", established: "1996", type: "خاصة" },
+                { name: "جامعة مصر للعلوم والتكنولوجيا", location: "6 أكتوبر", established: "1996", type: "خاصة" },
+                { name: "جامعة المستقبل", location: "6 أكتوبر", established: "2006", type: "خاصة" },
+                { name: "جامعة النيل", location: "6 أكتوبر", established: "2006", type: "خاصة" },
+                { name: "جامعة بدر", location: "بدر", established: "2014", type: "خاصة" },
+                { name: "جامعة الجلالة", location: "العين السخنة", established: "2020", type: "خاصة" },
+                { name: "جامعة الملك سلمان الدولية", location: "الطور", established: "2020", type: "خاصة" },
+                { name: "جامعة العلمين الدولية", location: "العلمين", established: "2020", type: "خاصة" },
+                { name: "جامعة المنصورة الجديدة", location: "المنصورة الجديدة", established: "2017", type: "خاصة" },
+                { name: "جامعة سيناء", location: "العريش", established: "2016", type: "حكومية" },
+                { name: "جامعة دمنهور", location: "دمنهور", established: "2010", type: "حكومية" },
+                { name: "جامعة كفر الشيخ", location: "كفر الشيخ", established: "2006", type: "حكومية" },
+                { name: "جامعة دمياط", location: "دمياط", established: "2012", type: "حكومية" },
+                { name: "جامعة بورسعيد", location: "بورسعيد", established: "2010", type: "حكومية" },
+                { name: "جامعة السويس", location: "السويس", established: "2012", type: "حكومية" },
+                { name: "جامعة قناة السويس", location: "الإسماعيلية", established: "1976", type: "حكومية" },
+                { name: "جامعة العريش", location: "العريش", established: "2016", type: "حكومية" },
+                { name: "جامعة الوادي الجديد", location: "الخارجة", established: "2018", type: "حكومية" },
+                { name: "جامعة مطروح", location: "مرسى مطروح", established: "2018", type: "حكومية" },
+                { name: "جامعة شمال سيناء", location: "العريش", established: "2016", type: "حكومية" },
+                { name: "جامعة جنوب سيناء", location: "الطور", established: "2016", type: "حكومية" }
+            ],
+            7: [ // Nursing
+                { name: "جامعة القاهرة", location: "القاهرة", established: "1908", type: "حكومية" },
+                { name: "جامعة عين شمس", location: "القاهرة", established: "1950", type: "حكومية" },
+                { name: "جامعة الإسكندرية", location: "الإسكندرية", established: "1942", type: "حكومية" },
+                { name: "جامعة أسيوط", location: "أسيوط", established: "1957", type: "حكومية" },
+                { name: "جامعة المنصورة", location: "المنصورة", established: "1972", type: "حكومية" },
+                { name: "جامعة الزقازيق", location: "الزقازيق", established: "1974", type: "حكومية" },
+                { name: "جامعة طنطا", location: "طنطا", established: "1972", type: "حكومية" },
+                { name: "جامعة بنها", location: "بنها", established: "1976", type: "حكومية" },
+                { name: "جامعة بني سويف", location: "بني سويف", established: "1976", type: "حكومية" },
+                { name: "جامعة الفيوم", location: "الفيوم", established: "1975", type: "حكومية" },
+                { name: "جامعة المنيا", location: "المنيا", established: "1976", type: "حكومية" },
+                { name: "جامعة جنوب الوادي", location: "قنا", established: "1995", type: "حكومية" },
+                { name: "جامعة سوهاج", location: "سوهاج", established: "1975", type: "حكومية" },
+                { name: "جامعة أسوان", location: "أسوان", established: "2012", type: "حكومية" },
+                { name: "جامعة الأزهر", location: "القاهرة", established: "1961", type: "أزهرية" },
+                { name: "جامعة حلوان", location: "حلوان", established: "1975", type: "حكومية" },
+                { name: "جامعة 6 أكتوبر", location: "6 أكتوبر", established: "1996", type: "خاصة" },
+                { name: "جامعة مصر للعلوم والتكنولوجيا", location: "6 أكتوبر", established: "1996", type: "خاصة" },
+                { name: "جامعة المستقبل", location: "6 أكتوبر", established: "2006", type: "خاصة" },
+                { name: "جامعة النيل", location: "6 أكتوبر", established: "2006", type: "خاصة" },
+                { name: "جامعة بدر", location: "بدر", established: "2014", type: "خاصة" }
+            ],
+            8: [ // Physical Education
+                { name: "جامعة القاهرة", location: "القاهرة", established: "1908", type: "حكومية" },
+                { name: "جامعة عين شمس", location: "القاهرة", established: "1950", type: "حكومية" },
+                { name: "جامعة الإسكندرية", location: "الإسكندرية", established: "1942", type: "حكومية" },
+                { name: "جامعة أسيوط", location: "أسيوط", established: "1957", type: "حكومية" },
+                { name: "جامعة المنصورة", location: "المنصورة", established: "1972", type: "حكومية" },
+                { name: "جامعة الزقازيق", location: "الزقازيق", established: "1974", type: "حكومية" },
+                { name: "جامعة طنطا", location: "طنطا", established: "1972", type: "حكومية" },
+                { name: "جامعة بنها", location: "بنها", established: "1976", type: "حكومية" },
+                { name: "جامعة بني سويف", location: "بني سويف", established: "1976", type: "حكومية" },
+                { name: "جامعة الفيوم", location: "الفيوم", established: "1975", type: "حكومية" },
+                { name: "جامعة المنيا", location: "المنيا", established: "1976", type: "حكومية" },
+                { name: "جامعة جنوب الوادي", location: "قنا", established: "1995", type: "حكومية" },
+                { name: "جامعة سوهاج", location: "سوهاج", established: "1975", type: "حكومية" },
+                { name: "جامعة أسوان", location: "أسوان", established: "2012", type: "حكومية" },
+                { name: "جامعة الأزهر", location: "القاهرة", established: "1961", type: "أزهرية" },
+                { name: "جامعة حلوان", location: "حلوان", established: "1975", type: "حكومية" },
+                { name: "جامعة 6 أكتوبر", location: "6 أكتوبر", established: "1996", type: "خاصة" },
+                { name: "جامعة مصر للعلوم والتكنولوجيا", location: "6 أكتوبر", established: "1996", type: "خاصة" },
+                { name: "جامعة المستقبل", location: "6 أكتوبر", established: "2006", type: "خاصة" },
+                { name: "جامعة النيل", location: "6 أكتوبر", established: "2006", type: "خاصة" },
+                { name: "جامعة بدر", location: "بدر", established: "2014", type: "خاصة" }
+            ],
+            9: [ // Arts
+                { name: "جامعة القاهرة", location: "القاهرة", established: "1908", type: "حكومية" },
+                { name: "جامعة عين شمس", location: "القاهرة", established: "1950", type: "حكومية" },
+                { name: "جامعة الإسكندرية", location: "الإسكندرية", established: "1942", type: "حكومية" },
+                { name: "جامعة أسيوط", location: "أسيوط", established: "1957", type: "حكومية" },
+                { name: "جامعة المنصورة", location: "المنصورة", established: "1972", type: "حكومية" },
+                { name: "جامعة الزقازيق", location: "الزقازيق", established: "1974", type: "حكومية" },
+                { name: "جامعة طنطا", location: "طنطا", established: "1972", type: "حكومية" },
+                { name: "جامعة بنها", location: "بنها", established: "1976", type: "حكومية" },
+                { name: "جامعة بني سويف", location: "بني سويف", established: "1976", type: "حكومية" },
+                { name: "جامعة الفيوم", location: "الفيوم", established: "1975", type: "حكومية" },
+                { name: "جامعة المنيا", location: "المنيا", established: "1976", type: "حكومية" },
+                { name: "جامعة جنوب الوادي", location: "قنا", established: "1995", type: "حكومية" },
+                { name: "جامعة سوهاج", location: "سوهاج", established: "1975", type: "حكومية" },
+                { name: "جامعة أسوان", location: "أسوان", established: "2012", type: "حكومية" },
+                { name: "جامعة الأزهر", location: "القاهرة", established: "1961", type: "أزهرية" },
+                { name: "جامعة حلوان", location: "حلوان", established: "1975", type: "حكومية" },
+                { name: "جامعة 6 أكتوبر", location: "6 أكتوبر", established: "1996", type: "خاصة" },
+                { name: "جامعة مصر للعلوم والتكنولوجيا", location: "6 أكتوبر", established: "1996", type: "خاصة" },
+                { name: "جامعة المستقبل", location: "6 أكتوبر", established: "2006", type: "خاصة" },
+                { name: "جامعة النيل", location: "6 أكتوبر", established: "2006", type: "خاصة" },
+                { name: "جامعة بدر", location: "بدر", established: "2014", type: "خاصة" }
+            ],
+            10: [ // Technological Universities
+                { name: "جامعة القاهرة", location: "القاهرة", established: "1908", type: "حكومية" },
+                { name: "جامعة عين شمس", location: "القاهرة", established: "1950", type: "حكومية" },
+                { name: "جامعة الإسكندرية", location: "الإسكندرية", established: "1942", type: "حكومية" },
+                { name: "جامعة أسيوط", location: "أسيوط", established: "1957", type: "حكومية" },
+                { name: "جامعة المنصورة", location: "المنصورة", established: "1972", type: "حكومية" },
+                { name: "جامعة الزقازيق", location: "الزقازيق", established: "1974", type: "حكومية" },
+                { name: "جامعة طنطا", location: "طنطا", established: "1972", type: "حكومية" },
+                { name: "جامعة بنها", location: "بنها", established: "1976", type: "حكومية" },
+                { name: "جامعة بني سويف", location: "بني سويف", established: "1976", type: "حكومية" },
+                { name: "جامعة الفيوم", location: "الفيوم", established: "1975", type: "حكومية" },
+                { name: "جامعة المنيا", location: "المنيا", established: "1976", type: "حكومية" },
+                { name: "جامعة جنوب الوادي", location: "قنا", established: "1995", type: "حكومية" },
+                { name: "جامعة سوهاج", location: "سوهاج", established: "1975", type: "حكومية" },
+                { name: "جامعة أسوان", location: "أسوان", established: "2012", type: "حكومية" },
+                { name: "جامعة الأزهر", location: "القاهرة", established: "1961", type: "أزهرية" },
+                { name: "جامعة حلوان", location: "حلوان", established: "1975", type: "حكومية" },
+                { name: "جامعة 6 أكتوبر", location: "6 أكتوبر", established: "1996", type: "خاصة" },
+                { name: "جامعة مصر للعلوم والتكنولوجيا", location: "6 أكتوبر", established: "1996", type: "خاصة" },
+                { name: "جامعة المستقبل", location: "6 أكتوبر", established: "2006", type: "خاصة" },
+                { name: "جامعة النيل", location: "6 أكتوبر", established: "2006", type: "خاصة" },
+                { name: "جامعة بدر", location: "بدر", established: "2014", type: "خاصة" }
+            ],
+            11: [ // Al-Alsun
+                { name: "جامعة القاهرة", location: "القاهرة", established: "1908", type: "حكومية" },
+                { name: "جامعة عين شمس", location: "القاهرة", established: "1950", type: "حكومية" },
+                { name: "جامعة الإسكندرية", location: "الإسكندرية", established: "1942", type: "حكومية" },
+                { name: "جامعة أسيوط", location: "أسيوط", established: "1957", type: "حكومية" },
+                { name: "جامعة المنصورة", location: "المنصورة", established: "1972", type: "حكومية" },
+                { name: "جامعة الزقازيق", location: "الزقازيق", established: "1974", type: "حكومية" },
+                { name: "جامعة طنطا", location: "طنطا", established: "1972", type: "حكومية" },
+                { name: "جامعة بنها", location: "بنها", established: "1976", type: "حكومية" },
+                { name: "جامعة بني سويف", location: "بني سويف", established: "1976", type: "حكومية" },
+                { name: "جامعة الفيوم", location: "الفيوم", established: "1975", type: "حكومية" },
+                { name: "جامعة المنيا", location: "المنيا", established: "1976", type: "حكومية" },
+                { name: "جامعة جنوب الوادي", location: "قنا", established: "1995", type: "حكومية" },
+                { name: "جامعة سوهاج", location: "سوهاج", established: "1975", type: "حكومية" },
+                { name: "جامعة أسوان", location: "أسوان", established: "2012", type: "حكومية" },
+                { name: "جامعة الأزهر", location: "القاهرة", established: "1961", type: "أزهرية" },
+                { name: "جامعة حلوان", location: "حلوان", established: "1975", type: "حكومية" },
+                { name: "جامعة 6 أكتوبر", location: "6 أكتوبر", established: "1996", type: "خاصة" },
+                { name: "جامعة مصر للعلوم والتكنولوجيا", location: "6 أكتوبر", established: "1996", type: "خاصة" },
+                { name: "جامعة المستقبل", location: "6 أكتوبر", established: "2006", type: "خاصة" },
+                { name: "جامعة النيل", location: "6 أكتوبر", established: "2006", type: "خاصة" },
+                { name: "جامعة بدر", location: "بدر", established: "2014", type: "خاصة" }
+            ],
+            12: [ // Agriculture
+                { name: "جامعة القاهرة", location: "القاهرة", established: "1908", type: "حكومية" },
+                { name: "جامعة عين شمس", location: "القاهرة", established: "1950", type: "حكومية" },
+                { name: "جامعة الإسكندرية", location: "الإسكندرية", established: "1942", type: "حكومية" },
+                { name: "جامعة أسيوط", location: "أسيوط", established: "1957", type: "حكومية" },
+                { name: "جامعة المنصورة", location: "المنصورة", established: "1972", type: "حكومية" },
+                { name: "جامعة الزقازيق", location: "الزقازيق", established: "1974", type: "حكومية" },
+                { name: "جامعة طنطا", location: "طنطا", established: "1972", type: "حكومية" },
+                { name: "جامعة بنها", location: "بنها", established: "1976", type: "حكومية" },
+                { name: "جامعة بني سويف", location: "بني سويف", established: "1976", type: "حكومية" },
+                { name: "جامعة الفيوم", location: "الفيوم", established: "1975", type: "حكومية" },
+                { name: "جامعة المنيا", location: "المنيا", established: "1976", type: "حكومية" },
+                { name: "جامعة جنوب الوادي", location: "قنا", established: "1995", type: "حكومية" },
+                { name: "جامعة سوهاج", location: "سوهاج", established: "1975", type: "حكومية" },
+                { name: "جامعة أسوان", location: "أسوان", established: "2012", type: "حكومية" },
+                { name: "جامعة الأزهر", location: "القاهرة", established: "1961", type: "أزهرية" },
+                { name: "جامعة حلوان", location: "حلوان", established: "1975", type: "حكومية" },
+                { name: "جامعة 6 أكتوبر", location: "6 أكتوبر", established: "1996", type: "خاصة" },
+                { name: "جامعة مصر للعلوم والتكنولوجيا", location: "6 أكتوبر", established: "1996", type: "خاصة" },
+                { name: "جامعة المستقبل", location: "6 أكتوبر", established: "2006", type: "خاصة" },
+                { name: "جامعة النيل", location: "6 أكتوبر", established: "2006", type: "خاصة" },
+                { name: "جامعة بدر", location: "بدر", established: "2014", type: "خاصة" }
+            ],
+            13: [ // Science
+                { name: "جامعة القاهرة", location: "القاهرة", established: "1908", type: "حكومية" },
+                { name: "جامعة عين شمس", location: "القاهرة", established: "1950", type: "حكومية" },
+                { name: "جامعة الإسكندرية", location: "الإسكندرية", established: "1942", type: "حكومية" },
+                { name: "جامعة أسيوط", location: "أسيوط", established: "1957", type: "حكومية" },
+                { name: "جامعة المنصورة", location: "المنصورة", established: "1972", type: "حكومية" },
+                { name: "جامعة الزقازيق", location: "الزقازيق", established: "1974", type: "حكومية" },
+                { name: "جامعة طنطا", location: "طنطا", established: "1972", type: "حكومية" },
+                { name: "جامعة بنها", location: "بنها", established: "1976", type: "حكومية" },
+                { name: "جامعة بني سويف", location: "بني سويف", established: "1976", type: "حكومية" },
+                { name: "جامعة الفيوم", location: "الفيوم", established: "1975", type: "حكومية" },
+                { name: "جامعة المنيا", location: "المنيا", established: "1976", type: "حكومية" },
+                { name: "جامعة جنوب الوادي", location: "قنا", established: "1995", type: "حكومية" },
+                { name: "جامعة سوهاج", location: "سوهاج", established: "1975", type: "حكومية" },
+                { name: "جامعة أسوان", location: "أسوان", established: "2012", type: "حكومية" },
+                { name: "جامعة الأزهر", location: "القاهرة", established: "1961", type: "أزهرية" },
+                { name: "جامعة حلوان", location: "حلوان", established: "1975", type: "حكومية" },
+                { name: "جامعة 6 أكتوبر", location: "6 أكتوبر", established: "1996", type: "خاصة" },
+                { name: "جامعة مصر للعلوم والتكنولوجيا", location: "6 أكتوبر", established: "1996", type: "خاصة" },
+                { name: "جامعة المستقبل", location: "6 أكتوبر", established: "2006", type: "خاصة" },
+                { name: "جامعة النيل", location: "6 أكتوبر", established: "2006", type: "خاصة" },
+                { name: "جامعة بدر", location: "بدر", established: "2014", type: "خاصة" }
+            ],
+            14: [ // Specific Education
+                { name: "جامعة القاهرة", location: "القاهرة", established: "1908", type: "حكومية" },
+                { name: "جامعة عين شمس", location: "القاهرة", established: "1950", type: "حكومية" },
+                { name: "جامعة الإسكندرية", location: "الإسكندرية", established: "1942", type: "حكومية" },
+                { name: "جامعة أسيوط", location: "أسيوط", established: "1957", type: "حكومية" },
+                { name: "جامعة المنصورة", location: "المنصورة", established: "1972", type: "حكومية" },
+                { name: "جامعة الزقازيق", location: "الزقازيق", established: "1974", type: "حكومية" },
+                { name: "جامعة طنطا", location: "طنطا", established: "1972", type: "حكومية" },
+                { name: "جامعة بنها", location: "بنها", established: "1976", type: "حكومية" },
+                { name: "جامعة بني سويف", location: "بني سويف", established: "1976", type: "حكومية" },
+                { name: "جامعة الفيوم", location: "الفيوم", established: "1975", type: "حكومية" },
+                { name: "جامعة المنيا", location: "المنيا", established: "1976", type: "حكومية" },
+                { name: "جامعة جنوب الوادي", location: "قنا", established: "1995", type: "حكومية" },
+                { name: "جامعة سوهاج", location: "سوهاج", established: "1975", type: "حكومية" },
+                { name: "جامعة أسوان", location: "أسوان", established: "2012", type: "حكومية" },
+                { name: "جامعة الأزهر", location: "القاهرة", established: "1961", type: "أزهرية" },
+                { name: "جامعة حلوان", location: "حلوان", established: "1975", type: "حكومية" },
+                { name: "جامعة 6 أكتوبر", location: "6 أكتوبر", established: "1996", type: "خاصة" },
+                { name: "جامعة مصر للعلوم والتكنولوجيا", location: "6 أكتوبر", established: "1996", type: "خاصة" },
+                { name: "جامعة المستقبل", location: "6 أكتوبر", established: "2006", type: "خاصة" },
+                { name: "جامعة النيل", location: "6 أكتوبر", established: "2006", type: "خاصة" },
+                { name: "جامعة بدر", location: "بدر", established: "2014", type: "خاصة" }
+            ],
+            15: [ // Early Childhood Education
+                { name: "جامعة القاهرة", location: "القاهرة", established: "1908", type: "حكومية" },
+                { name: "جامعة عين شمس", location: "القاهرة", established: "1950", type: "حكومية" },
+                { name: "جامعة الإسكندرية", location: "الإسكندرية", established: "1942", type: "حكومية" },
+                { name: "جامعة أسيوط", location: "أسيوط", established: "1957", type: "حكومية" },
+                { name: "جامعة المنصورة", location: "المنصورة", established: "1972", type: "حكومية" },
+                { name: "جامعة الزقازيق", location: "الزقازيق", established: "1974", type: "حكومية" },
+                { name: "جامعة طنطا", location: "طنطا", established: "1972", type: "حكومية" },
+                { name: "جامعة بنها", location: "بنها", established: "1976", type: "حكومية" },
+                { name: "جامعة بني سويف", location: "بني سويف", established: "1976", type: "حكومية" },
+                { name: "جامعة الفيوم", location: "الفيوم", established: "1975", type: "حكومية" },
+                { name: "جامعة المنيا", location: "المنيا", established: "1976", type: "حكومية" },
+                { name: "جامعة جنوب الوادي", location: "قنا", established: "1995", type: "حكومية" },
+                { name: "جامعة سوهاج", location: "سوهاج", established: "1975", type: "حكومية" },
+                { name: "جامعة أسوان", location: "أسوان", established: "2012", type: "حكومية" },
+                { name: "جامعة الأزهر", location: "القاهرة", established: "1961", type: "أزهرية" },
+                { name: "جامعة حلوان", location: "حلوان", established: "1975", type: "حكومية" },
+                { name: "جامعة 6 أكتوبر", location: "6 أكتوبر", established: "1996", type: "خاصة" },
+                { name: "جامعة مصر للعلوم والتكنولوجيا", location: "6 أكتوبر", established: "1996", type: "خاصة" },
+                { name: "جامعة المستقبل", location: "6 أكتوبر", established: "2006", type: "خاصة" },
+                { name: "جامعة النيل", location: "6 أكتوبر", established: "2006", type: "خاصة" },
+                { name: "جامعة بدر", location: "بدر", established: "2014", type: "خاصة" }
+            ],
+            16: [ // Law
+                { name: "جامعة القاهرة", location: "القاهرة", established: "1908", type: "حكومية" },
+                { name: "جامعة عين شمس", location: "القاهرة", established: "1950", type: "حكومية" },
+                { name: "جامعة الإسكندرية", location: "الإسكندرية", established: "1942", type: "حكومية" },
+                { name: "جامعة أسيوط", location: "أسيوط", established: "1957", type: "حكومية" },
+                { name: "جامعة المنصورة", location: "المنصورة", established: "1972", type: "حكومية" },
+                { name: "جامعة الزقازيق", location: "الزقازيق", established: "1974", type: "حكومية" },
+                { name: "جامعة طنطا", location: "طنطا", established: "1972", type: "حكومية" },
+                { name: "جامعة بنها", location: "بنها", established: "1976", type: "حكومية" },
+                { name: "جامعة بني سويف", location: "بني سويف", established: "1976", type: "حكومية" },
+                { name: "جامعة الفيوم", location: "الفيوم", established: "1975", type: "حكومية" },
+                { name: "جامعة المنيا", location: "المنيا", established: "1976", type: "حكومية" },
+                { name: "جامعة جنوب الوادي", location: "قنا", established: "1995", type: "حكومية" },
+                { name: "جامعة سوهاج", location: "سوهاج", established: "1975", type: "حكومية" },
+                { name: "جامعة أسوان", location: "أسوان", established: "2012", type: "حكومية" },
+                { name: "جامعة الأزهر", location: "القاهرة", established: "1961", type: "أزهرية" },
+                { name: "جامعة حلوان", location: "حلوان", established: "1975", type: "حكومية" },
+                { name: "جامعة 6 أكتوبر", location: "6 أكتوبر", established: "1996", type: "خاصة" },
+                { name: "جامعة مصر للعلوم والتكنولوجيا", location: "6 أكتوبر", established: "1996", type: "خاصة" },
+                { name: "جامعة المستقبل", location: "6 أكتوبر", established: "2006", type: "خاصة" },
+                { name: "جامعة النيل", location: "6 أكتوبر", established: "2006", type: "خاصة" },
+                { name: "جامعة بدر", location: "بدر", established: "2014", type: "خاصة" }
+            ],
+            17: [ // Pharmacy
+                { name: "جامعة القاهرة", location: "القاهرة", established: "1908", type: "حكومية" },
+                { name: "جامعة عين شمس", location: "القاهرة", established: "1950", type: "حكومية" },
+                { name: "جامعة الإسكندرية", location: "الإسكندرية", established: "1942", type: "حكومية" },
+                { name: "جامعة أسيوط", location: "أسيوط", established: "1957", type: "حكومية" },
+                { name: "جامعة المنصورة", location: "المنصورة", established: "1972", type: "حكومية" },
+                { name: "جامعة الزقازيق", location: "الزقازيق", established: "1974", type: "حكومية" },
+                { name: "جامعة طنطا", location: "طنطا", established: "1972", type: "حكومية" },
+                { name: "جامعة بنها", location: "بنها", established: "1976", type: "حكومية" },
+                { name: "جامعة بني سويف", location: "بني سويف", established: "1976", type: "حكومية" },
+                { name: "جامعة الفيوم", location: "الفيوم", established: "1975", type: "حكومية" },
+                { name: "جامعة المنيا", location: "المنيا", established: "1976", type: "حكومية" },
+                { name: "جامعة جنوب الوادي", location: "قنا", established: "1995", type: "حكومية" },
+                { name: "جامعة سوهاج", location: "سوهاج", established: "1975", type: "حكومية" },
+                { name: "جامعة أسوان", location: "أسوان", established: "2012", type: "حكومية" },
+                { name: "جامعة الأزهر", location: "القاهرة", established: "1961", type: "أزهرية" },
+                { name: "جامعة حلوان", location: "حلوان", established: "1975", type: "حكومية" },
+                { name: "جامعة 6 أكتوبر", location: "6 أكتوبر", established: "1996", type: "خاصة" },
+                { name: "جامعة مصر للعلوم والتكنولوجيا", location: "6 أكتوبر", established: "1996", type: "خاصة" },
+                { name: "جامعة المستقبل", location: "6 أكتوبر", established: "2006", type: "خاصة" },
+                { name: "جامعة النيل", location: "6 أكتوبر", established: "2006", type: "خاصة" },
+                { name: "جامعة بدر", location: "بدر", established: "2014", type: "خاصة" }
+            ],
+            18: [ // Physical Therapy
+                { name: "جامعة القاهرة", location: "القاهرة", established: "1908", type: "حكومية" },
+                { name: "جامعة عين شمس", location: "القاهرة", established: "1950", type: "حكومية" },
+                { name: "جامعة الإسكندرية", location: "الإسكندرية", established: "1942", type: "حكومية" },
+                { name: "جامعة أسيوط", location: "أسيوط", established: "1957", type: "حكومية" },
+                { name: "جامعة المنصورة", location: "المنصورة", established: "1972", type: "حكومية" },
+                { name: "جامعة الزقازيق", location: "الزقازيق", established: "1974", type: "حكومية" },
+                { name: "جامعة طنطا", location: "طنطا", established: "1972", type: "حكومية" },
+                { name: "جامعة بنها", location: "بنها", established: "1976", type: "حكومية" },
+                { name: "جامعة بني سويف", location: "بني سويف", established: "1976", type: "حكومية" },
+                { name: "جامعة الفيوم", location: "الفيوم", established: "1975", type: "حكومية" },
+                { name: "جامعة المنيا", location: "المنيا", established: "1976", type: "حكومية" },
+                { name: "جامعة جنوب الوادي", location: "قنا", established: "1995", type: "حكومية" },
+                { name: "جامعة سوهاج", location: "سوهاج", established: "1975", type: "حكومية" },
+                { name: "جامعة أسوان", location: "أسوان", established: "2012", type: "حكومية" },
+                { name: "جامعة الأزهر", location: "القاهرة", established: "1961", type: "أزهرية" },
+                { name: "جامعة حلوان", location: "حلوان", established: "1975", type: "حكومية" },
+                { name: "جامعة 6 أكتوبر", location: "6 أكتوبر", established: "1996", type: "خاصة" },
+                { name: "جامعة مصر للعلوم والتكنولوجيا", location: "6 أكتوبر", established: "1996", type: "خاصة" },
+                { name: "جامعة المستقبل", location: "6 أكتوبر", established: "2006", type: "خاصة" },
+                { name: "جامعة النيل", location: "6 أكتوبر", established: "2006", type: "خاصة" },
+                { name: "جامعة بدر", location: "بدر", established: "2014", type: "خاصة" }
+            ],
+            19: [ // Veterinary Medicine
+                { name: "جامعة القاهرة", location: "القاهرة", established: "1908", type: "حكومية" },
+                { name: "جامعة عين شمس", location: "القاهرة", established: "1950", type: "حكومية" },
+                { name: "جامعة الإسكندرية", location: "الإسكندرية", established: "1942", type: "حكومية" },
+                { name: "جامعة أسيوط", location: "أسيوط", established: "1957", type: "حكومية" },
+                { name: "جامعة المنصورة", location: "المنصورة", established: "1972", type: "حكومية" },
+                { name: "جامعة الزقازيق", location: "الزقازيق", established: "1974", type: "حكومية" },
+                { name: "جامعة طنطا", location: "طنطا", established: "1972", type: "حكومية" },
+                { name: "جامعة بنها", location: "بنها", established: "1976", type: "حكومية" },
+                { name: "جامعة بني سويف", location: "بني سويف", established: "1976", type: "حكومية" },
+                { name: "جامعة الفيوم", location: "الفيوم", established: "1975", type: "حكومية" },
+                { name: "جامعة المنيا", location: "المنيا", established: "1976", type: "حكومية" },
+                { name: "جامعة جنوب الوادي", location: "قنا", established: "1995", type: "حكومية" },
+                { name: "جامعة سوهاج", location: "سوهاج", established: "1975", type: "حكومية" },
+                { name: "جامعة أسوان", location: "أسوان", established: "2012", type: "حكومية" },
+                { name: "جامعة الأزهر", location: "القاهرة", established: "1961", type: "أزهرية" },
+                { name: "جامعة حلوان", location: "حلوان", established: "1975", type: "حكومية" },
+                { name: "جامعة 6 أكتوبر", location: "6 أكتوبر", established: "1996", type: "خاصة" },
+                { name: "جامعة مصر للعلوم والتكنولوجيا", location: "6 أكتوبر", established: "1996", type: "خاصة" },
+                { name: "جامعة المستقبل", location: "6 أكتوبر", established: "2006", type: "خاصة" },
+                { name: "جامعة النيل", location: "6 أكتوبر", established: "2006", type: "خاصة" },
+                { name: "جامعة بدر", location: "بدر", established: "2014", type: "خاصة" }
+            ],
+            20: [ // Tourism and Hotels
+                { name: "جامعة القاهرة", location: "القاهرة", established: "1908", type: "حكومية" },
+                { name: "جامعة عين شمس", location: "القاهرة", established: "1950", type: "حكومية" },
+                { name: "جامعة الإسكندرية", location: "الإسكندرية", established: "1942", type: "حكومية" },
+                { name: "جامعة أسيوط", location: "أسيوط", established: "1957", type: "حكومية" },
+                { name: "جامعة المنصورة", location: "المنصورة", established: "1972", type: "حكومية" },
+                { name: "جامعة الزقازيق", location: "الزقازيق", established: "1974", type: "حكومية" },
+                { name: "جامعة طنطا", location: "طنطا", established: "1972", type: "حكومية" },
+                { name: "جامعة بنها", location: "بنها", established: "1976", type: "حكومية" },
+                { name: "جامعة بني سويف", location: "بني سويف", established: "1976", type: "حكومية" },
+                { name: "جامعة الفيوم", location: "الفيوم", established: "1975", type: "حكومية" },
+                { name: "جامعة المنيا", location: "المنيا", established: "1976", type: "حكومية" },
+                { name: "جامعة جنوب الوادي", location: "قنا", established: "1995", type: "حكومية" },
+                { name: "جامعة سوهاج", location: "سوهاج", established: "1975", type: "حكومية" },
+                { name: "جامعة أسوان", location: "أسوان", established: "2012", type: "حكومية" },
+                { name: "جامعة الأزهر", location: "القاهرة", established: "1961", type: "أزهرية" },
+                { name: "جامعة حلوان", location: "حلوان", established: "1975", type: "حكومية" },
+                { name: "جامعة 6 أكتوبر", location: "6 أكتوبر", established: "1996", type: "خاصة" },
+                { name: "جامعة مصر للعلوم والتكنولوجيا", location: "6 أكتوبر", established: "1996", type: "خاصة" },
+                { name: "جامعة المستقبل", location: "6 أكتوبر", established: "2006", type: "خاصة" },
+                { name: "جامعة النيل", location: "6 أكتوبر", established: "2006", type: "خاصة" },
+                { name: "جامعة بدر", location: "بدر", established: "2014", type: "خاصة" }
+            ],
+            21: [ // Education
+                { name: "جامعة القاهرة", location: "القاهرة", established: "1908", type: "حكومية" },
+                { name: "جامعة عين شمس", location: "القاهرة", established: "1950", type: "حكومية" },
+                { name: "جامعة الإسكندرية", location: "الإسكندرية", established: "1942", type: "حكومية" },
+                { name: "جامعة أسيوط", location: "أسيوط", established: "1957", type: "حكومية" },
+                { name: "جامعة المنصورة", location: "المنصورة", established: "1972", type: "حكومية" },
+                { name: "جامعة الزقازيق", location: "الزقازيق", established: "1974", type: "حكومية" },
+                { name: "جامعة طنطا", location: "طنطا", established: "1972", type: "حكومية" },
+                { name: "جامعة بنها", location: "بنها", established: "1976", type: "حكومية" },
+                { name: "جامعة بني سويف", location: "بني سويف", established: "1976", type: "حكومية" },
+                { name: "جامعة الفيوم", location: "الفيوم", established: "1975", type: "حكومية" },
+                { name: "جامعة المنيا", location: "المنيا", established: "1976", type: "حكومية" },
+                { name: "جامعة جنوب الوادي", location: "قنا", established: "1995", type: "حكومية" },
+                { name: "جامعة سوهاج", location: "سوهاج", established: "1975", type: "حكومية" },
+                { name: "جامعة أسوان", location: "أسوان", established: "2012", type: "حكومية" },
+                { name: "جامعة الأزهر", location: "القاهرة", established: "1961", type: "أزهرية" },
+                { name: "جامعة حلوان", location: "حلوان", established: "1975", type: "حكومية" },
+                { name: "جامعة 6 أكتوبر", location: "6 أكتوبر", established: "1996", type: "خاصة" },
+                { name: "جامعة مصر للعلوم والتكنولوجيا", location: "6 أكتوبر", established: "1996", type: "خاصة" },
+                { name: "جامعة المستقبل", location: "6 أكتوبر", established: "2006", type: "خاصة" },
+                { name: "جامعة النيل", location: "6 أكتوبر", established: "2006", type: "خاصة" },
+                { name: "جامعة بدر", location: "بدر", established: "2014", type: "خاصة" }
+            ],
+            22: [ // Fine Arts
+                { name: "جامعة القاهرة", location: "القاهرة", established: "1908", type: "حكومية" },
+                { name: "جامعة عين شمس", location: "القاهرة", established: "1950", type: "حكومية" },
+                { name: "جامعة الإسكندرية", location: "الإسكندرية", established: "1942", type: "حكومية" },
+                { name: "جامعة أسيوط", location: "أسيوط", established: "1957", type: "حكومية" },
+                { name: "جامعة المنصورة", location: "المنصورة", established: "1972", type: "حكومية" },
+                { name: "جامعة الزقازيق", location: "الزقازيق", established: "1974", type: "حكومية" },
+                { name: "جامعة طنطا", location: "طنطا", established: "1972", type: "حكومية" },
+                { name: "جامعة بنها", location: "بنها", established: "1976", type: "حكومية" },
+                { name: "جامعة بني سويف", location: "بني سويف", established: "1976", type: "حكومية" },
+                { name: "جامعة الفيوم", location: "الفيوم", established: "1975", type: "حكومية" },
+                { name: "جامعة المنيا", location: "المنيا", established: "1976", type: "حكومية" },
+                { name: "جامعة جنوب الوادي", location: "قنا", established: "1995", type: "حكومية" },
+                { name: "جامعة سوهاج", location: "سوهاج", established: "1975", type: "حكومية" },
+                { name: "جامعة أسوان", location: "أسوان", established: "2012", type: "حكومية" },
+                { name: "جامعة الأزهر", location: "القاهرة", established: "1961", type: "أزهرية" },
+                { name: "جامعة حلوان", location: "حلوان", established: "1975", type: "حكومية" },
+                { name: "جامعة 6 أكتوبر", location: "6 أكتوبر", established: "1996", type: "خاصة" },
+                { name: "جامعة مصر للعلوم والتكنولوجيا", location: "6 أكتوبر", established: "1996", type: "خاصة" },
+                { name: "جامعة المستقبل", location: "6 أكتوبر", established: "2006", type: "خاصة" },
+                { name: "جامعة النيل", location: "6 أكتوبر", established: "2006", type: "خاصة" },
+                { name: "جامعة بدر", location: "بدر", established: "2014", type: "خاصة" }
+            ],
+            23: [ // Economics and Political Science
+                { name: "جامعة القاهرة", location: "القاهرة", established: "1908", type: "حكومية" },
+                { name: "جامعة عين شمس", location: "القاهرة", established: "1950", type: "حكومية" },
+                { name: "جامعة الإسكندرية", location: "الإسكندرية", established: "1942", type: "حكومية" },
+                { name: "جامعة أسيوط", location: "أسيوط", established: "1957", type: "حكومية" },
+                { name: "جامعة المنصورة", location: "المنصورة", established: "1972", type: "حكومية" },
+                { name: "جامعة الزقازيق", location: "الزقازيق", established: "1974", type: "حكومية" },
+                { name: "جامعة طنطا", location: "طنطا", established: "1972", type: "حكومية" },
+                { name: "جامعة بنها", location: "بنها", established: "1976", type: "حكومية" },
+                { name: "جامعة بني سويف", location: "بني سويف", established: "1976", type: "حكومية" },
+                { name: "جامعة الفيوم", location: "الفيوم", established: "1975", type: "حكومية" },
+                { name: "جامعة المنيا", location: "المنيا", established: "1976", type: "حكومية" },
+                { name: "جامعة جنوب الوادي", location: "قنا", established: "1995", type: "حكومية" },
+                { name: "جامعة سوهاج", location: "سوهاج", established: "1975", type: "حكومية" },
+                { name: "جامعة أسوان", location: "أسوان", established: "2012", type: "حكومية" },
+                { name: "جامعة الأزهر", location: "القاهرة", established: "1961", type: "أزهرية" },
+                { name: "جامعة حلوان", location: "حلوان", established: "1975", type: "حكومية" },
+                { name: "جامعة 6 أكتوبر", location: "6 أكتوبر", established: "1996", type: "خاصة" },
+                { name: "جامعة مصر للعلوم والتكنولوجيا", location: "6 أكتوبر", established: "1996", type: "خاصة" },
+                { name: "جامعة المستقبل", location: "6 أكتوبر", established: "2006", type: "خاصة" },
+                { name: "جامعة النيل", location: "6 أكتوبر", established: "2006", type: "خاصة" },
+                { name: "جامعة بدر", location: "بدر", established: "2014", type: "خاصة" }
+            ],
+            24: [ // Artificial Intelligence
+                { name: "جامعة القاهرة", location: "القاهرة", established: "1908", type: "حكومية" },
+                { name: "جامعة عين شمس", location: "القاهرة", established: "1950", type: "حكومية" },
+                { name: "جامعة الإسكندرية", location: "الإسكندرية", established: "1942", type: "حكومية" },
+                { name: "جامعة أسيوط", location: "أسيوط", established: "1957", type: "حكومية" },
+                { name: "جامعة المنصورة", location: "المنصورة", established: "1972", type: "حكومية" },
+                { name: "جامعة الزقازيق", location: "الزقازيق", established: "1974", type: "حكومية" },
+                { name: "جامعة طنطا", location: "طنطا", established: "1972", type: "حكومية" },
+                { name: "جامعة بنها", location: "بنها", established: "1976", type: "حكومية" },
+                { name: "جامعة بني سويف", location: "بني سويف", established: "1976", type: "حكومية" },
+                { name: "جامعة الفيوم", location: "الفيوم", established: "1975", type: "حكومية" },
+                { name: "جامعة المنيا", location: "المنيا", established: "1976", type: "حكومية" },
+                { name: "جامعة جنوب الوادي", location: "قنا", established: "1995", type: "حكومية" },
+                { name: "جامعة سوهاج", location: "سوهاج", established: "1975", type: "حكومية" },
+                { name: "جامعة أسوان", location: "أسوان", established: "2012", type: "حكومية" },
+                { name: "جامعة الأزهر", location: "القاهرة", established: "1961", type: "أزهرية" },
+                { name: "جامعة حلوان", location: "حلوان", established: "1975", type: "حكومية" },
+                { name: "جامعة 6 أكتوبر", location: "6 أكتوبر", established: "1996", type: "خاصة" },
+                { name: "جامعة مصر للعلوم والتكنولوجيا", location: "6 أكتوبر", established: "1996", type: "خاصة" },
+                { name: "جامعة المستقبل", location: "6 أكتوبر", established: "2006", type: "خاصة" },
+                { name: "جامعة النيل", location: "6 أكتوبر", established: "2006", type: "خاصة" },
+                { name: "جامعة بدر", location: "بدر", established: "2014", type: "خاصة" }
+            ],
+            25: [ // Business
+                { name: "جامعة القاهرة", location: "القاهرة", established: "1908", type: "حكومية" },
+                { name: "جامعة عين شمس", location: "القاهرة", established: "1950", type: "حكومية" },
+                { name: "جامعة الإسكندرية", location: "الإسكندرية", established: "1942", type: "حكومية" },
+                { name: "جامعة أسيوط", location: "أسيوط", established: "1957", type: "حكومية" },
+                { name: "جامعة المنصورة", location: "المنصورة", established: "1972", type: "حكومية" },
+                { name: "جامعة الزقازيق", location: "الزقازيق", established: "1974", type: "حكومية" },
+                { name: "جامعة طنطا", location: "طنطا", established: "1972", type: "حكومية" },
+                { name: "جامعة بنها", location: "بنها", established: "1976", type: "حكومية" },
+                { name: "جامعة بني سويف", location: "بني سويف", established: "1976", type: "حكومية" },
+                { name: "جامعة الفيوم", location: "الفيوم", established: "1975", type: "حكومية" },
+                { name: "جامعة المنيا", location: "المنيا", established: "1976", type: "حكومية" },
+                { name: "جامعة جنوب الوادي", location: "قنا", established: "1995", type: "حكومية" },
+                { name: "جامعة سوهاج", location: "سوهاج", established: "1975", type: "حكومية" },
+                { name: "جامعة أسوان", location: "أسوان", established: "2012", type: "حكومية" },
+                { name: "جامعة الأزهر", location: "القاهرة", established: "1961", type: "أزهرية" },
+                { name: "جامعة حلوان", location: "حلوان", established: "1975", type: "حكومية" },
+                { name: "جامعة 6 أكتوبر", location: "6 أكتوبر", established: "1996", type: "خاصة" },
+                { name: "جامعة مصر للعلوم والتكنولوجيا", location: "6 أكتوبر", established: "1996", type: "خاصة" },
+                { name: "جامعة المستقبل", location: "6 أكتوبر", established: "2006", type: "خاصة" },
+                { name: "جامعة النيل", location: "6 أكتوبر", established: "2006", type: "خاصة" },
+                { name: "جامعة بدر", location: "بدر", established: "2014", type: "خاصة" }
+            ]
+            // Add more universities for other colleges...
+        };
+
+        let currentUniversities = [];
+        let currentFilter = 'all';
+
+        // Get college data from localStorage or URL parameters
+        function getCollegeData() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const collegeId = urlParams.get('id');
+            
+            // Try to get from localStorage first
+            let collegeData = JSON.parse(localStorage.getItem('selectedCollege'));
+            
+            if (!collegeData && collegeId) {
+                // Fallback to hardcoded data if localStorage is empty
+                const collegesData = [
+                    { id: 1, name: "كلية الطب", englishName: "Faculty of Medicine", icon: "fas fa-user-md", description: "تختص بدراسة الطب البشري والعلوم الطبية", universities: 25, students: "120,000+", videoId: "2h7MI9iHmlw" },
+                    { id: 2, name: "كلية طب الأسنان", englishName: "Faculty of Dentistry", icon: "fas fa-tooth", description: "تختص بدراسة طب الأسنان والعلوم السنية", universities: 22, students: "45,000+", videoId: "NsWXb_4aDWY" },
+                    { id: 3, name: "كلية الهندسة", englishName: "Faculty of Engineering", icon: "fas fa-cogs", description: "تختص بدراسة الهندسة والتكنولوجيا", universities: 30, students: "200,000+", videoId: "HtMTBG71IVg" },
+                    { id: 4, name: "كلية الإعلام", englishName: "Faculty of Media", icon: "fas fa-broadcast-tower", description: "تختص بدراسة الإعلام والاتصال الجماهيري", universities: 15, students: "80,000+", videoId: "kY9cndHPynI" },
+                    { id: 5, name: "كلية هندسة البترول", englishName: "Faculty of Petroleum Engineering", icon: "fas fa-oil-can", description: "تختص بدراسة هندسة البترول والغاز", universities: 8, students: "25,000+", videoId: "FHFmk3RHwEw" },
+                    { id: 6, name: "كلية علوم الحاسب والمعلومات والذكاء الاصطناعي", englishName: "Faculty of Computer Science, Information and AI", icon: "fas fa-robot", description: "تختص بدراسة علوم الحاسب والذكاء الاصطناعي", universities: 35, students: "180,000+", videoId: "8U5RLop_zw4" },
+                    { id: 7, name: "كلية التمريض", englishName: "Faculty of Nursing", icon: "fas fa-user-nurse", description: "تختص بدراسة التمريض والرعاية الصحية", universities: 20, students: "60,000+", videoId: "cyhnF1yn7VA" },
+                    { id: 8, name: "كلية التربية الرياضية", englishName: "Faculty of Physical Education", icon: "fas fa-running", description: "تختص بدراسة التربية الرياضية والعلوم الرياضية", universities: 18, students: "45,000+", videoId: "E_0bLE565Wc", additionalVideos: ["F8vJtvN7OVE"] },
+                    { id: 9, name: "كلية الآداب", englishName: "Faculty of Arts", icon: "fas fa-book-open", description: "تختص بدراسة الآداب والعلوم الإنسانية", universities: 28, students: "150,000+", videoId: "ee5PfN6DC8U" },
+                    { id: 10, name: "الجامعات التكنولوجية", englishName: "Technological Universities", icon: "fas fa-microchip", description: "تختص بالتعليم التكنولوجي المتقدم", universities: 12, students: "40,000+", videoId: "JYTx4gjoV_E" },
+                    { id: 11, name: "كلية الألسن", englishName: "Faculty of Al-Alsun", icon: "fas fa-language", description: "تختص بدراسة اللغات والترجمة", universities: 10, students: "35,000+", videoId: "iRZWhflUhEE" },
+                    { id: 12, name: "كلية الزراعة", englishName: "Faculty of Agriculture", icon: "fas fa-seedling", description: "تختص بدراسة الزراعة والعلوم الزراعية", universities: 22, students: "70,000+", videoId: "Hbkr8xk6To8", additionalVideos: ["Hbkr8xk6To8"] },
+                    { id: 13, name: "كلية العلوم", englishName: "Faculty of Science", icon: "fas fa-flask", description: "تختص بدراسة العلوم الطبيعية والرياضيات", universities: 25, students: "120,000+", videoId: "konlmSzdRh0" },
+                    { id: 14, name: "كلية التربية النوعية", englishName: "Faculty of Specific Education", icon: "fas fa-chalkboard-teacher", description: "تختص بدراسة التربية النوعية والمتخصصة", universities: 15, students: "50,000+", videoId: "QiNFU8iAS88" },
+                    { id: 15, name: "كلية التربية للطفولة المبكرة", englishName: "Faculty of Early Childhood Education", icon: "fas fa-baby", description: "تختص بدراسة تربية الطفل في المراحل المبكرة", universities: 12, students: "30,000+", videoId: "soG7zyPCHmQ" },
+                    { id: 16, name: "كلية الحقوق", englishName: "Faculty of Law", icon: "fas fa-balance-scale", description: "تختص بدراسة القانون والعلوم القانونية", universities: 20, students: "90,000+", videoId: "pbny6HLfHf4" },
+                    { id: 17, name: "كلية الصيدلة", englishName: "Faculty of Pharmacy", icon: "fas fa-pills", description: "تختص بدراسة الصيدلة والعلوم الصيدلية", universities: 18, students: "55,000+", videoId: "soG7zyPCHmQ" },
+                    { id: 18, name: "كلية العلاج الطبيعي", englishName: "Faculty of Physical Therapy", icon: "fas fa-hand-holding-heart", description: "تختص بدراسة العلاج الطبيعي وإعادة التأهيل", universities: 10, students: "25,000+", videoId: "DX3OG5rrmVw" },
+                    { id: 19, name: "كلية الطب البيطري", englishName: "Faculty of Veterinary Medicine", icon: "fas fa-paw", description: "تختص بدراسة الطب البيطري وعلوم الحيوان", universities: 12, students: "35,000+", videoId: "n_0EgroXta0" },
+                    { id: 20, name: "كلية السياحة والفنادق", englishName: "Faculty of Tourism and Hotels", icon: "fas fa-hotel", description: "تختص بدراسة السياحة وإدارة الفنادق", universities: 15, students: "40,000+", videoId: "lUrBVfGKJzM" },
+                    { id: 21, name: "كلية التربية", englishName: "Faculty of Education", icon: "fas fa-graduation-cap", description: "تختص بدراسة التربية وطرق التدريس", universities: 25, students: "100,000+", videoId: "B1x_34XHwbA" },
+                    { id: 22, name: "كلية الفنون الجميلة", englishName: "Faculty of Fine Arts", icon: "fas fa-palette", description: "تختص بدراسة الفنون الجميلة والتشكيلية", universities: 8, students: "20,000+", videoId: "2Gj-uVZMbCU" },
+                    { id: 23, name: "كلية الاقتصاد والعلوم السياسية", englishName: "Faculty of Economics and Political Science", icon: "fas fa-chart-line", description: "تختص بدراسة الاقتصاد والعلوم السياسية", universities: 12, students: "45,000+", videoId: "pD9Wm08LzWE" },
+                    { id: 24, name: "كلية الذكاء الاصطناعي", englishName: "Faculty of Artificial Intelligence", icon: "fas fa-brain", description: "تختص بدراسة الذكاء الاصطناعي والتعلم الآلي", universities: 8, students: "15,000+", videoId: "SM69XPR6lFI" },
+                    { id: 25, name: "كلية الأعمال", englishName: "Faculty of Business", icon: "fas fa-briefcase", description: "تختص بدراسة إدارة الأعمال والتجارة", universities: 20, students: "80,000+", videoId: "4XR4TWZBzfw" }
+                ];
+                collegeData = collegesData.find(c => c.id == collegeId);
+            }
+            
+            return collegeData;
+        }
+
+        // Populate the page with college data
+        function populatePage() {
+            const college = getCollegeData();
+            
+            if (!college) {
+                window.location.href = 'index.html';
+                return;
+            }
+            
+            // Update page title
+            document.title = `${college.name} - معلومات الكلية`;
+            
+            // Update header content
+            document.getElementById('collegeIcon').innerHTML = `<i class="${college.icon}"></i>`;
+            document.getElementById('collegeName').textContent = college.name;
+            document.getElementById('collegeEnglishName').textContent = college.englishName;
+            document.getElementById('collegeDescription').textContent = college.description;
+            
+            // Animate statistics
+            animateStatistics(college);
+            
+            // Update video
+            if (college.videoId) {
+                document.getElementById('collegeVideo').src = `https://www.youtube-nocookie.com/embed/${college.videoId}?rel=0`;
+            }
+            
+            // Populate universities list
+            populateUniversities(college.id);
+            
+            // Setup search and filters
+            setupUniversitySearch();
+            setupFilterTags();
+        }
+
+        // Animate statistics with counting effect
+        function animateStatistics(college) {
+            const universitiesElement = document.getElementById('universitiesCount');
+            const studentsElement = document.getElementById('studentsCount');
+            
+            // Animate universities count
+            animateCounter(universitiesElement, 0, college.universities, 2000);
+            
+            // Animate students count (remove + and convert to number)
+            const studentsNumber = parseInt(college.students.replace(/,|\+/g, ''));
+            animateCounter(studentsElement, 0, studentsNumber, 2500, '+');
+        }
+
+        function animateCounter(element, start, end, duration, suffix = '') {
+            const startTime = performance.now();
+            
+            function updateCounter(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                
+                const current = Math.floor(start + (end - start) * progress);
+                element.textContent = current.toLocaleString() + suffix;
+                
+                if (progress < 1) {
+                    requestAnimationFrame(updateCounter);
+                }
+            }
+            
+            requestAnimationFrame(updateCounter);
+        }
+
+        // Populate universities dropdown
+        function populateUniversities(collegeId) {
+            const universitiesList = document.getElementById('universitiesList');
+            currentUniversities = universitiesData[collegeId] || [];
+            
+            displayFilteredUniversities(currentUniversities);
+        }
+
+        // Display filtered universities
+        function displayFilteredUniversities(universities) {
+            const universitiesList = document.getElementById('universitiesList');
+            
+            if (universities.length === 0) {
+                universitiesList.innerHTML = '<p style="text-align: center; color: #b0b0b0;">لا توجد نتائج</p>';
+                return;
+            }
+            
+            universitiesList.innerHTML = '';
+            
+            universities.forEach((university, index) => {
+                const universityItem = document.createElement('div');
+                universityItem.className = 'university-item';
+                universityItem.style.animationDelay = `${index * 0.1}s`;
+                universityItem.innerHTML = `
+                    <h4>${university.name}</h4>
+                    <p>الموقع: ${university.location}</p>
+                    <p>تاريخ الإنشاء: ${university.established}</p>
+                    <p>النوع: ${university.type}</p>
+                `;
+                
+                // Add click effect
+                universityItem.addEventListener('click', () => {
+                    createClickEffect(event);
+                    universityItem.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        universityItem.style.transform = '';
+                    }, 150);
+                });
+                
+                universitiesList.appendChild(universityItem);
+            });
+        }
+
+        // Setup university search
+        function setupUniversitySearch() {
+            const searchInput = document.getElementById('universitySearch');
+            
+            searchInput.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                const filtered = currentUniversities.filter(university => 
+                    university.name.toLowerCase().includes(searchTerm) ||
+                    university.location.toLowerCase().includes(searchTerm) ||
+                    university.type.toLowerCase().includes(searchTerm)
+                );
+                
+                displayFilteredUniversities(filtered);
+            });
+        }
+
+        // Setup filter tags
+        function setupFilterTags() {
+            const filterTags = document.getElementById('filterTags');
+            const types = [...new Set(currentUniversities.map(u => u.type))];
+            
+            // Add "All" filter
+            const allTag = document.createElement('div');
+            allTag.className = 'filter-tag active';
+            allTag.textContent = 'الكل';
+            allTag.onclick = () => filterByType('all');
+            filterTags.appendChild(allTag);
+            
+            // Add type filters
+            types.forEach(type => {
+                const tag = document.createElement('div');
+                tag.className = 'filter-tag';
+                tag.textContent = type;
+                tag.onclick = () => filterByType(type);
+                filterTags.appendChild(tag);
+            });
+        }
+
+        // Filter universities by type
+        function filterByType(type) {
+            currentFilter = type;
+            
+            // Update active tag
+            document.querySelectorAll('.filter-tag').forEach(tag => {
+                tag.classList.remove('active');
+                if (tag.textContent === (type === 'all' ? 'الكل' : type)) {
+                    tag.classList.add('active');
+                }
+            });
+            
+            // Filter universities
+            let filtered = currentUniversities;
+            if (type !== 'all') {
+                filtered = currentUniversities.filter(u => u.type === type);
+            }
+            
+            displayFilteredUniversities(filtered);
+        }
+
+        // Create click effect
+        function createClickEffect(e) {
+            const ripple = document.createElement('div');
+            ripple.className = 'ripple';
+            ripple.style.left = e.clientX + 'px';
+            ripple.style.top = e.clientY + 'px';
+            
+            document.body.appendChild(ripple);
+            
+            setTimeout(() => {
+                ripple.remove();
+            }, 1000);
+        }
+
+        // Go back to main page
+        function goBack() {
+            window.location.href = 'index.html';
+        }
+
+        // Initialize page when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            populatePage();
+            
+            // Add ripple effect to all clickable elements
+            document.addEventListener('click', createClickEffect);
+        });
+
+        // Add CSS for ripple effect
+        const rippleStyles = `
+            <style>
+                .ripple {
+                    position: absolute;
+                    border-radius: 50%;
+                    background: rgba(102, 126, 234, 0.6);
+                    transform: scale(0);
+                    animation: ripple-animation 1s linear;
+                    pointer-events: none;
+                    z-index: 9999;
+                }
+                
+                @keyframes ripple-animation {
+                    to {
+                        transform: scale(4);
+                        opacity: 0;
+                    }
+                }
+            </style>
+        `;
+        
+        document.head.insertAdjacentHTML('beforeend', rippleStyles);
+    </script>
+    <script src="faculty-videos.js"></script>
+</body>
+</html>

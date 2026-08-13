@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كلية الحقوق - دليل الكليات المصرية</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* المتغيرات والألوان - نسخة قانونية (كحلي/ذهبي) */
+        :root {
+            --law-navy: #1a2b4c;
+            --law-dark-navy: #0f1b33;
+            --law-light-navy: #eef1f8;
+            --law-gold: #c9a227;
+            --law-dark-gold: #a3821c;
+            --law-burgundy: #7b241c;
+            --bg-primary: linear-gradient(135deg, #1a2b4c 0%, #0f1b33 100%);
+            --bg-card: rgba(255, 255, 255, 0.95);
+            --text-primary: #2c2c2c;
+            --text-secondary: #5a5a5a;
+            --text-light: white;
+            --header-bg: rgba(255, 255, 255, 0.95);
+            --shadow-color: rgba(0, 0, 0, 0.25);
+            --section-bg: linear-gradient(135deg, #f6f5f0 0%, #dfe3ee 100%);
+        }
+
+        body.dark-mode {
+            --bg-primary: linear-gradient(135deg, #0a0f1c 0%, #060a14 100%);
+            --bg-card: rgba(22, 28, 43, 0.95);
+            --text-primary: #e6e6e6;
+            --text-secondary: #b3b8c4;
+            --text-light: #e6e6e6;
+            --header-bg: rgba(22, 28, 43, 0.95);
+            --shadow-color: rgba(0, 0, 0, 0.55);
+            --section-bg: linear-gradient(135deg, #171f30 0%, #0d1320 100%);
+            --law-light-navy: #171f30;
+            --law-navy: #d4af37;
+            --law-dark-navy: #c9a227;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            transition: all 0.3s ease;
+            line-height: 1.6;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(201, 162, 39, 0.10) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(26, 43, 76, 0.25) 0%, transparent 50%);
+            animation: backgroundMove 15s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes backgroundMove {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(30px, 30px); }
+        }
+
+        header {
+            background: var(--header-bg);
+            box-shadow: 0 5px 30px var(--shadow-color);
+            padding: 20px 0;
+            position: relative;
+            z-index: 1000;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        .logo {
+            font-size: 2.2em;
+            color: var(--law-navy);
+            font-weight: bold;
+            margin-bottom: 10px;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 8px var(--law-navy), 0 0 16px var(--law-navy); }
+            to { text-shadow: 0 0 16px var(--law-gold), 0 0 24px var(--law-gold); }
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 1.2em;
+        }
+
+        .theme-toggle {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--law-navy);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.2em;
+            box-shadow: 0 5px 15px var(--shadow-color);
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 50px auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .college-detail {
+            background: var(--bg-card);
+            border-radius: 30px;
+            padding: 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+            box-shadow: 0 20px 60px var(--shadow-color);
+            animation: zoomIn 0.5s ease-out;
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .back-button {
+            background: linear-gradient(135deg, var(--law-navy) 0%, var(--law-dark-navy) 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.1em;
+            cursor: pointer;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(26, 43, 76, 0.4);
+            transition: all 0.3s ease;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: fit-content;
+        }
+
+        .back-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(26, 43, 76, 0.6);
+        }
+
+        .detail-title {
+            font-size: 2.8em;
+            color: var(--law-navy);
+            margin-bottom: 20px;
+            text-align: center;
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        .detail-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 50%;
+            transform: translateX(50%);
+            width: 150px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--law-navy) 0%, var(--law-gold) 100%);
+            border-radius: 2px;
+        }
+
+        .law-icon {
+            text-align: center;
+            font-size: 5em;
+            margin: 30px 0;
+            color: var(--law-gold);
+            animation: pulse 2s infinite;
+            filter: drop-shadow(0 5px 15px rgba(201, 162, 39, 0.4));
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+            100% { transform: scale(1); }
+        }
+
+        .video-container {
+            margin: 40px 0;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 50px var(--shadow-color);
+            border: 5px solid var(--law-navy);
+        }
+
+        .video-container iframe {
+            width: 100%;
+            height: 500px;
+            border: none;
+            display: block;
+        }
+
+        .detail-section {
+            margin: 50px 0;
+            padding: 40px;
+            background: var(--section-bg);
+            border-radius: 25px;
+            box-shadow: 0 10px 30px var(--shadow-color);
+            border-right: 5px solid var(--law-navy);
+        }
+
+        .section-title {
+            font-size: 2em;
+            color: var(--law-navy);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--law-gold);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section-content {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            font-size: 1.1em;
+        }
+
+        .section-content p {
+            margin-bottom: 15px;
+        }
+
+        .section-content ul {
+            list-style: none;
+            padding-right: 0;
+        }
+
+        .section-content li {
+            padding: 12px 0;
+            padding-right: 40px;
+            position: relative;
+            margin-bottom: 10px;
+            border-bottom: 1px dashed rgba(26, 43, 76, 0.2);
+        }
+
+        .section-content li::before {
+            content: '⚖️';
+            position: absolute;
+            right: 0;
+            color: var(--law-gold);
+            font-size: 1.2em;
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 30px 20px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border-top: 5px solid var(--law-gold);
+        }
+
+        .stat-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(26, 43, 76, 0.2);
+        }
+
+        .stat-number {
+            font-size: 3em;
+            font-weight: bold;
+            color: var(--law-navy);
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 1.1em;
+            font-weight: 500;
+        }
+
+        .specialties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .specialty-item {
+            background: var(--law-light-navy);
+            padding: 20px;
+            border-radius: 15px;
+            border-right: 4px solid var(--law-gold);
+            transition: all 0.3s ease;
+            text-align: center;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .specialty-item:hover {
+            transform: translateX(-10px);
+            background: white;
+            box-shadow: 0 10px 25px rgba(26, 43, 76, 0.3);
+        }
+
+        .university-selector {
+            margin: 50px 0;
+        }
+
+        .custom-select {
+            position: relative;
+            width: 100%;
+        }
+
+        .select-button {
+            width: 100%;
+            padding: 20px;
+            background: var(--bg-card);
+            border: 3px solid var(--law-navy);
+            border-radius: 15px;
+            font-size: 1.2em;
+            cursor: pointer;
+            text-align: right;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px var(--shadow-color);
+            color: var(--text-primary);
+            font-weight: 500;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .select-button:hover {
+            box-shadow: 0 10px 30px rgba(26, 43, 76, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .options-list {
+            display: none;
+            position: absolute;
+            width: 100%;
+            max-height: 600px;
+            overflow-y: auto;
+            background: var(--bg-card);
+            border: 3px solid var(--law-navy);
+            border-top: none;
+            border-radius: 0 0 15px 15px;
+            box-shadow: 0 20px 40px var(--shadow-color);
+            z-index: 1000;
+        }
+
+        .options-list.active {
+            display: block;
+        }
+
+        .option-item {
+            padding: 18px 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(26, 43, 76, 0.15);
+            color: var(--text-primary);
+            font-size: 1.1em;
+        }
+
+        .option-item:hover {
+            background: linear-gradient(90deg, var(--law-navy) 0%, var(--law-dark-navy) 100%);
+            color: white;
+            padding-right: 30px;
+        }
+
+        .university-detail {
+            display: none;
+            margin-top: 40px;
+            padding: 40px;
+            background: var(--bg-card);
+            border-radius: 20px;
+            box-shadow: 0 15px 50px var(--shadow-color);
+            border: 2px solid var(--law-navy);
+        }
+
+        .university-detail.active {
+            display: block;
+            animation: slideInUp 0.5s ease-out;
+        }
+
+        @keyframes slideInUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .university-name {
+            font-size: 2.2em;
+            color: var(--law-navy);
+            margin-bottom: 30px;
+            text-align: center;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--law-gold);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .info-card {
+            background: linear-gradient(135deg, var(--law-navy) 0%, var(--law-dark-navy) 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px var(--shadow-color);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(201, 162, 39, 0.3);
+        }
+
+        .info-card:hover {
+            transform: translateY(-8px) scale(1.03);
+            box-shadow: 0 20px 40px rgba(26, 43, 76, 0.5);
+        }
+
+        .info-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 15px;
+            border-bottom: 2px solid rgba(201, 162, 39, 0.4);
+            padding-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-content {
+            line-height: 1.7;
+            font-size: 1.05em;
+        }
+
+        .law-button {
+            background: linear-gradient(135deg, var(--law-navy) 0%, var(--law-dark-navy) 100%);
+            color: white;
+            border: none;
+            padding: 16px 35px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(26, 43, 76, 0.4);
+            font-size: 1.1em;
+            margin: 15px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .law-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(26, 43, 76, 0.6);
+        }
+
+        .buttons-container {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px solid rgba(26, 43, 76, 0.2);
+        }
+
+        .years-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .years-table th {
+            background: var(--law-navy);
+            color: white;
+            padding: 20px;
+            text-align: right;
+            font-size: 1.2em;
+        }
+
+        .years-table td {
+            padding: 18px 20px;
+            border-bottom: 1px solid #eee;
+            text-align: right;
+            background: white;
+            transition: all 0.3s ease;
+        }
+
+        .years-table tr:hover td {
+            background: var(--law-light-navy);
+            transform: translateX(-5px);
+        }
+
+        .search-bar {
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 18px 50px 18px 20px;
+            border: 3px solid var(--law-navy);
+            border-radius: 15px;
+            font-size: 1.1em;
+            background: var(--bg-card);
+            color: var(--text-primary);
+            box-shadow: 0 5px 15px var(--shadow-color);
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            box-shadow: 0 10px 30px rgba(26, 43, 76, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .note-box {
+            background: linear-gradient(135deg, rgba(201, 162, 39, 0.12) 0%, rgba(26, 43, 76, 0.06) 100%);
+            border: 2px dashed var(--law-gold);
+            border-radius: 15px;
+            padding: 20px 25px;
+            margin-top: 20px;
+            font-size: 0.95em;
+            color: var(--text-secondary);
+        }
+
+        @media (max-width: 992px) {
+            .college-detail { padding: 30px; }
+            .detail-title { font-size: 2.2em; }
+            .law-icon { font-size: 4em; }
+            .video-container iframe { height: 350px; }
+            .detail-section { padding: 30px; }
+            .section-title { font-size: 1.7em; }
+        }
+
+        @media (max-width: 768px) {
+            .container { margin: 30px auto; padding: 0 15px; }
+            .college-detail { padding: 25px 20px; border-radius: 20px; }
+            .detail-title { font-size: 1.8em; }
+            .logo { font-size: 1.6em; }
+            .theme-toggle { position: static; transform: none; margin: 10px auto; display: block; width: fit-content; }
+            .video-container iframe { height: 250px; }
+            .stats-container { grid-template-columns: repeat(2, 1fr); }
+            .specialties-grid { grid-template-columns: 1fr; }
+            .info-grid { grid-template-columns: 1fr; }
+            .years-table { font-size: 0.9em; }
+            .law-button { padding: 14px 25px; font-size: 1em; margin: 10px 5px; }
+        }
+
+        @media (max-width: 480px) {
+            .stats-container { grid-template-columns: 1fr; }
+            .stat-item { padding: 25px 15px; }
+            .stat-number { font-size: 2.5em; }
+            .detail-section { padding: 20px 15px; }
+            .section-title { font-size: 1.5em; }
+            .law-button { width: 100%; margin: 10px 0; justify-content: center; }
+            .buttons-container { display: flex; flex-direction: column; gap: 15px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <button class="theme-toggle" onclick="toggleTheme()" id="themeToggle">🌙</button>
+            <div class="logo">⚖️ كلية الحقوق - الدليل الشامل</div>
+            <div class="subtitle">العدل أساس الملك · حراسة القانون · بناء دولة المؤسسات</div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="college-detail">
+            <button class="back-button" onclick="goBack()">
+                <span>←</span>
+                العودة للصفحة الرئيسية
+            </button>
+
+            <h1 class="detail-title">كلية الحقوق في مصر</h1>
+            <div class="law-icon">🏛️</div>
+
+            <div class="video-container">
+                <div style="background: var(--law-light-navy); color: var(--text-primary); padding: 60px 20px; text-align: center; font-size: 1.2em;">
+                    🎓 كلية الحقوق جامعة القاهرة هي أقدم كلية حقوق في مصر والشرق الأوسط، تأسست عام 1868 تحت اسم "مدرسة الإدارة والألسن" وتحوّلت إلى كلية جامعية عام 1925
+                </div>
+            </div>
+
+            <div class="stats-container">
+                <div class="stat-item">
+                    <div class="stat-number">1868</div>
+                    <div class="stat-label">تأسيس أول مدرسة للحقوق (القاهرة)</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">4</div>
+                    <div class="stat-label">سنوات دراسة (ليسانس الحقوق)</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">5+</div>
+                    <div class="stat-label">أقسام علمية رئيسية</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">20+</div>
+                    <div class="stat-label">جامعة حكومية بها كلية حقوق</div>
+                </div>
+            </div>
+
+            <div class="detail-section">
+                <h2 class="section-title">📖 نظرة عامة عن كلية الحقوق</h2>
+                <div class="section-content">
+                    <p>تُعد كلية الحقوق من أعرق الكليات في التعليم الجامعي المصري، وترجع جذورها إلى عام 1868 حين أنشأ الخديوي إسماعيل "مدرسة الإدارة والألسن" التي تحوّلت لاحقًا إلى "مدرسة الحقوق الخديوية" عام 1886، ثم إلى كلية الحقوق بجامعة القاهرة عام 1925 لتصبح الكلية الأم لجميع كليات الحقوق في مصر والعالم العربي.</p>
+                    <p>توسّع التعليم القانوني الجامعي تباعًا خلال القرن العشرين، فأُنشئت كلية حقوق الإسكندرية عام 1938، وكلية حقوق عين شمس عام 1950، ثم تتابع إنشاء كليات الحقوق في معظم الجامعات الإقليمية بدءًا من السبعينيات وحتى مطلع الألفية، لتغطي كل محافظات الجمهورية تقريبًا.</p>
+                    <p>تؤهل كلية الحقوق خريجيها للعمل في القضاء والنيابة العامة والمحاماة، فضلًا عن الشؤون القانونية بالجهات الحكومية والشركات، وتشترط جميع كليات الحقوق الحكومية اجتياز فترة تدريبية عملية بعد التخرج (تحت التمرين) قبل مزاولة مهنة المحاماة رسميًا.</p>
+                </div>
+            </div>
+
+            <div class="detail-section">
+                <h2 class="section-title">🎯 الأقسام العلمية الرئيسية</h2>
+                <div class="section-content">
+                    <p>تتفق أغلب كليات الحقوق المصرية على تقسيم الدراسة إلى أقسام أو فروع رئيسية، من أبرزها:</p>
+                    <div class="specialties-grid">
+                        <div class="specialty-item">القانون العام (الدستوري والإداري)</div>
+                        <div class="specialty-item">القانون المدني والخاص</div>
+                        <div class="specialty-item">القانون الجنائي</div>
+                        <div class="specialty-item">القانون التجاري</div>
+                        <div class="specialty-item">الشريعة الإسلامية</div>
+                        <div class="specialty-item">القانون الدولي العام والخاص</div>
+                        <div class="specialty-item">تاريخ القانون والنظم القانونية</div>
+                        <div class="specialty-item">الاقتصاد والمالية العامة</div>
+                        <div class="specialty-item">قانون المرافعات (الإجراءات القضائية)</div>
+                    </div>
+                    <p style="margin-top:20px;">تقدّم بعض الكليات الكبرى (مثل القاهرة وعين شمس والمنوفية) أقسامًا خاصة للدراسة باللغة الإنجليزية أو الفرنسية بجانب القسم العربي التقليدي.</p>
+                </div>
+            </div>
+
+            <div class="detail-section university-selector">
+                <h2 class="section-title">🏛️ أبرز الجامعات الحكومية التي تضم كلية الحقوق</h2>
+
+                <div class="search-bar">
+                    <input type="text" class="search-input" id="universitySearch" placeholder="🔍 ابحث عن جامعة..." onkeyup="searchUniversities()">
+                </div>
+
+                <div class="section-content">
+                    <div class="custom-select">
+                        <button class="select-button" onclick="toggleUniversityList()">
+                            <span>اختر جامعة لعرض تفاصيلها</span>
+                            <span>▼</span>
+                        </button>
+                        <div class="options-list" id="universityOptions">
+                            <!-- تُعبأ ديناميكيًا -->
+                        </div>
+                    </div>
+
+                    <div class="university-detail" id="universityDetail">
+                        <!-- تُعبأ بالـ JavaScript -->
+                    </div>
+
+                    <div class="note-box">
+                        ℹ️ توجد كلية حقوق أيضًا في جامعات حكومية أخرى مثل كفر الشيخ، دمنهور، الفيوم، المنيا، بورسعيد، دمياط، سوهاج، جنوب الوادي، أسوان، قناة السويس، ومطروح، إضافة إلى بعض الجامعات الأهلية والخاصة. البيانات المعروضة هنا مبنية على مصادر رسمية موثوقة، وتقتصر على أبرز الجامعات ذات المعلومات المؤكدة بخصوص سنة التأسيس. يُنصح دائمًا بمراجعة موقع الجامعة الرسمي أو مكتب تنسيق القبول للحصول على أحدث البيانات.
+                    </div>
+                </div>
+            </div>
+
+            <div class="detail-section">
+                <h2 class="section-title">📊 متطلبات وشروط القبول</h2>
+                <div class="section-content">
+                    <div class="info-grid">
+                        <div class="info-card">
+                            <div class="info-title">📈 القبول عبر تنسيق الثانوية العامة</div>
+                            <div class="info-content">تقبل كليات الحقوق طلاب الشعبتين العلمية والأدبية. في تنسيق المرحلة الثانية 2025، بلغ الحد الأدنى التقريبي لبعض الجامعات الكبرى: حقوق القاهرة 68.41%، حقوق المنصورة 68.78%، حقوق الإسكندرية 67.68%، حقوق عين شمس 67.07%، حقوق طنطا 66.83%. أما في المرحلة الثالثة فتنخفض النسب في بعض الجامعات الإقليمية لتتراوح بين 60% و85% تقريبًا حسب الجامعة والنظام (انتظام أو انتساب موجه).</div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-title">🎓 نظام الانتساب الموجّه</div>
+                            <div class="info-content">تتيح معظم كليات الحقوق نظام "الانتساب الموجّه" إلى جانب نظام الانتظام العادي، بحد أدنى للقبول أقل نسبيًا، وهو مناسب للطلاب الراغبين في الدراسة دون التزام حضور يومي كامل.</div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-title">🌐 نظم ولغات الدراسة</div>
+                            <div class="info-content">الدراسة الأساسية باللغة العربية في جميع الكليات الحكومية، مع توفر أقسام أو شعب خاصة للدراسة القانونية باللغة الإنجليزية أو الفرنسية في بعض الجامعات الكبرى مقابل مصروفات إضافية.</div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-title">💰 المصروفات</div>
+                            <div class="info-content">مصروفات رمزية في نظام التعليم العادي بالجامعات الحكومية (تُحدَّد وتُعدَّل سنويًا وفق لوائح كل جامعة)، مقابل مصروفات أعلى في الأقسام والشعب الخاصة بلغات أجنبية أو برامج التعليم المفتوح.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="detail-section">
+                <h2 class="section-title">📅 خطة سنوات الدراسة</h2>
+                <div class="section-content">
+                    <table class="years-table">
+                        <thead>
+                            <tr>
+                                <th>المرحلة</th>
+                                <th>المحتوى الدراسي</th>
+                                <th>المهارات المكتسبة</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>السنة الأولى</td>
+                                <td>مدخل للعلوم القانونية، تاريخ القانون والنظم القانونية، الشريعة الإسلامية، الاقتصاد السياسي</td>
+                                <td>أساسيات الفكر القانوني والمصطلحات الأساسية</td>
+                            </tr>
+                            <tr>
+                                <td>السنة الثانية</td>
+                                <td>القانون الدستوري، القانون الإداري، القانون المدني (الالتزامات)، القانون الروماني</td>
+                                <td>فهم بنية الدولة والعلاقة بين السلطات</td>
+                            </tr>
+                            <tr>
+                                <td>السنة الثالثة</td>
+                                <td>القانون الجنائي (عام وخاص)، القانون التجاري، الأحوال الشخصية، القانون الدولي العام</td>
+                                <td>مهارات التحليل القانوني وربط النصوص بالواقع</td>
+                            </tr>
+                            <tr>
+                                <td>السنة الرابعة</td>
+                                <td>قانون المرافعات المدنية والتجارية، القانون الدولي الخاص، المالية العامة والتشريع الضريبي، مواد اختيارية متقدمة</td>
+                                <td>الاستعداد لمزاولة المهن القانونية والتدريب العملي</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p style="margin-top:15px;">بعد التخرج، يخضع الراغبون في مزاولة مهنة المحاماة لفترة "تحت التمرين" لدى أحد المحامين المقيدين، وفق شروط نقابة المحامين، قبل الحصول على ترخيص مزاولة المهنة بشكل مستقل.</p>
+                </div>
+            </div>
+
+            <div class="detail-section">
+                <h2 class="section-title">💼 فرص العمل بعد التخرج</h2>
+                <div class="section-content">
+                    <p>يتوفر لخريجي كلية الحقوق مجالات عمل متنوعة، من أبرزها:</p>
+                    <ul>
+                        <li><strong>المحاماة:</strong> العمل بمكاتب المحاماة الخاصة بعد اجتياز فترة التمرين والقيد بنقابة المحامين</li>
+                        <li><strong>القضاء والنيابة العامة:</strong> الالتحاق بالسلك القضائي بعد اجتياز مسابقات النيابة العامة ومجلس الدولة</li>
+                        <li><strong>الشؤون القانونية بالجهات الحكومية:</strong> العمل بإدارات الشؤون القانونية بالوزارات والهيئات العامة</li>
+                        <li><strong>الشؤون القانونية بالشركات والبنوك:</strong> إدارة العقود والامتثال القانوني في القطاع الخاص والمصرفي</li>
+                        <li><strong>التحكيم التجاري الدولي:</strong> العمل في مراكز التحكيم وتسوية المنازعات التجارية</li>
+                        <li><strong>السلك الدبلوماسي:</strong> الالتحاق بوزارة الخارجية بعد اجتياز الاختبارات المطلوبة</li>
+                        <li><strong>القطاع الأكاديمي:</strong> التدريس والبحث العلمي بعد استكمال الماجستير والدكتوراه في القانون</li>
+                        <li><strong>الاستشارات القانونية:</strong> تأسيس مكاتب استشارات قانونية بعد اكتساب الخبرة الكافية</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="buttons-container">
+                <button class="law-button" onclick="showAdmissionForm()">
+                    📝 التقديم الإلكتروني
+                </button>
+                <button class="law-button" onclick="downloadGuide()">
+                    📥 تحميل الدليل الكامل
+                </button>
+                <button class="law-button" onclick="contactUnion()">
+                    📞 نقابة المحامين المصرية
+                </button>
+                <button class="law-button" onclick="compareSpecializations()">
+                    ⚖️ مقارنة الأقسام
+                </button>
+                <button class="law-button" onclick="showAllUniversities()">
+                    🏛️ عرض جميع الجامعات
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // بيانات الجامعات الحكومية التي تضم كلية الحقوق
+        // البيانات مبنية على مصادر رسمية موثوقة (مواقع الجامعات وويكيبيديا)، وتقتصر على جامعات ذات سنة تأسيس مؤكدة
+        const lawUniversities = {
+            'cairo-law': {
+                name: "جامعة القاهرة - كلية الحقوق",
+                type: "حكومية",
+                location: "الجيزة",
+                established: 1868,
+                note: "أقدم كلية حقوق في مصر والشرق الأوسط، نشأت تحت اسم \"مدرسة الإدارة والألسن\" عام 1868، وأصبحت كلية جامعية عام 1925، وتُعد الكلية الأم لجميع كليات الحقوق في مصر والعالم العربي",
+                specialties: ["القانون العام", "القانون المدني", "القانون الجنائي", "القانون الدولي", "قسم الدراسات القانونية بالإنجليزية"],
+                systems: "انتظام، دراسات باللغة الإنجليزية، ودراسات عليا (دبلوم، ماجستير، دكتوراه)",
+                website: "law.cu.edu.eg"
+            },
+            'alex-law': {
+                name: "جامعة الإسكندرية - كلية الحقوق",
+                type: "حكومية",
+                location: "الإسكندرية",
+                established: 1938,
+                note: "أُنشئت كفرع لكلية حقوق جامعة فؤاد الأول (القاهرة حاليًا) عام 1938، وأصبحت تابعة لجامعة الإسكندرية عند إنشائها عام 1942",
+                specialties: ["القانون العام", "القانون المدني", "القانون الجنائي", "القانون الدولي"],
+                systems: "انتظام ودراسات عليا",
+                website: "alexu.edu.eg"
+            },
+            'ainshams-law': {
+                name: "جامعة عين شمس - كلية الحقوق",
+                type: "حكومية",
+                location: "القاهرة (العباسية)",
+                established: 1950,
+                note: "استقبلت أول دفعة من طلابها في العام الدراسي 1950-1951، وتضم أقسامًا خاصة للدراسة باللغتين الإنجليزية والفرنسية",
+                specialties: ["القانون العام", "القانون المدني", "القانون الجنائي", "قسم اللغة الإنجليزية", "القسم الفرنسي"],
+                systems: "انتظام، تعليم مفتوح، دراسة بالإنجليزية والفرنسية، ودراسات عليا",
+                website: "law.asu.edu.eg"
+            },
+            'mansoura-law': {
+                name: "جامعة المنصورة - كلية الحقوق",
+                type: "حكومية",
+                location: "المنصورة (الدقهلية)",
+                established: 1973,
+                note: "تأسست عام 1973 وبدأت الدراسة بها في العام الجامعي 1973/1974، وتضم شعبة للدراسة باللغة الإنجليزية",
+                specialties: ["القانون العام", "القانون المدني", "القانون الجنائي", "شعبة الدراسة بالإنجليزية"],
+                systems: "انتظام، تعليم مفتوح، ودراسات عليا",
+            },
+            'assiut-law': {
+                name: "جامعة أسيوط - كلية الحقوق",
+                type: "حكومية",
+                location: "أسيوط",
+                established: 1975,
+                note: "من أهم كليات الحقوق بصعيد مصر، تضم قسمي القانون العام والقانون المدني وفروعهما المختلفة",
+                specialties: ["القانون العام", "القانون المدني", "القانون الجنائي", "الشريعة الإسلامية"],
+                systems: "انتظام ودراسات عليا",
+                website: "aun.edu.eg"
+            },
+            'zagazig-law': {
+                name: "جامعة الزقازيق - كلية الحقوق",
+                type: "حكومية",
+                location: "الزقازيق (الشرقية)",
+                established: 1975,
+                note: "صدر القرار الجمهوري بإنشائها عام 1975، وبدأت الدراسة في العام الجامعي 1975/1976، وتخرجت أول دفعة عام 1979",
+                specialties: ["القانون العام", "القانون المدني", "القانون الجنائي", "القانون الدولي"],
+                systems: "انتظام ودراسات عليا"
+            },
+            'tanta-law': {
+                name: "جامعة طنطا - كلية الحقوق",
+                type: "حكومية",
+                location: "طنطا (الغربية)",
+                established: 1976,
+                note: "تأسست عام 1976 بقرار رئيس مجلس الوزراء، وبدأت الدراسة الفعلية بها في العام الجامعي 1981/1982",
+                specialties: ["القانون العام", "القانون المدني", "القانون الجنائي"],
+                systems: "انتظام ودراسات عليا"
+            },
+            'benisuef-law': {
+                name: "جامعة بني سويف - كلية الحقوق",
+                type: "حكومية",
+                location: "بني سويف",
+                established: 1981,
+                note: "تأسست عام 1981 ككلية تابعة لجامعة القاهرة فرع بني سويف، وأصبحت تابعة لجامعة بني سويف المستقلة عام 2005",
+                specialties: ["القانون العام", "القانون المدني", "القانون الجنائي"],
+                systems: "انتظام ودراسات عليا"
+            },
+            'menoufia-law': {
+                name: "جامعة المنوفية - كلية الحقوق",
+                type: "حكومية",
+                location: "شبين الكوم (المنوفية)",
+                established: 1987,
+                note: "تأسست بقرار جمهوري عام 1987 لدعم الدراسات الإنسانية بجامعة المنوفية، وتقدّم برامج دراسة بالعربية والإنجليزية",
+                specialties: ["القانون العام", "القانون المدني", "القانون الجنائي", "شعبة الدراسة بالإنجليزية"],
+                systems: "انتظام، دراسة بالإنجليزية، ودراسات عليا (نظام الساعات المعتمدة)"
+            },
+            'benha-law': {
+                name: "جامعة بنها - كلية الحقوق",
+                type: "حكومية",
+                location: "بنها (القليوبية)",
+                established: 1994,
+                note: "تأسست عام 1994 تابعة لجامعة الزقازيق، وتخرجت أول دفعة عام 1998، ثم أصبحت تابعة لجامعة بنها المستقلة عام 2005",
+                specialties: ["القانون العام", "القانون المدني", "القانون الجنائي", "القانون التجاري"],
+                systems: "انتظام ودراسات عليا"
+            },
+            'helwan-law': {
+                name: "جامعة حلوان - كلية الحقوق",
+                type: "حكومية",
+                location: "حلوان (القاهرة)",
+                established: 1995,
+                note: "تأسست عام 1995 بقرار من رئيس جامعة حلوان، وتقبل طلاب الثانوية العامة بشعبتيها العلمية والأدبية",
+                specialties: ["الشريعة الإسلامية", "القانون المدني", "القانون التجاري", "قانون المرافعات", "القانون العام"],
+                systems: "انتظام ودراسات عليا"
+            },
+            'sadat-law': {
+                name: "جامعة مدينة السادات - كلية الحقوق",
+                type: "حكومية",
+                location: "مدينة السادات (المنوفية)",
+                established: 2001,
+                note: "تأسست عام 2001 كفرع لكلية حقوق شبين الكوم التابعة لجامعة المنوفية، وأصبحت مستقلة تابعة لجامعة مدينة السادات منذ عام 2013",
+                specialties: ["القانون العام", "القانون المدني", "القانون الجنائي"],
+                systems: "انتظام ودراسات عليا (دبلوم، ماجستير، دكتوراه)"
+            }
+        };
+
+        function populateUniversityList() {
+            const optionsList = document.getElementById('universityOptions');
+            let html = '';
+            for (const key in lawUniversities) {
+                html += `<div class="option-item" onclick="showUniversityDetail('${key}')">${lawUniversities[key].name}</div>`;
+            }
+            optionsList.innerHTML = html;
+        }
+
+        function searchUniversities() {
+            const searchTerm = document.getElementById('universitySearch').value.toLowerCase();
+            const optionItems = document.querySelectorAll('.option-item');
+            optionItems.forEach(item => {
+                const text = item.textContent.toLowerCase();
+                item.style.display = text.includes(searchTerm) ? 'block' : 'none';
+            });
+        }
+
+        function showUniversityDetail(universityId) {
+            const detailDiv = document.getElementById('universityDetail');
+            const uni = lawUniversities[universityId];
+            if (!uni) return;
+
+            const specialtiesList = uni.specialties.map(spec => `<li>${spec}</li>`).join('');
+
+            detailDiv.innerHTML = `
+                <h3 class="university-name">${uni.name}</h3>
+                <div style="text-align: center; margin-bottom: 20px;">
+                    <span style="background: #27ae60; color: white; padding: 5px 15px; border-radius: 20px; font-weight: bold;">
+                        ${uni.type}
+                    </span>
+                    <span style="background: var(--law-dark-navy); color: white; padding: 5px 15px; border-radius: 20px; font-weight: bold; margin-right: 10px;">
+                        ${uni.location}
+                    </span>
+                    ${uni.established ? `
+                    <span style="background: var(--law-dark-gold); color: white; padding: 5px 15px; border-radius: 20px; font-weight: bold; margin-right: 10px;">
+                        تأسست ${uni.established}
+                    </span>` : ''}
+                </div>
+
+                <div class="info-grid">
+                    <div class="info-card">
+                        <div class="info-title">📖 نبذة</div>
+                        <div class="info-content">${uni.note}</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-title">🎯 الأقسام العلمية</div>
+                        <div class="info-content"><ul>${specialtiesList}</ul></div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-title">🌐 نظم الدراسة</div>
+                        <div class="info-content">${uni.systems}</div>
+                    </div>
+                    ${uni.website ? `
+                    <div class="info-card">
+                        <div class="info-title">🔗 الموقع الإلكتروني</div>
+                        <div class="info-content"><a href="https://${uni.website}" target="_blank" style="color: white; text-decoration: underline;">${uni.website}</a></div>
+                    </div>` : ''}
+                </div>
+
+                <div style="text-align: center; margin-top: 30px;">
+                    <button class="law-button" onclick="applyToUniversity('${universityId}')">
+                        🎯 التقدم لهذه الجامعة
+                    </button>
+                    <button class="law-button" onclick="viewUniversityMap('${uni.location}')">
+                        🗺️ عرض الموقع على الخريطة
+                    </button>
+                    <button class="law-button" onclick="compareWithOther('${universityId}')">
+                        ⚖️ مقارنة مع جامعة أخرى
+                    </button>
+                </div>
+            `;
+
+            detailDiv.classList.add('active');
+            document.getElementById('universityOptions').classList.remove('active');
+        }
+
+        function toggleUniversityList() {
+            document.getElementById('universityOptions').classList.toggle('active');
+        }
+
+        document.addEventListener('click', function(event) {
+            const optionsList = document.getElementById('universityOptions');
+            const selectButton = document.querySelector('.select-button');
+            if (optionsList && selectButton &&
+                !optionsList.contains(event.target) &&
+                !selectButton.contains(event.target)) {
+                optionsList.classList.remove('active');
+            }
+        });
+
+        function showAdmissionForm() {
+            alert("نموذج التقديم الإلكتروني للالتحاق بكليات الحقوق\n\nسيتم تحويلك إلى صفحة التقديم الإلكتروني الموحد لمكتب تنسيق القبول بالجامعات المصرية...");
+        }
+
+        function downloadGuide() {
+            alert("جارٍ تحميل الدليل الكامل لكلية الحقوق في مصر...\n\nيحتوي الدليل على معلومات الجامعات، شروط القبول، الأقسام العلمية، ونظم الدراسة المتاحة.");
+        }
+
+        function contactUnion() {
+            alert("نقابة المحامين المصرية\n\nللتواصل ومعرفة المزيد عن شروط القيد والتدريب المهني، يُرجى زيارة الموقع الرسمي لنقابة المحامين المصرية.");
+        }
+
+        function compareSpecializations() {
+            alert("أداة مقارنة الأقسام القانونية\n\nاختر قسمين للمقارنة بينهما من حيث: طبيعة الدراسة، الفرص الوظيفية، ومتطلبات سوق العمل.");
+        }
+
+        function showAllUniversities() {
+            let list = "أبرز الجامعات الحكومية التي تضم كلية الحقوق:\n\n";
+            let i = 1;
+            for (const key in lawUniversities) {
+                list += `${i}. ${lawUniversities[key].name} (${lawUniversities[key].established})\n`;
+                i++;
+            }
+            list += "\nبالإضافة إلى جامعات أخرى مثل كفر الشيخ، دمنهور، الفيوم، المنيا، بورسعيد، دمياط، سوهاج، جنوب الوادي، أسوان، قناة السويس، ومطروح.";
+            alert(list);
+        }
+
+        function applyToUniversity(universityId) {
+            const uniName = lawUniversities[universityId]?.name || "الجامعة المحددة";
+            alert(`تقديم طلب الالتحاق بـ\n${uniName}\n\nيتم التقديم عادة عبر مكتب تنسيق القبول بالجامعات المصرية.`);
+        }
+
+        function viewUniversityMap(location) {
+            alert(`عرض موقع الجامعة على الخريطة\n\nسيتم فتح خريطة جوجل للبحث عن: ${location}`);
+        }
+
+        function compareWithOther(universityId) {
+            alert("مقارنة الجامعات\n\nاختر جامعة أخرى لمقارنتها مع الجامعة الحالية في: الأقسام، نظم الدراسة، والموقع الجغرافي.");
+        }
+
+        function goBack() {
+            alert("العودة للصفحة الرئيسية\n\nفي التطبيق الكامل، ستكون هناك وظيفة للعودة للصفحة الرئيسية للدليل الشامل للكليات.");
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            const themeToggle = document.getElementById('themeToggle');
+            themeToggle.textContent = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
+            localStorage.setItem('theme', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-mode');
+                document.getElementById('themeToggle').textContent = '☀️';
+            }
+
+            populateUniversityList();
+            showUniversityDetail('cairo-law');
+
+            setTimeout(() => {
+                const sections = document.querySelectorAll('.detail-section');
+                sections.forEach((section, index) => {
+                    setTimeout(() => {
+                        section.style.opacity = '1';
+                        section.style.transform = 'translateY(0)';
+                    }, index * 200);
+                });
+            }, 500);
+        });
+
+        document.querySelectorAll('.detail-section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(30px)';
+            section.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+        });
+    </script>
+    <script src="faculty-videos.js"></script>
+</body>
+</html>
